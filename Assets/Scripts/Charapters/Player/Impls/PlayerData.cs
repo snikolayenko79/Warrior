@@ -17,14 +17,6 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
             RaiseDataChanged();
         }
     }
-
-    private ISaveLoadService _saveLoadService;
-        
-    [Inject]
-    public void Construct(ISaveLoadService saveLoadService)
-    {
-        _saveLoadService = saveLoadService;
-    }
     
     public override void OnInitialize()
     {

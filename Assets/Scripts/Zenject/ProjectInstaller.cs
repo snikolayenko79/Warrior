@@ -73,12 +73,5 @@ public class ProjectInstaller : MonoInstaller
             .AsSingle()
             .WithArguments(uiDictionary)
             .NonLazy();
-        
-        Container.BindInterfacesAndSelfTo<DialogueManager>().AsSingle().NonLazy();
-        
-        // TODO. Контекст сцены.
-        Container.BindInterfacesAndSelfTo<DialogueActorsRegistry>().AsSingle().NonLazy();
-        
-        Container.Bind<ISaveLoadService>().To<SaveLoadService>().AsSingle();
     }
 }

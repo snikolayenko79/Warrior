@@ -66,6 +66,9 @@ public class CommonWorldInstaller : MonoInstaller
         Container.BindInterfacesAndSelfTo<ScenarioManager>().AsSingle().NonLazy();
         Container.Bind<ScenarioData>().FromInstance(scenarioData);
         
+        Container.BindInterfacesAndSelfTo<DialogueManager>().AsSingle().NonLazy();
+        Container.BindInterfacesAndSelfTo<DialogueActorsRegistry>().AsSingle().NonLazy();
+        
         if (Camera.main.TryGetComponent<CameraMoverBase>(out CameraMoverBase cameraMover))
             Container.Bind<CameraMoverBase>().FromInstance(cameraMover).AsSingle();
     }

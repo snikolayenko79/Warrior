@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dafee970e6ed8d848acc5e6bdb264cb3, type: 3}
   m_Name: Exit
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
-  startTrigger: ExitEnter
+  startTrigger: Exit
   endTrigger: 
-  scenarioLogicPrefab: {fileID: -8343598367514552417, guid: b2721dcda3f6fe041b2d0dea931879f6, type: 3}
+  scenarioLogicPrefab: {fileID: -336016782375561317, guid: b2721dcda3f6fe041b2d0dea931879f6, type: 3}

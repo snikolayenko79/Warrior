@@ -6,7 +6,7 @@ public class CharacterFactory : MonoBehaviour, ICharacterFactory
 {
     private IObjectPool _objectPool = null;
 
-    public GameObject SpawnCharapter(GameObject prefab, Vector3 position, Quaternion rotation)
+    public GameObject SpawnCharapter(GameObject prefab, string characterName, Vector3 position, Quaternion rotation)
     {
         if (prefab == null)
             return null;
@@ -25,9 +25,9 @@ public class CharacterFactory : MonoBehaviour, ICharacterFactory
         // 1. Извлекаем объект из пула (или инстанцируем, если пул пуст)
         GameObject enemyInstance = _objectPool.Get(prefab);
         
+        enemyInstance.name = characterName;
         enemyInstance.transform.position = position;
         enemyInstance.transform.rotation = rotation;
-        
         enemyInstance.transform.SetParent(this.transform, true);
 
         // 2. Получаем интерфейс движения
@@ -37,6 +37,8 @@ public class CharacterFactory : MonoBehaviour, ICharacterFactory
             Debug.LogError($"На префабе {prefab.name} отсутствует компонент Character!");
             return enemyInstance;
         }
+        
+        character.OnEntityCreate();
 
         return enemyInstance;
     }
@@ -51,6 +53,8 @@ public class CharacterFactory : MonoBehaviour, ICharacterFactory
         character.MoveSpeed = 0;
         character.IsMoving = false;
         character.CurrentPath = null;
+        
+        character.OnEntityDestroy();
 
         // 3. Возвращаем GameObject в пул объектов
         _objectPool.ReturnToPool(character.gameObject);

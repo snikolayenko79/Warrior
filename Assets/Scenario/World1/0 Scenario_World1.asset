@@ -26,6 +26,6 @@ MonoBehaviour:
   - Yodan1Came
   - Yodan2Spawned
   - AllEnemiesDie
-  - ExitEnter
+  - Exit
   scenarioAutoTriggers:
   - WarriorAppear

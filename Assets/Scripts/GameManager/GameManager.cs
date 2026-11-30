@@ -28,10 +28,10 @@ public class GameManager : MonoBehaviour, IGameManager
         _characterFactory = characterFactory;
     }
     
-    public GameObject CreateCharacter(string name, GameObject prefab, Vector3 position, Quaternion rotation, SideType side)
+    public GameObject CreateCharacter(string characterName, GameObject prefab, Vector3 position, Quaternion rotation, SideType side)
     {
         // TODO. Создавать ICharacter?
-        GameObject go = _characterFactory.SpawnCharapter(prefab, position, rotation);
+        GameObject go = _characterFactory.SpawnCharapter(prefab, characterName, position, rotation);
         
         // Принудительно синхронизируем физику с текущим положением трансформы.
         // Если у этого персонажа есть Rigidbody, его буфер интерполяции мгновенно
@@ -42,10 +42,7 @@ public class GameManager : MonoBehaviour, IGameManager
             _characters[side] = new List<GameObject>();
         
         _characters[side].Add(go);
-        
         _allCharacters.Add(go);
-        
-        go.name = name;
         
         // 2. Получаем интерфейс движения
         Character character = go.GetComponent<Character>();

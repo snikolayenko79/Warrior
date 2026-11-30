@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Node1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
   nodeId: Node1
-  speakerId: Player
+  speakerId: Warrior
   dialogueText: I cannot leave! I must destroy all the monsters.

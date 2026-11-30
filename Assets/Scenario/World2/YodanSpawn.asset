@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: YodanSpawn
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
   startTrigger: YodansAppear
-  endTrigger: 
+  endTrigger: YodansSpawned
   scenarioLogicPrefab: {fileID: 4168871946009603919, guid: ba6ecd2a1817e6d48a938b7cfc34b44d, type: 3}

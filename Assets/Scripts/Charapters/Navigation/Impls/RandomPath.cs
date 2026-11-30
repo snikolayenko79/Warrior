@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RandomPath: INavigationPath
 {
-    private float limit = 2.0f;
+    private float limit = 3.0f;
     private Vector3 _startPosition;
     private Vector3 _targetPosition = Vector3.zero;
     private IMovable _movable;

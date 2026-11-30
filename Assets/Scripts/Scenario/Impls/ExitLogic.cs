@@ -8,15 +8,14 @@ namespace Scenario
 {
     public class ExitLogic : ScenarioStageLogic
     {
-        [SerializeField] private Dialogue cantLeaveVillagers = null;
-        [SerializeField] private Dialogue cantLeaveMonsters = null;
+        [SerializeField] protected Dialogue cantLeaveMonsters = null;
         [SerializeField] private string moveToSceneName = "";
         [SerializeField] private SpecifiedPath path;
         
         private ScenarioManager _scenarioManager;
-        private IDialogManager _dialogueManager;
-        private ISceneLoader _sceneLoader;
-        private Collider _blocker;
+        protected IDialogManager _dialogueManager;
+        protected ISceneLoader _sceneLoader;
+        private IReadOnlyList<Collider> _blockers;
         private BehaviourBase _behaviourFollowPath;
         private GameCharacterController _gameCharacterController;
         private IGameManager _gameManager;
@@ -27,7 +26,7 @@ namespace Scenario
             ScenarioManager scenarioManager,
             IDialogManager dialogueManager, 
             ISceneLoader sceneLoader,
-            Collider blocker,
+            List<Collider> blockers,
             BehaviourFollowPath behaviourFollowPath,
             GameCharacterController gameCharacterController,
             IGameManager gameManager,
@@ -36,7 +35,7 @@ namespace Scenario
             _scenarioManager = scenarioManager;
             _dialogueManager = dialogueManager;
             _sceneLoader = sceneLoader;
-            _blocker = blocker;
+            _blockers = blockers;
             _behaviourFollowPath = behaviourFollowPath;
             _gameCharacterController = gameCharacterController;
             _gameManager = gameManager;
@@ -46,16 +45,9 @@ namespace Scenario
         protected override IEnumerator ExecuteCoroutine()
         {
             // ЕЩЕ НЕ УБИЛИ ВСЕХ МОНСТРОВ
-            if (!Profile.GetVar<bool>("AllEnemiesDie", false))
+            if (!Profile.GetVar<bool>(_sceneLoader.GetActiveSceneName()+"_AllEnemiesDie", false))
             {
                 _dialogueManager.StartDialogue(cantLeaveMonsters);
-                yield break;
-            }
-            
-            // ЕЩЕ НЕ ПОГОВОРИЛИ С ЖИТЕЛЯМИ
-            if (!Profile.GetVar<bool>("VillagerInteract", false) || !Profile.GetVar<bool>("SellerInteract", false))
-            {
-                _dialogueManager.StartDialogue(cantLeaveVillagers);
                 yield break;
             }
             
@@ -64,8 +56,8 @@ namespace Scenario
             
             // ПЕРЕХОД НА СЛЕД. СЦЕНУ
             _gameManager.SetGameplayLocked(true);
-            if (_blocker)
-                _blocker.gameObject.SetActive(false);
+            foreach (var blocker in  _blockers)
+                blocker.gameObject.SetActive(false);
             if (path)
             {
                 ICharacter character = _gameManager.PlayerCharacter;

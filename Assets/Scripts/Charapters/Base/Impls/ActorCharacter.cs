@@ -17,18 +17,17 @@ public class ActorCharacter : Character, IDialogueActor
     {
         _dialogueActorsRegistry  = registry;
     }
-
-    protected new void OnEnable()
+    
+    public override void OnEntityCreate()
     {
-        base.OnEnable();
-        
+        base.OnEntityCreate();
         _dialogueActorsRegistry.Register(this);
     }
-    
-    protected new void OnDisable()
+
+    public override void OnEntityDestroy()
     {
-        base.OnDisable();
-        
+        base.OnEntityDestroy();
         _dialogueActorsRegistry.Unregister(this);
     }
+    
 }

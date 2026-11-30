@@ -27,18 +27,18 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, IDamageab
     {
         _attackController = attackController;
     }
-    
-    protected new void OnEnable()
+
+    public override void OnEntityCreate()
     {
-        base.OnEnable();
+        base.OnEntityCreate();
         
         _attackController.RegisterAttacker(this);
         _attackController.RegisterAttackable(this);
     }
-    
-    protected new void OnDisable()
+
+    public override void OnEntityDestroy()
     {
-        base.OnDisable();
+        base.OnEntityDestroy();
         
         _attackController.UnregisterAttacker(this);
         _attackController.UnregisterAttackable(this);

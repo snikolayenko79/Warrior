@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public interface IAttacker
 {
+    void OnEntityCreate();
+    void OnEntityDestroy();
+    
     Vector3 Position { get; set; }
     WeaponData SelectedWeapon { get; set; }
     Transform WeaponPoint { get; }

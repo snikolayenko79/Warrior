@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Warrior1
   m_EditorClassIdentifier: Assembly-CSharp::DialogueNode
   nodeId: Warrior1
-  speakerId: Player
+  speakerId: Warrior
   dialogueText: "Where are all the villagers? Something\u2019s not right here."

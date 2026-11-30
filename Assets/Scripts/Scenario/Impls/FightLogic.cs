@@ -10,16 +10,19 @@ namespace Scenario
     {
         private ScenarioManager _scenarioManager;
         private IGameManager _gameManager;
+        private ISceneLoader _sceneLoader;
         
         List<Character> enemies = new List<Character>();
         
         [Inject]
         public void Construct(
             ScenarioManager scenarioManager,
-            IGameManager gameManager)
+            IGameManager gameManager,
+            ISceneLoader sceneLoader)
         {
             _scenarioManager = scenarioManager;
             _gameManager = gameManager;
+            _sceneLoader = sceneLoader;
         }
         
         protected override IEnumerator ExecuteCoroutine()
@@ -46,7 +49,7 @@ namespace Scenario
                 yield return null;
             }
 
-            Profile.SetVar<bool>("AllEnemiesDie", true);
+            Profile.SetVar<bool>(_sceneLoader.GetActiveSceneName()+"_AllEnemiesDie", true);
         }
 
         private void InitEnemiesList()

@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using Zenject;
 using Scenario;
 
-public class TransitionTrigger : MonoBehaviour
+public class ExitTrigger : MonoBehaviour
 {
+    [SerializeField] private string scenarioTriggerName = "Exit";
+    
     private ScenarioManager _scenarioManager;
     
     [Inject]
@@ -22,6 +24,6 @@ public class TransitionTrigger : MonoBehaviour
         
         // Проверяем, что это именно игрок
         if (other.CompareTag("Player"))
-            _scenarioManager.SetTrigger("ExitEnter", true);
+            _scenarioManager.SetTrigger(scenarioTriggerName, true);
     }
 }

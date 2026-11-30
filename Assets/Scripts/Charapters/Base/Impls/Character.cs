@@ -9,13 +9,16 @@ public class Character : MonoBehaviour, ICharacter, IDataContainer, IMovable, II
 
     private List<IBehaviour> _behaviours = new List<IBehaviour>();
     
-    protected ICharacterData CharacterData;
-
     public List<IBehaviour> Behaviours
     {
         get => _behaviours;
         set => _behaviours = value;
     }
+
+    public virtual void OnEntityCreate() {}
+    public virtual void OnEntityDestroy() {}
+    
+    protected ICharacterData CharacterData;
     
     public IData Data => CharacterData;
 
