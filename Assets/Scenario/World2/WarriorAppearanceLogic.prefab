@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7758790798797261609}
   - component: {fileID: 6289298490822707952}
   m_Layer: 0
-  m_Name: Path
+  m_Name: Path_FromWorld1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59,7 +59,7 @@ GameObject:
   - component: {fileID: 6330275426926896913}
   - component: {fileID: 8264141925898416145}
   m_Layer: 0
-  m_Name: SpawnPoint
+  m_Name: SpawnPoint_FromWorld1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -74,7 +74,7 @@ Transform:
   m_GameObject: {fileID: 1628497546911689037}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.6, y: 0, z: -17.58}
+  m_LocalPosition: {x: 0, y: 0, z: -17.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -120,7 +120,7 @@ Transform:
   m_GameObject: {fileID: 3280360537099699488}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.6, y: 0, z: -14.29}
+  m_LocalPosition: {x: 0, y: 0, z: -14.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -156,8 +156,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7758790798797261609}
   - {fileID: 6330275426926896913}
+  - {fileID: 7758790798797261609}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6029075617289164802
@@ -175,6 +175,9 @@ MonoBehaviour:
   prefab: {fileID: 198864776837070588, guid: d7a0aefb9fbe70548bc3de2822a48891, type: 3}
   defaultInventoryItem: {fileID: 11400000, guid: 7de9ad6eef5da7b4f9aa0b141ce9f6f5, type: 2}
   defaultWeapon: {fileID: 11400000, guid: 250f012339a8fb44cb658667f58ca90e, type: 2}
-  spawnPoint: {fileID: 6330275426926896913}
-  path: {fileID: 6289298490822707952}
-  dialogue: {fileID: 11400000, guid: f260ef3616ff97c44961ca6aa7f40e49, type: 2}
+  locationName: World2
+  entrances:
+  - spawnPoint: {fileID: 6330275426926896913}
+    path: {fileID: 6289298490822707952}
+    fromLocationName: World1
+  dialogue: {fileID: 0}

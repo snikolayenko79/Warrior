@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class BehaviourFollowPath : MovableBehaviourBase
 {
+    private const float Treshold = 0.01f;
+    private const float SqrTreshold = Treshold*Treshold;
+    private const float OvershootRadius = 0.5f;
+    private const float SqrOvershootRadius = OvershootRadius * OvershootRadius;
+    
     public override void StateStart(ICharacter character)
     {
     }
@@ -32,7 +37,15 @@ public class BehaviourFollowPath : MovableBehaviourBase
             movable.MoveSpeed = 0;
         }
         
-        if (Vector3.Distance(movable.Position, targetPosition.Value) <= 0.5f)
+        // TODO. Временно. Пока не переделан MoveController под перемещение к заданной точке.
+        Vector3 toTarget = targetPosition.Value - movable.Position;
+        float sqrDistance = toTarget.sqrMagnitude;
+        float moveSpeed = Mathf.Lerp(movable.MoveSpeed, movable.MaxMoveSpeed, 20 * Time.deltaTime);
+        float step = moveSpeed * 50 * Time.deltaTime;
+        
+        bool isReached = sqrDistance <= SqrTreshold || sqrDistance <= step*step;
+        bool isOvershotClose = sqrDistance <= SqrOvershootRadius && Vector3.Dot(movable.Orientation, toTarget) <= 0;
+        if (isReached ||  isOvershotClose)
         {
             // Дошли до точки на маршруте
             movable.CurrentPath.NextTarget();
@@ -50,7 +63,7 @@ public class BehaviourFollowPath : MovableBehaviourBase
     {
         Vector3 directionToPlayer = targetPos - target.Position;
         directionToPlayer.y = 0;
-
+        
         float forwardDot = Vector3.Dot(target.Orientation, directionToPlayer.normalized);
         float angle = Mathf.Acos(forwardDot) * Mathf.Rad2Deg;
         if (angle > 1)

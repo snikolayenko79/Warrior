@@ -151,3 +151,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraMoverBase
   moveSpeed: 5
+  offset: {x: 0, y: 2.55, z: -4.1200004}

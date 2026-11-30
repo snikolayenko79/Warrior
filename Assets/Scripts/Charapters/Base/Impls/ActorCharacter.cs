@@ -4,11 +4,10 @@ using Zenject;
 
 public class ActorCharacter : Character, IDialogueActor
 {
-    public string dialogueActorName = "";
     public Transform speechBubbleAnchor;
     
-    public string ActorId => dialogueActorName;
-    public string DisplayName => dialogueActorName;
+    public string ActorId => gameObject.name;
+    public string DisplayName => gameObject.name;
     public Vector3 SpeechBubbleAnchor => speechBubbleAnchor != null? speechBubbleAnchor.position : Vector3.zero;
 
     private IDialogueActorsRegistry _dialogueActorsRegistry;

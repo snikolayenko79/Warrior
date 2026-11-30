@@ -53,24 +53,18 @@ namespace Scenario
                 GameObject prefab = prefabs[i];
                 Transform spawnPoint = spawnPoints[i];
                 GameObject go = _gameManager.CreateCharacter(yodanName, prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-                Character character = go.GetComponent<Character>();
-        
-                Enemy enemy = character as Enemy;
+                
+                Enemy enemy = go.GetComponent<Enemy>();
                 _attackController.SelectWeapon(enemy, defaultWeapon);
 
-                if (character is IMovable movable)
+                if (enemy is IMovable movable)
                 {
                     movable.CurrentPath = new RandomPath(movable);
-                    _gameCharacterController.StateStart(character, _behaviourFollowPath);
-                    _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
-                    _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
+                    _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
+                    _gameCharacterController.StateStart(enemy, _behaviourAttackPlayer);
+                    _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
                 }
             }
-            
-            // Принудительно синхронизируем физику с текущим положением трансформы.
-            // Если у этого персонажа есть Rigidbody, его буфер интерполяции мгновенно
-            // примет эту точку за стартовую, и рывка вперед не произойдет.
-            Physics.SyncTransforms();
             
             yield break;
         }

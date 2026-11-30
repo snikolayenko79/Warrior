@@ -1,16 +1,25 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 using Zenject;
 
 namespace Scenario
 {
     public class WarriorAppearanceLogic : ScenarioStageLogic
     {
+        [System.Serializable]
+        public struct Entrance
+        {
+            public Transform spawnPoint;
+            public SpecifiedPath path;
+            public string fromLocationName;
+        }
+        
         public GameObject prefab;
         public InventoryItem defaultInventoryItem;
         public WeaponData defaultWeapon;
-        public Transform spawnPoint;
-        public SpecifiedPath path;
+        public string locationName;
+        public List<Entrance> entrances;
         public Dialogue dialogue = null;
 
         private ScenarioManager _scenarioManager;
@@ -62,54 +71,69 @@ namespace Scenario
         {
             _gameManager.SetGameplayLocked(true);
             
-            bool isFirstAppear = Profile.GetVar<bool>("Warrior_firstAppear", true);
+            string lastLocation = Profile.GetVar<string>("LastLocationName");
+            bool isFirstAppear = lastLocation == string.Empty || lastLocation == "" || lastLocation == null;
+            
             if (isFirstAppear)
             {
                 // На всякий случай очистим профиль игрока. Чтобы все в нуля начиналось.
                 Profile.ResetPlayerAsync();
                 _inventory.RemoveItemFromInventory(defaultInventoryItem);
             }
+            
+            GetEntranceData(isFirstAppear, lastLocation, out Transform spawnPoint, out SpecifiedPath path);
 
-            // 1. СОЗДАЕМ ИГРОКА
-            Player player = CreatePlayer(isFirstAppear);
+            if (!spawnPoint)
+            {
+                Debug.LogError("WarriorAppearanceLogic: spawn point is not set!");
+                yield break;
+            }
+            
+            // СОЗДАЕМ ИГРОКА
+            Player player = CreatePlayer(spawnPoint);
         
-            // 2. ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ ПРИ ПЕРВОМ ВХОДЕ
+            // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ ПРИ ПЕРВОМ ВХОДЕ
             if (isFirstAppear)
             {
                 _inventory.AddItemToInventory(defaultInventoryItem);
                 _attackController.SelectWeapon(player, defaultWeapon);
-                
-                // 3. ИДЕМ ОТ ТОЧКИ СПАВНА ДО ЗАДАННОЙ ПОЗИЦИИ
+            }
+
+            Profile.SetVar<string>("LastLocationName", locationName);
+            
+            // ИДЕМ ОТ ТОЧКИ СПАВНА ДО ЗАДАННОЙ ПОЗИЦИИ
+            if (path)
+            {
                 player.CurrentPath = path;
                 _gameCharacterController.StateStart(player, _behaviourFollowPath);
                 yield return null;
                 while (player.IsMoving)
                     yield return null;
                 _gameCharacterController.StateEnd(player, _behaviourFollowPath);
-                
-                // 4. ПЕРВАЯ РЕПЛИКА ИГРОКА ПРИ ПЕРВОМ ВХОДЕ
+            }
+            
+            // ПЕРВАЯ РЕПЛИКА ИГРОКА ПРИ ПЕРВОМ ВХОДЕ
+            if (isFirstAppear)
+            {
                 yield return new WaitForSeconds(0.50f);
                 _dialogManager.StartDialogue(dialogue);
                 while (_dialogManager.IsDialogueRunning)
                     yield return null;
             }
-
-            // 5. ПРИВЯЗКА КАМЕРЫ К ИГРОКУ
+            
+            // ПРИВЯЗКА КАМЕРЫ К ИГРОКУ
             _cameraMover.SetTarget(player);
             
-            // 6. ВКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА
+            // ВКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА
             _gameCharacterController.StateStart(player, _behaviourPlayerInput);
             _gameCharacterController.StateStart(player, _behaviourPlayerInteract);
-
-            Profile.SetVar<bool>("Warrior_firstAppear", false);
+            
             _gameManager.SetGameplayLocked(false);
         }
 
-        private Player CreatePlayer(bool isFirstAppear)
+        private Player CreatePlayer(Transform spawnPoint)
         {
-            Transform pSpawn = isFirstAppear ? spawnPoint : path.GetFinishWayPoint();
-            
-            GameObject goPlayer = _gameManager.CreateCharacter("Warrior", prefab, pSpawn.position, pSpawn.rotation * prefab.transform.rotation, SideType.Player);
+            GameObject goPlayer = _gameManager.CreateCharacter("Warrior", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Player);
             Player player = goPlayer.GetComponent<Player>();
             
             // TODO. Как минимум отказаться от добавления прямо в список.
@@ -122,6 +146,34 @@ namespace Scenario
             Physics.SyncTransforms();
 
             return player;
+        }
+
+        void GetEntranceData(bool isFirstAppear, string lastLocation, out Transform spawnPoint, out SpecifiedPath path)
+        {
+            spawnPoint = null;
+            path = null;
+            
+            if (isFirstAppear)
+            {
+                spawnPoint = entrances[0].spawnPoint;
+                path = entrances[0].path;
+            }
+            else if (locationName != lastLocation)
+            {
+                foreach (var entrance in entrances)
+                {
+                    if (entrance.fromLocationName == lastLocation)
+                    {
+                        spawnPoint = entrance.spawnPoint;
+                        path = entrance.path;
+                        return;
+                    }
+                }
+            }
+            else
+            {
+                spawnPoint = entrances[0].path.GetFinishWayPoint();
+            }
         }
     }
 }

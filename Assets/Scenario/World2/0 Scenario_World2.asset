@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioData
   scenarioStages:
   - {fileID: 11400000, guid: 7be6af7d4f3ae91409a6e0d906f42176, type: 2}
+  - {fileID: 11400000, guid: 64a992182cae22844adac6e89e2b9523, type: 2}
   scenarioTriggers: []
   scenarioAutoTriggers:
   - WarriorAppear
+  - YodansAppear

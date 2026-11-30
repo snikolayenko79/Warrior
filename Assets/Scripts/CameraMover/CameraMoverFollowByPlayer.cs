@@ -12,13 +12,13 @@ public class CameraMoverFollowByPlayer : CameraMoverBase
     {
         base.Start();
         
-        _initialCameraRotation = _cameraTransform.rotation;
+        _initialCameraRotation = CameraTransform.rotation;
     }
 
     protected new void LateUpdate()
     {
         // Быстрая C# проверка на null (работает мгновенно)
-        if (_target == null ||  _target.IsDead)
+        if (Target == null ||  Target.IsDead)
             return;
         
         // --- НЕЗАВИСИМОСТЬ ОТ FPS ---
@@ -29,35 +29,35 @@ public class CameraMoverFollowByPlayer : CameraMoverBase
         // --- КОНВЕРТАЦИЯ ВЕКТОРА В КВАТЕРНИОН ---
         // Быстро переводим Vector3 углы персонажа в Кватернион один раз за кадр.
         // Функция Quaternion.Euler оптимизирована на уровне движка.
-        Quaternion playerLookRotation = Quaternion.Euler(_target.Rotation) * Quaternion.Euler(90f, 0f, 0f);
+        Quaternion playerLookRotation = Quaternion.Euler(Target.Rotation) * Quaternion.Euler(90f, 0f, 0f);
         
         float playerYAngle = playerLookRotation.eulerAngles.y;
         Quaternion playerYRotation = Quaternion.Euler(0f, playerYAngle, 0f);
         
         // --- ЛОГИКА ПЕРЕМЕЩЕНИЯ ---
         // Умножаем полученный кватернион на локальный оффсет, чтобы камера знала, где "зад" персонажа
-        Vector3 targetWorldPosition = _target.Position + (playerLookRotation  * _offset);
+        Vector3 targetWorldPosition = Target.Position + (playerLookRotation  * offset);
         
         // Плавно интерполируем позицию
-        _cameraTransform.position = Vector3.Lerp(_cameraTransform.position, targetWorldPosition, moveLerpFactor);
+        CameraTransform.position = Vector3.Lerp(CameraTransform.position, targetWorldPosition, moveLerpFactor);
         
         // --- ЛОГИКА ПОВОРОТА ---
         // Плавно интерполируем вращение камеры вслед за кватернионом персонажа
         Quaternion targetCameraRotation = playerYRotation * _initialCameraRotation;
-        _cameraTransform.rotation = Quaternion.Slerp(_cameraTransform.rotation, targetCameraRotation, rotLerpFactor);
+        CameraTransform.rotation = Quaternion.Slerp(CameraTransform.rotation, targetCameraRotation, rotLerpFactor);
         
         // Вариант, если _target.Rotation - кватернион.
         
         // // --- ЛОГИКА ПЕРЕМЕЩЕНИЯ ---
         // // Умножаем кватернион поворота цели на локальный оффсет. 
         // // Это заставляет камеру автоматически залетать за спину персонажу при его разворотах.
-        // Vector3 targetWorldPosition = _target.Position + (_target.Rotation * _offset);
+        // Vector3 targetWorldPosition = Target.Position + (Target.Rotation * offset);
         //
         // // Плавно интерполируем позицию
-        // _cameraTransform.position = Vector3.Lerp(_cameraTransform.position, targetWorldPosition, moveLerpFactor);
+        // CameraTransform.position = Vector3.Lerp(CameraTransform.position, targetWorldPosition, moveLerpFactor);
         //
         // // --- ЛОГИКА ПОВОРОТА ---
         // // Плавно интерполируем вращение камеры вслед за вращением персонажа
-        // _cameraTransform.rotation = Quaternion.Slerp(_cameraTransform.rotation, _target.Rotation, rotLerpFactor);
+        // CameraTransform.rotation = Quaternion.Slerp(CameraTransform.rotation, Target.Rotation, rotLerpFactor);
     }
 }

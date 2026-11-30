@@ -33,6 +33,11 @@ public class GameManager : MonoBehaviour, IGameManager
         // TODO. Создавать ICharacter?
         GameObject go = _characterFactory.SpawnCharapter(prefab, position, rotation);
         
+        // Принудительно синхронизируем физику с текущим положением трансформы.
+        // Если у этого персонажа есть Rigidbody, его буфер интерполяции мгновенно
+        // примет эту точку за стартовую, и рывка вперед не произойдет.
+        Physics.SyncTransforms();
+        
         if (!_characters.ContainsKey(side))
             _characters[side] = new List<GameObject>();
         

@@ -5,10 +5,12 @@ public class RandomPath: INavigationPath
     private float limit = 2.0f;
     private Vector3 _startPosition;
     private Vector3 _targetPosition = Vector3.zero;
+    private IMovable _movable;
 
     public RandomPath(IMovable movable)
     {
         _startPosition = movable.Position;
+        _movable = movable;
     }
     
     public Vector3? GetCurrentTarget()

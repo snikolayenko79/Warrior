@@ -4,10 +4,11 @@ public class CameraMoverBase : MonoBehaviour
 {
     [Header("Настройки плавности")]
     [SerializeField, Min(0f)] protected float moveSpeed = 5f;     // Скорость перемещения
+    [Header("Позиция камеры относительно игрока")]
+    [SerializeField] protected Vector3 offset = new Vector3(0f, 0f, 0f);
     
-    protected Vector3 _offset = new Vector3(0f, 0f, 0f);
-    protected IMovable _target;
-    protected Transform _cameraTransform;
+    protected IMovable Target;
+    protected Transform CameraTransform;
 
     protected void Start()
     {
@@ -17,37 +18,38 @@ public class CameraMoverBase : MonoBehaviour
     public void SetTarget(IMovable newTarget)
     {
         // Кэшируем собственный трансформ камеры для исключения нативных вызовов
-        _cameraTransform = this.transform;
+        CameraTransform = this.transform;
+        Target = newTarget;
         
-        _target = newTarget;
-        
-        if (!_target.IsUnityNull())
-            _offset = _cameraTransform.position - _target.Position;
+        // if (!Target.IsUnityNull())
+        // {
+        //     CameraTransform.position = Target.Position + offset;
+        // }
     }
 
     protected void LateUpdate()
     {
         // Быстрая C# проверка на null (работает мгновенно)
-        if (_target == null ||  _target.IsDead)
+        if (Target == null ||  Target.IsDead)
             return;
 
         float dt = Time.deltaTime;
         float moveLerpFactor = 1f - Mathf.Exp(-moveSpeed * dt);
         
-        Vector3 targetWorldPosition = _target.Position + _offset;
-        _cameraTransform.position = Vector3.Lerp(_cameraTransform.position, targetWorldPosition, moveLerpFactor);
+        Vector3 targetWorldPosition = Target.Position + offset;
+        CameraTransform.position = Vector3.Lerp(CameraTransform.position, targetWorldPosition, moveLerpFactor);
         
-        // Вариант, если _target.Rotation - кватернион.
+        // Вариант, если Target.Rotation - кватернион.
         // // --- ЛОГИКА ПЕРЕМЕЩЕНИЯ ---
         // // Умножаем кватернион поворота цели на локальный оффсет. 
         // // Это заставляет камеру автоматически залетать за спину персонажу при его разворотах.
-        // Vector3 targetWorldPosition = _target.Position + (_target.Rotation * _offset);
+        // Vector3 targetWorldPosition = Target.Position + (Target.Rotation * offset);
         //
         // // Плавно интерполируем позицию
-        // _cameraTransform.position = Vector3.Lerp(_cameraTransform.position, targetWorldPosition, moveLerpFactor);
+        // CameraTransform.position = Vector3.Lerp(CameraTransform.position, targetWorldPosition, moveLerpFactor);
         //
         // // --- ЛОГИКА ПОВОРОТА ---
         // // Плавно интерполируем вращение камеры вслед за вращением персонажа
-        // _cameraTransform.rotation = Quaternion.Slerp(_cameraTransform.rotation, _target.Rotation, rotLerpFactor);
+        // CameraTransform.rotation = Quaternion.Slerp(CameraTransform.rotation, Target.Rotation, rotLerpFactor);
     }
 }
