@@ -1,10 +1,9 @@
-using System;
 using UnityEngine;
 using System.Collections;
 
 namespace Scenario
 {
-    public class ExitLogicWorld1 : ExitLogic
+    public class ExitLogicWillagers : ExitLogicEnemies
     {
         [SerializeField] private Dialogue cantLeaveVillagers = null;
         

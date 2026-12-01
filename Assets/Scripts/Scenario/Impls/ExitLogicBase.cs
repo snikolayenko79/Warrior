@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,14 +5,12 @@ using Zenject;
 
 namespace Scenario
 {
-    public class ExitLogic : ScenarioStageLogic
+    public class ExitLogicBase : ScenarioStageLogic
     {
-        [SerializeField] protected Dialogue cantLeaveMonsters = null;
         [SerializeField] private string moveToSceneName = "";
         [SerializeField] private SpecifiedPath path;
         
         private ScenarioManager _scenarioManager;
-        protected IDialogManager _dialogueManager;
         protected ISceneLoader _sceneLoader;
         private IReadOnlyList<Collider> _blockers;
         private BehaviourBase _behaviourFollowPath;
@@ -24,7 +21,6 @@ namespace Scenario
         [Inject]
         public void Construct(
             ScenarioManager scenarioManager,
-            IDialogManager dialogueManager, 
             ISceneLoader sceneLoader,
             List<Collider> blockers,
             BehaviourFollowPath behaviourFollowPath,
@@ -33,7 +29,6 @@ namespace Scenario
             CameraMoverBase cameraMover)
         {
             _scenarioManager = scenarioManager;
-            _dialogueManager = dialogueManager;
             _sceneLoader = sceneLoader;
             _blockers = blockers;
             _behaviourFollowPath = behaviourFollowPath;
@@ -44,13 +39,6 @@ namespace Scenario
         
         protected override IEnumerator ExecuteCoroutine()
         {
-            // ЕЩЕ НЕ УБИЛИ ВСЕХ МОНСТРОВ
-            if (!Profile.GetVar<bool>(_sceneLoader.GetActiveSceneName()+"_AllEnemiesDie", false))
-            {
-                _dialogueManager.StartDialogue(cantLeaveMonsters);
-                yield break;
-            }
-            
             // ОТВЯЗКА КАМЕРЫ ОТ ИГРОКА
             _cameraMover.SetTarget(null);
             

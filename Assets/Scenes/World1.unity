@@ -1067,6 +1067,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5510984204516917527, guid: ff9de6ab940e0584e95e360c7919de40, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5510984204516917527, guid: ff9de6ab940e0584e95e360c7919de40, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 30.34
       objectReference: {fileID: 0}
