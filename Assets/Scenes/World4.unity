@@ -137,7 +137,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5510984204516917527, guid: ff9de6ab940e0584e95e360c7919de40, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -15.15
+      value: -12.55
       objectReference: {fileID: 0}
     - target: {fileID: 5510984204516917527, guid: ff9de6ab940e0584e95e360c7919de40, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -208,6 +208,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: CommonContext
       objectReference: {fileID: 0}
+    - target: {fileID: 5030489066028137509, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
+      propertyPath: scenarioData
+      value: 
+      objectReference: {fileID: 11400000, guid: 4db352d006d6d874080d815d4c90c1e9, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -284,7 +288,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6855945312577938909, guid: 85d1b59ddc6f2a94aa111a46f0a76bf4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.8
+      value: -0.95
       objectReference: {fileID: 0}
     - target: {fileID: 6855945312577938909, guid: 85d1b59ddc6f2a94aa111a46f0a76bf4, type: 3}
       propertyPath: m_LocalPosition.y
