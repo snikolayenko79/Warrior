@@ -87,6 +87,7 @@
     <Compile Include="Assets\Scripts\Charapters\Player\Impls\PlayerData.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\Character.cs" />
     <Compile Include="Assets\Scripts\Charapters\Enemy\Impls\EnemyData.cs" />
+    <Compile Include="Assets\Scripts\Zenject\World3Installer.cs" />
     <Compile Include="Assets\Scripts\Zenject\ProjectInstaller.cs" />
     <Compile Include="Assets\Scripts\Inventory\Logic\Impls\InventoryUseLogic_SelectWeapon.cs" />
     <Compile Include="Assets\Scripts\Container\Data\Impls\ContainerConfig.cs" />
@@ -204,13 +205,13 @@
     <Compile Include="Assets\Scripts\Input\IInputListener.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\MovableBehaviourBase.cs" />
     <Compile Include="Assets\Scripts\Charapters\Player\Impls\Player.cs" />
+    <Compile Include="Assets\Scripts\Zenject\World2Installer.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\ActorCharacter.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourPlayerInput.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\GameCharacterController.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\Button_MainMenu.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\Impls\InventoryItem.cs" />
     <Compile Include="Assets\Scripts\Charapters\Navigation\INavigationPath.cs" />
-    <Compile Include="Assets\Scripts\Zenject\World2Installer1.cs" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />

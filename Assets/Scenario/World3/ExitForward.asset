@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
   startTrigger: ExitForward
   endTrigger: 
-  scenarioLogicPrefab: {fileID: -336016782375561317, guid: ee9ba83bfd3c3924d966d56363b4b8a2, type: 3}
+  scenarioLogicPrefab: {fileID: 6353346384692021392, guid: ee9ba83bfd3c3924d966d56363b4b8a2, type: 3}

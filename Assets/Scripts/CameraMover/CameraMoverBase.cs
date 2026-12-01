@@ -21,10 +21,10 @@ public class CameraMoverBase : MonoBehaviour
         CameraTransform = this.transform;
         Target = newTarget;
         
-        // if (!Target.IsUnityNull())
-        // {
-        //     CameraTransform.position = Target.Position + offset;
-        // }
+         if (!Target.IsUnityNull())
+         {
+             CameraTransform.position = Target.Position + offset;
+         }
     }
 
     protected void LateUpdate()

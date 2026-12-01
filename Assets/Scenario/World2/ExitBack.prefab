@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 212151803963934410}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.04, y: 0, z: -18.66}
+  m_LocalPosition: {x: -0.04, y: 0, z: -18.11}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -124,6 +124,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3387666840f7c3b448c2f36dc4d1f6a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ExitLogic
-  cantLeaveMonsters: {fileID: 11400000, guid: c187d3e944e4f9244bc87d96c50c53da, type: 2}
   moveToSceneName: World1
   path: {fileID: 2029799891649473327}

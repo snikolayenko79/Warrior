@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 212151803963934410}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.25, y: 0, z: 11.52}
+  m_LocalPosition: {x: -0.06, y: 0, z: -10.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -88,7 +88,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5690586103635265809}
-  - component: {fileID: -336016782375561317}
+  - component: {fileID: 2805095995906115946}
   m_Layer: 0
   m_Name: ExitBackLogic
   m_TagString: Untagged
@@ -112,7 +112,7 @@ Transform:
   - {fileID: 9103974155574579357}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-336016782375561317
+--- !u!114 &2805095995906115946
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -121,10 +121,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 6649890736543485436}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c2a3976fad1fde48adf640b44068d37, type: 3}
+  m_Script: {fileID: 11500000, guid: 3387666840f7c3b448c2f36dc4d1f6a9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Scenario.ExitLogicWorld1
-  cantLeaveMonsters: {fileID: 11400000, guid: c187d3e944e4f9244bc87d96c50c53da, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.ExitLogicBase
   moveToSceneName: World2
   path: {fileID: 2029799891649473327}
-  cantLeaveVillagers: {fileID: 11400000, guid: fb08e13024958ab4094b93652ef44149, type: 2}

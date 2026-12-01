@@ -14,8 +14,10 @@ namespace Scenario
 
         private Dictionary<string, bool> _triggersState;
         
-        private readonly List<ScenarioStage> _scenarioStagesToExecute = new List<ScenarioStage>();
-        private List<ScenarioStage> _scenarioStagesCanExecute = new List<ScenarioStage>();
+        private readonly List<ScenarioStage> _scenarioStages = new List<ScenarioStage>();
+        
+        private readonly List<ScenarioStage> _scenarioStagesCanExecute = new List<ScenarioStage>();
+        private readonly List<string> _triggersCanExecute = new List<string>();
         
         private readonly DiContainer _diContainer = null;
         private readonly CoroutineRunner _coroutineRunner = null;
@@ -52,7 +54,7 @@ namespace Scenario
         {
             foreach (var stage in _scenarioData.ScenarioStages)
             {
-                _scenarioStagesToExecute.Add(stage);
+                _scenarioStages.Add(stage);
             }
         }
 
@@ -88,19 +90,25 @@ namespace Scenario
         private void CheckStages()
         {
             _scenarioStagesCanExecute.Clear();
-            for (int i = _scenarioStagesToExecute.Count - 1; i >= 0; i--)
+            _triggersCanExecute.Clear();
+                
+            for (int i = _scenarioStages.Count - 1; i >= 0; i--)
             {
-                ScenarioStage scenarioStage = _scenarioStagesToExecute[i];
+                ScenarioStage scenarioStage = _scenarioStages[i];
                 if (GetTrigger(scenarioStage.StartTrigger))
+                {
                     _scenarioStagesCanExecute.Add(scenarioStage);
+                    _triggersCanExecute.Add(scenarioStage.StartTrigger);
+                }
             }
 
+            // Сначала сбрассываем все триггеры, вдруг сценарии будут их опять устанавливать
+            for (int i = _triggersCanExecute.Count - 1; i >= 0; i--)
+                SetTrigger(_triggersCanExecute[i], false);
+            
+            // Запускаем сценарии
             for (int i = _scenarioStagesCanExecute.Count - 1; i >= 0; i--)
-            {
-                ScenarioStage scenarioStage = _scenarioStagesCanExecute[i];
-                SetTrigger(scenarioStage.StartTrigger, false);
-                StartStage(scenarioStage);
-            }
+                StartStage(_scenarioStagesCanExecute[i]);
         }
 
         private void StartStage(ScenarioStage scenarioStage)

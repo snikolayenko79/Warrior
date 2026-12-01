@@ -148,22 +148,19 @@ namespace Scenario
 
         void GetEntranceData(bool isFirstAppear, string locationName, string lastLocation, out Transform spawnPoint, out SpecifiedPath path)
         {
-            Debug.Log(locationName);
-            Debug.Log(lastLocation);
             spawnPoint = null;
             path = null;
             
             if (isFirstAppear)
             {
-                Debug.Log("1");
                 spawnPoint = entrances[0].spawnPoint;
                 path = entrances[0].path;
             }
             else if (locationName != lastLocation)
             {
-                Debug.Log("2");
-                foreach (var entrance in entrances)
+                for (int i = 0; i < entrances.Count; i++)
                 {
+                    Entrance entrance = entrances[i];
                     if (entrance.fromLocationName == lastLocation)
                     {
                         spawnPoint = entrance.spawnPoint;
@@ -174,7 +171,6 @@ namespace Scenario
             }
             else
             {
-                Debug.Log("3");
                 spawnPoint = entrances[0].path.GetFinishWayPoint();
             }
         }
