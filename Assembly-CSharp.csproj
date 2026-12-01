@@ -134,6 +134,7 @@
     <Compile Include="Assets\Scripts\Store\Logic\Impls\PurchaseLogic_AddToInventory.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\Button_Start.cs" />
     <Compile Include="Assets\Scripts\SceneManagament\ISceneLoader.cs" />
+    <Compile Include="Assets\Scripts\Scenario\Impls\InteractLogicWorld3.cs" />
     <Compile Include="Assets\Scripts\Dialogues\Impls\Dialogue.cs" />
     <Compile Include="Assets\Scripts\Store\View\StoreSlotUI.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\Button_CloseView.cs" />
@@ -146,6 +147,7 @@
     <Compile Include="Assets\Scripts\Inventory\Logic\Impls\InventoryUseLogic_Heal.cs" />
     <Compile Include="Assets\Scripts\Spells\SpellData.cs" />
     <Compile Include="Assets\Scripts\Store\Data\IStore.cs" />
+    <Compile Include="Assets\Scripts\Scenario\Impls\InteractLogicWorld1.cs" />
     <Compile Include="Assets\Scripts\SaveLoad\Impls\SaveLoadService.cs" />
     <Compile Include="Assets\Scripts\Dialogues\Impls\DialogueActorsRegistry.cs" />
     <Compile Include="Assets\Scripts\ExitTrigger.cs" />
@@ -195,7 +197,6 @@
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverCustom.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\Profile.cs" />
     <Compile Include="Assets\Input\GameControls.cs" />
-    <Compile Include="Assets\Scripts\Scenario\Impls\InteractLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Attack\Impls\AttackCharacter.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\VillagerAppearanceLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Navigation\Impls\FollowTargetPath.cs" />

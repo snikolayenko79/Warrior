@@ -161,4 +161,4 @@ MonoBehaviour:
   spawnPoint: {fileID: 3885778019968270406}
   path: {fileID: 4656430806531678693}
   villagerName: Seller
-  delay: 3
+  delay: 2

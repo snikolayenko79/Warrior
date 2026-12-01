@@ -13,6 +13,5 @@ public class World2Installer : MonoInstaller
     {
         Container.Bind<Collider>().FromInstance(exitBlocker1);
         Container.Bind<Collider>().FromInstance(exitBlocker2);
-        Debug.Log("Binded");
     }
 }

@@ -102,14 +102,7 @@ namespace Scenario
         private Enemy CreateYodan()
         {
             GameObject go = _gameManager.CreateCharacter("Yodan1", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-            Enemy enemy = go.GetComponent<Enemy>();
-            
-            // Принудительно синхронизируем физику с текущим положением трансформы.
-            // Если у этого персонажа есть Rigidbody, его буфер интерполяции мгновенно
-            // примет эту точку за стартовую, и рывка вперед не произойдет.
-            Physics.SyncTransforms();
-
-            return enemy;
+            return go.GetComponent<Enemy>();
         }
     }
 }

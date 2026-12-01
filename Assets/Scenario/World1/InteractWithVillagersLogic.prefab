@@ -44,8 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a72c185a55b1654abc8911379a099e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.InteractLogic
-  dialogueVillager1: {fileID: 11400000, guid: c1a9a9ceb8aa37b439d5edc9dc5cf68a, type: 2}
-  dialogueVillager2: {fileID: 11400000, guid: c0e28c6e0ffc4e748aac60a9e0ddc32f, type: 2}
+  dialogueWizard: {fileID: 11400000, guid: c1a9a9ceb8aa37b439d5edc9dc5cf68a, type: 2}
+  dialogue2Wizard: {fileID: 11400000, guid: c0e28c6e0ffc4e748aac60a9e0ddc32f, type: 2}
   dialogueSeller: {fileID: 11400000, guid: 324130fafa63dcf4d8b0987d922054a7, type: 2}
   fireBallSpell: {fileID: 11400000, guid: f106d02ef4b0dbd4297acfa41668aaef, type: 2}
   TextViewPrefab: {fileID: 5458947698040673073, guid: 0763754651dee7b4b999ad14c87dd423, type: 3}

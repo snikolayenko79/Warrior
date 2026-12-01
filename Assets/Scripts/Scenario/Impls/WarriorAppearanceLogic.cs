@@ -18,11 +18,11 @@ namespace Scenario
         public GameObject prefab;
         public InventoryItem defaultInventoryItem;
         public WeaponData defaultWeapon;
-        public string locationName;
         public List<Entrance> entrances;
         public Dialogue dialogue = null;
 
         private ScenarioManager _scenarioManager;
+        private ISceneLoader _sceneLoader;
         private IGameManager _gameManager;
         private IUIManager _uiManager;
         private IDialogManager _dialogManager;
@@ -39,6 +39,7 @@ namespace Scenario
         [Inject]
         public void Construct(
             ScenarioManager scenarioManager,
+            ISceneLoader sceneLoader,
             IGameManager gameManager,
             IUIManager uiManager,
             IDialogManager dialogManager,
@@ -53,6 +54,7 @@ namespace Scenario
             CameraMoverBase cameraMover)
         {
             _scenarioManager = scenarioManager;
+            _sceneLoader = sceneLoader;
             _gameManager = gameManager;
             _uiManager = uiManager;
             _dialogManager = dialogManager;
@@ -70,9 +72,10 @@ namespace Scenario
         protected override IEnumerator ExecuteCoroutine()
         {
             _gameManager.SetGameplayLocked(true);
-            
+
+            string locationName = _sceneLoader.GetActiveSceneName();
             string lastLocation = Profile.GetVar<string>("LastLocationName");
-            bool isFirstAppear = lastLocation == string.Empty || lastLocation == "" || lastLocation == null;
+            bool isFirstAppear = string.IsNullOrEmpty(lastLocation);
             
             if (isFirstAppear)
             {
@@ -81,7 +84,7 @@ namespace Scenario
                 _inventory.RemoveItemFromInventory(defaultInventoryItem);
             }
             
-            GetEntranceData(isFirstAppear, lastLocation, out Transform spawnPoint, out SpecifiedPath path);
+            GetEntranceData(isFirstAppear, locationName, lastLocation, out Transform spawnPoint, out SpecifiedPath path);
 
             if (!spawnPoint)
             {
@@ -139,27 +142,26 @@ namespace Scenario
             // TODO. Как минимум отказаться от добавления прямо в список.
             _behaviourAttackPlayer.players.Add(player);
             _behaviourFollowPlayer.players.Add(player);
-            
-            // Принудительно синхронизируем физику с текущим положением трансформы.
-            // Если у этого персонажа есть Rigidbody, его буфер интерполяции мгновенно
-            // примет эту точку за стартовую, и рывка вперед не произойдет.
-            Physics.SyncTransforms();
 
             return player;
         }
 
-        void GetEntranceData(bool isFirstAppear, string lastLocation, out Transform spawnPoint, out SpecifiedPath path)
+        void GetEntranceData(bool isFirstAppear, string locationName, string lastLocation, out Transform spawnPoint, out SpecifiedPath path)
         {
+            Debug.Log(locationName);
+            Debug.Log(lastLocation);
             spawnPoint = null;
             path = null;
             
             if (isFirstAppear)
             {
+                Debug.Log("1");
                 spawnPoint = entrances[0].spawnPoint;
                 path = entrances[0].path;
             }
             else if (locationName != lastLocation)
             {
+                Debug.Log("2");
                 foreach (var entrance in entrances)
                 {
                     if (entrance.fromLocationName == lastLocation)
@@ -172,6 +174,7 @@ namespace Scenario
             }
             else
             {
+                Debug.Log("3");
                 spawnPoint = entrances[0].path.GetFinishWayPoint();
             }
         }

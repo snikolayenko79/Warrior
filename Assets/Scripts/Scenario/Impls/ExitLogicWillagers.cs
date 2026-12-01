@@ -17,7 +17,8 @@ namespace Scenario
             }
             
             // ЕЩЕ НЕ ПОГОВОРИЛИ С ЖИТЕЛЯМИ
-            if (!Profile.GetVar<bool>("VillagerInteract", false) || !Profile.GetVar<bool>("SellerInteract", false))
+            string locationName = _sceneLoader.GetActiveSceneName();
+            if (!Profile.GetVar<bool>(locationName + "_WizardInteract", false) || !Profile.GetVar<bool>(locationName + "_SellerInteract", false))
             {
                 _dialogueManager.StartDialogue(cantLeaveVillagers);
                 yield break;

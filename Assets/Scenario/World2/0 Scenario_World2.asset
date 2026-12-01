@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: 0 Scenario_World2
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioData
   scenarioStages:
-  - {fileID: 11400000, guid: 7be6af7d4f3ae91409a6e0d906f42176, type: 2}
   - {fileID: 11400000, guid: 64a992182cae22844adac6e89e2b9523, type: 2}
+  - {fileID: 11400000, guid: 7be6af7d4f3ae91409a6e0d906f42176, type: 2}
   - {fileID: 11400000, guid: a3f9d2d13afab8b4ea99b672739b6bb8, type: 2}
   - {fileID: 11400000, guid: 8177713ac38e2c04a8f9799730d5285e, type: 2}
   - {fileID: 11400000, guid: a3f3e734eab6dd44ba93616c87e33871, type: 2}
@@ -23,5 +23,5 @@ MonoBehaviour:
   - ExitForward
   - ExitBack
   scenarioAutoTriggers:
-  - WarriorAppear
   - YodansAppear
+  - WarriorAppear

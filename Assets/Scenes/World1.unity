@@ -448,7 +448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07328635de433134185fbe261f727d02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::World1Installer
-  doorVillager: {fileID: 77542058}
+  doorWizard: {fileID: 77542058}
   doorSeller: {fileID: 2087222208}
   exitBlocker: {fileID: 350066704}
 --- !u!4 &984241760

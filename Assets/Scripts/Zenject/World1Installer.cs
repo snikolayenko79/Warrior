@@ -5,10 +5,10 @@ using Zenject;
 
 public class World1Installer : MonoInstaller
 {
-    [Header("Дверь жителя, который дает заклинание.")]
-    [SerializeField] private Door doorVillager;
+    [Header("Дверь волшебника, который дает заклинание.")]
+    [SerializeField] private Door doorWizard;
     
-    [Header("Дверь жителя - торговца.")]
+    [Header("Дверь торговца.")]
     [SerializeField] private Door doorSeller;
     
     [Header("Блокиратор выхода из уровня.")]
@@ -16,7 +16,7 @@ public class World1Installer : MonoInstaller
     
     public override void InstallBindings()
     {
-        Container.Bind<Door>().WithId("doorVillager").FromInstance(doorVillager);
+        Container.Bind<Door>().WithId("doorWizard").FromInstance(doorWizard);
         Container.Bind<Door>().WithId("doorSeller").FromInstance(doorSeller);
         
         Container.Bind<Collider>().FromInstance(exitBlocker);

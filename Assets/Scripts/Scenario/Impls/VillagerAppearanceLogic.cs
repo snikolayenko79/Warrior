@@ -38,7 +38,6 @@ namespace Scenario
         protected override IEnumerator ExecuteCoroutine()
         {
             bool isFirstAppear = Profile.GetVar<bool>(villagerName + "_firstAppear", true);
-            //Profile.SetVar<bool>(villagerName + "_firstAppear", false);
 
             // СОЗДАНИЕ ЖИТЕЛЯ
             Character villager = CreateVillager(isFirstAppear);
@@ -47,11 +46,14 @@ namespace Scenario
                 yield return new WaitForSeconds(delay);
             
             // ОТКРЫТИЕ ДВЕРЕЙ ДОМА
-            Door door = _container.ResolveId<Door>(doorId);
-            door.Open(!isFirstAppear, null);
-            while (door && !door.IsOpened)
-                yield return null;
-            
+            if (!string.IsNullOrEmpty(doorId))
+            {
+                Door door = _container.ResolveId<Door>(doorId);
+                door.Open(!isFirstAppear, null);
+                while (door && !door.IsOpened)
+                    yield return null;
+            }
+
             // ЖИТЕЛЬ ВЫХОДИТ ИЗ ДОМА
             if (isFirstAppear)
             {
@@ -68,11 +70,6 @@ namespace Scenario
         {
             Transform pSpawn = isFirstAppear ? spawnPoint : path.GetFinishWayPoint();
             GameObject go = _gameManager.CreateCharacter(villagerName, prefab, pSpawn.position, pSpawn.rotation * prefab.transform.rotation, SideType.Friendly);
-        
-            //Принудительно синхронизируем физику с текущим положением трансформы.
-            // Если у этого персонажа есть Rigidbody, его буфер интерполяции мгновенно
-            // примет эту точку за стартовую, и рывка вперед не произойдет.
-            Physics.SyncTransforms();
             
             return go.GetComponent<Character>();
         }
