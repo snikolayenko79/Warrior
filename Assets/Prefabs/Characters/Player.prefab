@@ -768,7 +768,6 @@ MonoBehaviour:
   MyRigidbody: {fileID: 7442628728495409567}
   MyMoveSpeed: 0.015
   MyRotateSpeed: 300
-  dialogueActorName: Player
   speechBubbleAnchor: {fileID: 1392574285553782705}
   attackSound: {fileID: 3819927356865658536}
   damageSound: {fileID: 5667321880255781188}

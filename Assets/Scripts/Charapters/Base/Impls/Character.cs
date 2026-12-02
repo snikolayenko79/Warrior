@@ -79,7 +79,7 @@ public class Character : MonoBehaviour, ICharacter, IDataContainer, IMovable, II
 
     public Vector3 Position
     {
-        get => MyRigidbody.position;
+        get => transform.position;
         set
         {
             MyRigidbody.MovePosition(value);

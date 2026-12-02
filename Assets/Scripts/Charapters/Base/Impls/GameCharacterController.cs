@@ -85,7 +85,7 @@ public class GameCharacterController : MonoBehaviour, ICharacterController
         TryGetComponent<ISpellController>(out _spellController);
     }
     
-    void Update()
+    void FixedUpdate()
     {
         UpdateStates();
     }
