@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5690586103635265809}
   - component: {fileID: 6047001294576934415}
   m_Layer: 0
-  m_Name: FightLogic
+  m_Name: Fight1Logic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

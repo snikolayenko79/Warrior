@@ -16,10 +16,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4dd942d835545414bbf428b791f741c4, type: 2}
   - {fileID: 11400000, guid: 60a7e4670277eda4a8b9042865414b63, type: 2}
   - {fileID: 11400000, guid: aaf55831a76c86f498122dfa0bae081b, type: 2}
+  - {fileID: 11400000, guid: 028c9abdf306ac044a10f3f512e9d680, type: 2}
+  - {fileID: 11400000, guid: f77a54038929822479681744f181537d, type: 2}
   - {fileID: 11400000, guid: de02e39d90c02bf4fa9da26264fdedc4, type: 2}
   - {fileID: 11400000, guid: 22d29699351700649a51409004564cb2, type: 2}
   scenarioTriggers:
   - YodansSpawned
+  - ExitForward
+  - AllEnemiesDie
+  - FrostYodanCame
+  - FrostYodanDialogEnd
+  - FrostYodanDie
   - ExitForward
   - ExitBack
   scenarioAutoTriggers:

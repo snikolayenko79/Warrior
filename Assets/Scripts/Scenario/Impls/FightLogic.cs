@@ -8,6 +8,7 @@ namespace Scenario
 {
     public class FightLogic : ScenarioStageLogic
     {
+[SerializeField]private string _fightEndedVar = "_AllEnemiesDie";
         private ScenarioManager _scenarioManager;
         private IGameManager _gameManager;
         private ISceneLoader _sceneLoader;
@@ -49,7 +50,7 @@ namespace Scenario
                 yield return null;
             }
 
-            Profile.SetVar<bool>(_sceneLoader.GetActiveSceneName()+"_AllEnemiesDie", true);
+            Profile.SetVar<bool>(_sceneLoader.GetActiveSceneName() + _fightEndedVar, true);
         }
 
         private void InitEnemiesList()

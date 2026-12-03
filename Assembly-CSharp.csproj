@@ -51,6 +51,7 @@
     <Compile Include="Assets\Scripts\Dialogues\IDialogueActor.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\AttackerBehaviourBase.cs" />
     <Compile Include="Assets\Scripts\Container\Data\Impls\Container.cs" />
+    <Compile Include="Assets\Scripts\Scenario\Impls\FrostYodanAppearanceLogic.cs" />
     <Compile Include="Assets\Scripts\SaveLoad\ISavable.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\ICharacterData.cs" />
     <Compile Include="Assets\Scripts\Input\IInputEventSource.cs" />
