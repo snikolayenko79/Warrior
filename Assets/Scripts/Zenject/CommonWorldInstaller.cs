@@ -23,7 +23,8 @@ public class CommonWorldInstaller : MonoInstaller
     [SerializeField] private SpellController _spellController;
     
     [Header("Поведение - ввод для игрока.")]
-    [SerializeField] private BehaviourPlayerInput _behaviourPlayerInput;
+    [SerializeField] private BehaviourPlayerMove _behaviourPlayerMove;
+    [SerializeField] private BehaviourPlayerAttack _behaviourPlayerAttack;
     [SerializeField] private BehaviourPlayerInteract _behaviourPlayerInteract;
     
     [Header("Поведение - атаковать игрока.")]
@@ -51,7 +52,8 @@ public class CommonWorldInstaller : MonoInstaller
         Container.Bind<GameCharacterController>().FromInstance(gameCharacterController);
         Container.Bind<IAttackController>().FromInstance(_attackController);
         Container.Bind<SpellController>().FromInstance(_spellController);
-        Container.Bind<BehaviourPlayerInput>().FromInstance(_behaviourPlayerInput);
+        Container.Bind<BehaviourPlayerMove>().FromInstance(_behaviourPlayerMove);
+        Container.Bind<BehaviourPlayerAttack>().FromInstance(_behaviourPlayerAttack);
         Container.Bind<BehaviourPlayerInteract>().FromInstance(_behaviourPlayerInteract);
         Container.Bind<BehaviourAttackPlayer>().FromInstance(_behaviourAttackPlayer);
         Container.Bind<BehaviourFollowPlayer>().FromInstance(_behaviourFollowPlayer);

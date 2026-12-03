@@ -32,7 +32,8 @@ namespace Scenario
         private BehaviourAttackPlayer _behaviourAttackPlayer;
         private BehaviourFollowPlayer _behaviourFollowPlayer;
         private BehaviourBase _behaviourFollowPath;
-        private BehaviourBase _behaviourPlayerInput;
+        private BehaviourBase _behaviourPlayerMove;
+        private BehaviourBase _behaviourPlayerAttack;
         private BehaviourBase _behaviourPlayerInteract;
         private CameraMoverBase _cameraMover;
         
@@ -49,7 +50,8 @@ namespace Scenario
             BehaviourAttackPlayer behaviourAttackPlayer,
             BehaviourFollowPlayer behaviourFollowPlayer,
             BehaviourFollowPath behaviourFollowPath,
-            BehaviourPlayerInput behaviourPlayerInput,
+            BehaviourPlayerMove behaviourPlayerMove,
+            BehaviourPlayerAttack behaviourPlayerAttack,
             BehaviourPlayerInteract behaviourPlayerInteract,
             CameraMoverBase cameraMover)
         {
@@ -64,7 +66,8 @@ namespace Scenario
             _behaviourAttackPlayer = behaviourAttackPlayer;
             _behaviourFollowPlayer = behaviourFollowPlayer;
             _behaviourFollowPath = behaviourFollowPath;
-            _behaviourPlayerInput = behaviourPlayerInput;
+            _behaviourPlayerMove = behaviourPlayerMove;
+            _behaviourPlayerAttack = behaviourPlayerAttack;
             _behaviourPlayerInteract = behaviourPlayerInteract;
             _cameraMover = cameraMover;
         }
@@ -128,7 +131,8 @@ namespace Scenario
             _cameraMover.SetTarget(player);
             
             // ВКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА
-            _gameCharacterController.StateStart(player, _behaviourPlayerInput);
+            _gameCharacterController.StateStart(player, _behaviourPlayerMove);
+            _gameCharacterController.StateStart(player, _behaviourPlayerAttack);
             _gameCharacterController.StateStart(player, _behaviourPlayerInteract);
             
             _gameManager.SetGameplayLocked(false);

@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 676533079827461010}
-  - component: {fileID: 1320517529047061714}
   - component: {fileID: 8835143421265834859}
+  - component: {fileID: 1908459071690255075}
   m_Layer: 0
   m_Name: FrostYodanAppearanceLogic
   m_TagString: Untagged
@@ -35,24 +35,6 @@ Transform:
   - {fileID: 7067292512740109932}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1320517529047061714
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 603169050949723390}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b4990e454894a14ca8bba52e0425a8f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Scenario.Yodan1AppearanceLogic
-  prefab: {fileID: 8865622585812231216, guid: 1496f393d4fe1f3478d8d9ce9ec500b3, type: 3}
-  defaultWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
-  spawnPoint: {fileID: 3201911928410128697}
-  path: {fileID: 3470519435454111627}
-  dialogue: {fileID: 11400000, guid: d110689e921a5054b9e9fde008ea0b35, type: 2}
-  roarSound: {fileID: 8835143421265834859}
 --- !u!82 &8835143421265834859
 AudioSource:
   m_ObjectHideFlags: 0
@@ -150,6 +132,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1908459071690255075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603169050949723390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddb88a888e2ff104fa6f0ee5083f2cc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.FrostYodanAppearanceLogic
+  prefab: {fileID: 8865622585812231216, guid: 1496f393d4fe1f3478d8d9ce9ec500b3, type: 3}
+  defaultWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
+  spawnPoint: {fileID: 3201911928410128697}
+  path: {fileID: 3470519435454111627}
+  roarSound: {fileID: 8835143421265834859}
 --- !u!1 &687167295173168845
 GameObject:
   m_ObjectHideFlags: 0
@@ -160,7 +159,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3201911928410128697}
   m_Layer: 0
-  m_Name: Enemy1_SpawnPoint
+  m_Name: SpawnPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -174,8 +173,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 687167295173168845}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 4.53, y: 0, z: -1.02}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 3.35, y: 0, z: 4.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -206,7 +205,7 @@ Transform:
   m_GameObject: {fileID: 4182310547234607595}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.45, y: 0, z: -1.02}
+  m_LocalPosition: {x: 0.9, y: 0, z: 3.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -223,7 +222,7 @@ GameObject:
   - component: {fileID: 7067292512740109932}
   - component: {fileID: 3470519435454111627}
   m_Layer: 0
-  m_Name: Enemy1_Path
+  m_Name: Path
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -289,7 +288,7 @@ Transform:
   m_GameObject: {fileID: 7133411225166849162}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.08, y: 0, z: -3.29}
+  m_LocalPosition: {x: 0.12, y: 0, z: 2.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -320,7 +319,7 @@ Transform:
   m_GameObject: {fileID: 8808936023184946589}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.08, y: 0, z: -5.4}
+  m_LocalPosition: {x: 0.04, y: 0, z: 1.92}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

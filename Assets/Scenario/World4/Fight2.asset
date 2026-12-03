@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
   startTrigger: FrostYodanDialogEnd
   endTrigger: FrostYodanDie
-  scenarioLogicPrefab: {fileID: 6047001294576934415, guid: cad994f84f20dc642a7393e18f1e7c30, type: 3}
+  scenarioLogicPrefab: {fileID: 6047001294576934415, guid: b633839f3bea1284c82e47bad40e17a9, type: 3}

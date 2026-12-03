@@ -383,6 +383,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1526612805548236544, guid: 8ba26d9aa02c9a44883ddde29091f8e2, type: 3}
   m_PrefabInstance: {fileID: 226464526}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &261831625 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5032532659843838979, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
+  m_PrefabInstance: {fileID: 582566745725061833}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d7a7c303f0957b46bf870ae06085056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BehaviourPlayerAttack
 --- !u!1001 &280118928
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1611,6 +1622,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1146468730288318857, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
+      propertyPath: m_Name
+      value: PlayerMove
+      objectReference: {fileID: 0}
     - target: {fileID: 1840595009816377618, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1651,6 +1666,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2026823892304156423, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
+      propertyPath: myActionsName.Array.size
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3601196339866751729, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
       propertyPath: m_Name
       value: CommonContext
@@ -1664,22 +1683,29 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 984241759}
     - target: {fileID: 5030489066028137509, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
-      propertyPath: doorSeller
+      propertyPath: _behaviourPlayerMove
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 582566745725061835}
     - target: {fileID: 5030489066028137509, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
-      propertyPath: exitBlocker
+      propertyPath: _behaviourPlayerAttack
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5030489066028137509, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
-      propertyPath: doorVillager
-      value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 261831625}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
+--- !u!114 &582566745725061835 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 189645221704466799, guid: 19e2c590b6e11ba4ca30d229d83d0811, type: 3}
+  m_PrefabInstance: {fileID: 582566745725061833}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e90308cbd9705db438881ba4485c929d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterStateBehaviourPlayerInputMove
 --- !u!1001 &1383385959247360063
 PrefabInstance:
   m_ObjectHideFlags: 0

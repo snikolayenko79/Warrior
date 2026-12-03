@@ -17,7 +17,7 @@ namespace Scenario
         private GameCharacterController _gameCharacterController;
         private IGameManager _gameManager;
         private CameraMoverBase _cameraMover;
-        private BehaviourBase _behaviourPlayerInput;
+        private BehaviourBase _behaviourPlayerMove;
         private BehaviourBase _behaviourPlayerInteract;
         
         [Inject]
@@ -29,7 +29,7 @@ namespace Scenario
             GameCharacterController gameCharacterController,
             IGameManager gameManager,
             CameraMoverBase cameraMover,
-            BehaviourPlayerInput behaviourPlayerInput,
+            BehaviourPlayerMove behaviourPlayerMove,
             BehaviourPlayerInteract behaviourPlayerInteract)
         {
             _scenarioManager = scenarioManager;
@@ -39,7 +39,7 @@ namespace Scenario
             _gameCharacterController = gameCharacterController;
             _gameManager = gameManager;
             _cameraMover = cameraMover;
-            _behaviourPlayerInput = behaviourPlayerInput;
+            _behaviourPlayerMove = behaviourPlayerMove;
             _behaviourPlayerInteract = behaviourPlayerInteract;
         }
         
@@ -52,7 +52,7 @@ namespace Scenario
                 _cameraMover.SetTarget(null);
             
                 // ВЫКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА
-                _gameCharacterController.StateEnd(player, _behaviourPlayerInput);
+                _gameCharacterController.StateEnd(player, _behaviourPlayerMove);
                 _gameCharacterController.StateEnd(player, _behaviourPlayerInteract);
             
                 // ПЕРЕХОД НА СЛЕД. СЦЕНУ

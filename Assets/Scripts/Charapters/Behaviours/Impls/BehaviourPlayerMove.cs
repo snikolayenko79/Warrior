@@ -1,10 +1,8 @@
 using UnityEngine;
 
-public class BehaviourPlayerInput : BehaviourBase
+public class BehaviourPlayerMove : BehaviourBase
 {
     private IMovable _movable;
-    private IAttacker _attacker;
-    private ISpellCaster _spellcaster;
     private IInputListener _inputListener;
     
     public void SetInputListener(IInputListener inputListener)
@@ -14,8 +12,6 @@ public class BehaviourPlayerInput : BehaviourBase
     public override void StateStart(ICharacter character)
     {
         _movable = character as IMovable;
-        _attacker = character as IAttacker;
-        _spellcaster  = character as ISpellCaster;
         
         TryGetComponent<IInputListener>(out _inputListener);
 
@@ -82,29 +78,6 @@ public class BehaviourPlayerInput : BehaviourBase
             else if (!bRotate && _movable.IsRotating)
             {
                 _movable.RotationDirection = 0;
-            }
-        }
-        
-        if (logicalActionName == "Attack" && context.FloatValue == 0)
-        {
-            if (_attacker == null || _attacker.IsDead)
-                return;
-
-            if (!_attacker.IsAttacking)
-            {
-                _attacker.IsAttacking = true;
-            }
-        }
-        
-        if (logicalActionName == "Spell" && context.FloatValue == 0)
-        {
-            if (_spellcaster == null || _spellcaster.IsDead || _spellcaster.AvailableSpells.Count == 0)
-                return;
-
-            if (!_spellcaster.IsSpellCast)
-            {
-                _spellcaster.IsSpellCast = true;
-                _spellcaster.SelectedSpell = _spellcaster.AvailableSpells[0];
             }
         }
     }

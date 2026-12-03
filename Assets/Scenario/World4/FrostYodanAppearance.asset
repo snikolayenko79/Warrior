@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
   startTrigger: AllEnemiesDie
   endTrigger: FrostYodanCame
-  scenarioLogicPrefab: {fileID: 1320517529047061714, guid: b8a73bd04a85f57499fc519059056096, type: 3}
+  scenarioLogicPrefab: {fileID: 1908459071690255075, guid: b8a73bd04a85f57499fc519059056096, type: 3}

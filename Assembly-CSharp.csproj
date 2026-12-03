@@ -60,6 +60,7 @@
     <Compile Include="Assets\Scripts\Inventory\Logic\Impls\InventoryUseLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\ICharacter.cs" />
     <Compile Include="Assets\Scripts\Store\View\StoreWindowUI.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourPlayerMove.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\FightLogic.cs" />
     <Compile Include="Assets\Scripts\Input\Impls\NewInputEventSource.cs" />
     <Compile Include="Assets\Scripts\Input\Impls\InputListener.cs" />
@@ -181,6 +182,7 @@
     <Compile Include="Assets\Scripts\SaveLoad\ISaveLoadService.cs" />
     <Compile Include="Assets\Scripts\Profile\IProfileSaver.cs" />
     <Compile Include="Assets\Scripts\Charapters\Enemy\Impls\Enemy.cs" />
+    <Compile Include="Assets\Scripts\Scenario\Impls\DialogWithFrostYodan.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\IInventoryItem.cs" />
     <Compile Include="Assets\Scripts\Dialogues\Impls\DialogueNode.cs" />
     <Compile Include="Assets\Scripts\Container\View\Impls\ContainerSlotUI.cs" />
@@ -198,6 +200,7 @@
     <Compile Include="Assets\Scripts\Data\IDataContainer.cs" />
     <Compile Include="Assets\Scripts\Charapters\Factory\Impls\CharacterFactory.cs" />
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverCustom.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourPlayerAttack.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\Profile.cs" />
     <Compile Include="Assets\Input\GameControls.cs" />
     <Compile Include="Assets\Scripts\Charapters\Attack\Impls\AttackCharacter.cs" />
@@ -209,7 +212,6 @@
     <Compile Include="Assets\Scripts\Charapters\Player\Impls\Player.cs" />
     <Compile Include="Assets\Scripts\Zenject\World2Installer.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\ActorCharacter.cs" />
-    <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourPlayerInput.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\GameCharacterController.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\Button_MainMenu.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\Impls\InventoryItem.cs" />

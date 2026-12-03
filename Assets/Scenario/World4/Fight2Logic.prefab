@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 961ceb262201be143b755c48b066c8f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.FightLogic
-  fightEndedVar: AllEnemiesDie
+  _fightEndedVar: _FrostEnemieDie

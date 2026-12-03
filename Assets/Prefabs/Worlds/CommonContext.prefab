@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 189645221704466799}
   - component: {fileID: 2026823892304156423}
   m_Layer: 0
-  m_Name: PlayerInput
+  m_Name: PlayerMove
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -152,8 +152,6 @@ MonoBehaviour:
   myActionsName:
   - Move
   - Rotate
-  - Attack
-  - Spell
 --- !u!1 &3601196339866751729
 GameObject:
   m_ObjectHideFlags: 0
@@ -239,7 +237,8 @@ MonoBehaviour:
   gameCharacterController: {fileID: 1517686656536811197}
   _attackController: {fileID: 7128908556084610449}
   _spellController: {fileID: 7436570659726886314}
-  _behaviourPlayerInput: {fileID: 189645221704466799}
+  _behaviourPlayerMove: {fileID: 189645221704466799}
+  _behaviourPlayerAttack: {fileID: 5032532659843838979}
   _behaviourPlayerInteract: {fileID: 3379349324585805265}
   _behaviourAttackPlayer: {fileID: 3689795203640974379}
   _behaviourFollowPlayer: {fileID: 5144585574633138257}
@@ -247,9 +246,6 @@ MonoBehaviour:
   inventoryConfig: {fileID: 11400000, guid: a38aa93083d55814f99507d00e96538f, type: 2}
   storeConfig: {fileID: 11400000, guid: 654092977134f3544885ee4a152d40c8, type: 2}
   scenarioData: {fileID: 11400000, guid: fb3dc9597834e5e48abb4ccaa68ce528, type: 2}
-  doorVillager: {fileID: 0}
-  doorSeller: {fileID: 0}
-  exitBlocker: {fileID: 0}
 --- !u!1 &4826693837095940640
 GameObject:
   m_ObjectHideFlags: 0
@@ -398,6 +394,66 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStateBehaviourMoveToAttack
   players: []
+--- !u!1 &6538752558491493833
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6228292318425763349}
+  - component: {fileID: 8439707609252126621}
+  - component: {fileID: 5032532659843838979}
+  m_Layer: 0
+  m_Name: PlayerAttack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6228292318425763349
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6538752558491493833}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7432878791731878650}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8439707609252126621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6538752558491493833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50dd5619aa46df747ab91dd439d62d20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputListener
+  myActionsName:
+  - Attack
+  - Spell
+--- !u!114 &5032532659843838979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6538752558491493833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d7a7c303f0957b46bf870ae06085056, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BehaviourPlayerAttack
 --- !u!1 &6711109629320439454
 GameObject:
   m_ObjectHideFlags: 0
@@ -428,6 +484,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3892367224733059630}
+  - {fileID: 6228292318425763349}
   - {fileID: 3141180223460369631}
   - {fileID: 3375833874334068002}
   - {fileID: 9059246567734959265}

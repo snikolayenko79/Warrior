@@ -61,6 +61,8 @@ namespace Scenario
             {
                 if (enemy.TryGetComponent<Character>(out var ch))
                 {
+                    if (ch.IsDead)
+                        continue;
                     enemies.Add(ch);
                     ch.OnDead += OnDead;
                 }
