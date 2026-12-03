@@ -111,6 +111,7 @@
     <Compile Include="Assets\Scripts\Profile\Impls\ProfileData.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourFollowPlayer.cs" />
     <Compile Include="Assets\Scripts\GameManager\IGameManager.cs" />
+    <Compile Include="Assets\Scripts\Zenject\World4Installer.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\IInventory.cs" />
     <Compile Include="Assets\Scripts\UI\IUIViewFactory.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\IBehaviour.cs" />

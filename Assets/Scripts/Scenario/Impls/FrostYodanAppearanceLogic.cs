@@ -49,8 +49,6 @@ namespace Scenario
             // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ. У ВРАГОВ ОНО НЕ СОХРАНЯЕТСЯ
             _attackController.SelectWeapon(enemy, defaultWeapon);
             
-            _gameManager.SetGameplayLocked(true);
-            
             // ЗВУК ПРИ ВЫХОДЕ
             if (roarSound)
                 roarSound.Play();
@@ -61,8 +59,6 @@ namespace Scenario
             yield return null;
             while (enemy.IsMoving)
                 yield return null;
-            
-            _gameManager.SetGameplayLocked(false);
         }
     }
 }
