@@ -754,68 +754,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1526612805548236544, guid: 8ba26d9aa02c9a44883ddde29091f8e2, type: 3}
   m_PrefabInstance: {fileID: 996427039}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1025955970 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6277727969252881235, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
-  m_PrefabInstance: {fileID: 3933186823132530409}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &1025955973
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025955970}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 2
-  m_LightProbeUsage: 0
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: ab054c60e70611f46996aa54dbaf742e, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
---- !u!33 &1025955974
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1025955970}
-  m_Mesh: {fileID: -3552100342086304157, guid: d9ad7e8555fea284d9522a178ead8a7a, type: 3}
 --- !u!1001 &1043519019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1965,7 +1903,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6277727969252881235, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
       propertyPath: m_StaticEditorFlags
-      value: 2147483647
+      value: 126
       objectReference: {fileID: 0}
     - target: {fileID: 6296071305368726782, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
       propertyPath: m_IsActive
@@ -2024,6 +1962,14 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7793013500454089576, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793013500454089576, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
+      propertyPath: m_Quality
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793013500454089576, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
       propertyPath: m_CastShadows
       value: 0
       objectReference: {fileID: 0}
@@ -2033,6 +1979,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7793013500454089576, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
       propertyPath: m_LightProbeUsage
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7793013500454089576, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
+      propertyPath: m_SkinnedMotionVectors
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7870583095177116865, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
@@ -2076,7 +2026,6 @@ PrefabInstance:
     - {fileID: 686980535770711405, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
     - {fileID: 6957590896231004182, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
     - {fileID: 3553608767119559488, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
-    - {fileID: 7793013500454089576, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
     - {fileID: 1301520521985026524, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2165,12 +2114,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2704383728819578254, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1343390447}
-    - targetCorrespondingSourceObject: {fileID: 6277727969252881235, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1025955974}
-    - targetCorrespondingSourceObject: {fileID: 6277727969252881235, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1025955973}
     - targetCorrespondingSourceObject: {fileID: 2020394250750821502, guid: 1c6fb1a3c8a24744aa6e44628a022858, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1962002251}
