@@ -20,10 +20,12 @@ namespace Scenario
             BehaviourFollowPath behaviourFollowPath,
             GameCharacterController gameCharacterController,
             IGameManager gameManager,
-            CameraMoverBase cameraMover)
+            CameraMoverBase cameraMover,
+            BehaviourPlayerInput behaviourPlayerInput,
+            BehaviourPlayerInteract behaviourPlayerInteract)
         {
             _dialogueManager = dialogueManager;
-            base.Construct(scenarioManager, sceneLoader, blockers, behaviourFollowPath, gameCharacterController, gameManager, cameraMover);
+            base.Construct(scenarioManager, sceneLoader, blockers, behaviourFollowPath, gameCharacterController, gameManager, cameraMover, behaviourPlayerInput, behaviourPlayerInteract);
         }
         
         protected override IEnumerator ExecuteCoroutine()

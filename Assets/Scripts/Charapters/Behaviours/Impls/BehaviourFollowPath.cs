@@ -9,6 +9,11 @@ public class BehaviourFollowPath : MovableBehaviourBase
     
     public override void StateStart(ICharacter character)
     {
+        if (character is IMovable movable)
+        {
+            movable.IsMoving = true;
+            movable.MoveSpeed = 0;
+        }
     }
 
     protected override void MovableUpdate(IMovable movable)

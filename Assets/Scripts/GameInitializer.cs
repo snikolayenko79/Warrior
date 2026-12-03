@@ -53,6 +53,7 @@ public class GameInitializer : MonoBehaviour
     private void BeforeInitialize()
     {
         CreateLoadingView();
+        InitRender();
     }
     
     private void AfterInitialize()
@@ -70,5 +71,18 @@ public class GameInitializer : MonoBehaviour
     {
         if (!_loadingView.IsUnityNull())
             _loadingView.Destroy();
+    }
+
+    private void InitRender()
+    {
+#if UNITY_ANDROID || UNITY_IOS
+    // Для мобильных устройств: жёстко ставим плавные 60 FPS
+    QualitySettings.vSyncCount = 0;
+    Application.targetFrameRate = 60;
+#else
+        // Для ПК (редактор и билд): включаем плавную синхронизацию с монитором
+        QualitySettings.vSyncCount = 1;
+        Application.targetFrameRate = -1;
+#endif
     }
 }

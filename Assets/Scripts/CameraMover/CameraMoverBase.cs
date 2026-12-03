@@ -7,9 +7,11 @@ public class CameraMoverBase : MonoBehaviour
     [Header("Позиция камеры относительно игрока")]
     [SerializeField] protected Vector3 offset = new Vector3(0f, 0f, 0f);
     
-    protected IMovable Target;
-    protected Transform TargetTransform;
-    protected Transform CameraTransform;
+    private IMovable _target;
+    private Transform _targetTransform;
+    private Transform _cameraTransform;
+    private Quaternion _initialRotation;
+    private Transform _initialParent;
     
     // [Header("Настройки задержки")]
     // [Tooltip("Время сглаживания (0 = жёсткая привязка, 0.1 - 0.2 = лёгкая инерция)")]
@@ -24,38 +26,44 @@ public class CameraMoverBase : MonoBehaviour
     // private Vector3 _currentWorldOffset;
     // private Vector3 _offsetVelocity;
     // private Vector3 _lastParentPos;
-    private Quaternion _initialRotation;
+    
 
-    protected void Start()
+    protected void Awake()
     {
+        // Кэшируем собственный трансформ камеры для исключения нативных вызовов
+        _cameraTransform = transform;
+        _initialParent = _cameraTransform.parent;
     }
 
     public void SetTarget(IMovable newTarget)
     {
-        // Кэшируем собственный трансформ камеры для исключения нативных вызовов
-        CameraTransform = transform;
-        Target = newTarget;
-         
-         if (Target is Player player)
-         {
-             TargetTransform = player.transform;
-             
-             CameraTransform.position = player.Position + offset;
-             CameraTransform.SetParent(player.transform, true);
-             
-             // _currentWorldOffset = offset;
-             // _lastParentPos = TargetTransform.position;
-             _initialRotation = CameraTransform.rotation;
-         }
+        _target = newTarget;
+        if (_target == null)
+        {
+            _cameraTransform.SetParent(_initialParent, true);
+            _targetTransform = null;
+        }
+        else
+        {
+            if (_target is Player player)
+            {
+                _targetTransform = player.transform;
+                _cameraTransform.position = player.Position + offset;
+                _cameraTransform.SetParent(player.transform, true);
+                // _currentWorldOffset = offset;
+                // _lastParentPos = TargetTransform.position;
+                _initialRotation = _cameraTransform.rotation;
+            }
+        }
     }
 
     protected void LateUpdate()
     {
-        if (TargetTransform)
+        if (_targetTransform)
         {
             // 4. Переводим в localPosition с компенсацией поворота и фиксируем угол камеры
-            CameraTransform.localPosition = Quaternion.Inverse(TargetTransform.rotation) * offset;
-            CameraTransform.rotation = _initialRotation;
+            _cameraTransform.localPosition = Quaternion.Inverse(_targetTransform.rotation) * offset;
+            _cameraTransform.rotation = _initialRotation;
         }
 
         // // 1. Вычисляем текущую скорость игрока за кадр

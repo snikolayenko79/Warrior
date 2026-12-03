@@ -17,6 +17,8 @@ namespace Scenario
         private GameCharacterController _gameCharacterController;
         private IGameManager _gameManager;
         private CameraMoverBase _cameraMover;
+        private BehaviourBase _behaviourPlayerInput;
+        private BehaviourBase _behaviourPlayerInteract;
         
         [Inject]
         public void Construct(
@@ -26,7 +28,9 @@ namespace Scenario
             BehaviourFollowPath behaviourFollowPath,
             GameCharacterController gameCharacterController,
             IGameManager gameManager,
-            CameraMoverBase cameraMover)
+            CameraMoverBase cameraMover,
+            BehaviourPlayerInput behaviourPlayerInput,
+            BehaviourPlayerInteract behaviourPlayerInteract)
         {
             _scenarioManager = scenarioManager;
             _sceneLoader = sceneLoader;
@@ -35,33 +39,42 @@ namespace Scenario
             _gameCharacterController = gameCharacterController;
             _gameManager = gameManager;
             _cameraMover = cameraMover;
+            _behaviourPlayerInput = behaviourPlayerInput;
+            _behaviourPlayerInteract = behaviourPlayerInteract;
         }
         
         protected override IEnumerator ExecuteCoroutine()
         {
-            // ОТВЯЗКА КАМЕРЫ ОТ ИГРОКА
-            _cameraMover.SetTarget(null);
-            
-            // ПЕРЕХОД НА СЛЕД. СЦЕНУ
-            _gameManager.SetGameplayLocked(true);
-            foreach (var blocker in  _blockers)
-                blocker.gameObject.SetActive(false);
-            if (path)
+            ICharacter character = _gameManager.PlayerCharacter;
+            if (character is Player player)
             {
-                ICharacter character = _gameManager.PlayerCharacter;
-                if (character is Player player)
+                // ОТВЯЗКА КАМЕРЫ ОТ ИГРОКА
+                _cameraMover.SetTarget(null);
+            
+                // ВЫКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА
+                _gameCharacterController.StateEnd(player, _behaviourPlayerInput);
+                _gameCharacterController.StateEnd(player, _behaviourPlayerInteract);
+            
+                // ПЕРЕХОД НА СЛЕД. СЦЕНУ
+                _gameManager.SetGameplayLocked(true);
+                foreach (var blocker in  _blockers)
+                    blocker.gameObject.SetActive(false);
+                if (path)
                 {
                     player.CurrentPath = path;
                     _gameCharacterController.StateStart(player, _behaviourFollowPath);
                     yield return null;
                     while (player.IsMoving)
+                    {
                         yield return null;
+                    
+                    }
                 }
+                _gameManager.SetGameplayLocked(false);
             }
-            _gameManager.SetGameplayLocked(false);
             
             // ЗАГРУЗКА НОВОЙ СЦЕНЫ
-            _sceneLoader.LoadScene(moveToSceneName); 
+            _sceneLoader.LoadScene(moveToSceneName);
         }
     }
 }
