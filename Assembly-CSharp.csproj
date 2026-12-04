@@ -89,6 +89,7 @@
     <Compile Include="Assets\Scripts\Charapters\Player\Impls\PlayerData.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\Character.cs" />
     <Compile Include="Assets\Scripts\Charapters\Enemy\Impls\EnemyData.cs" />
+    <Compile Include="Assets\Scripts\Scenario\Impls\BossSpawnLogic.cs" />
     <Compile Include="Assets\Scripts\Zenject\World3Installer.cs" />
     <Compile Include="Assets\Scripts\Zenject\ProjectInstaller.cs" />
     <Compile Include="Assets\Scripts\Inventory\Logic\Impls\InventoryUseLogic_SelectWeapon.cs" />

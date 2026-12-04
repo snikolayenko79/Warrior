@@ -175,7 +175,8 @@ namespace Scenario
             }
             else
             {
-                spawnPoint = entrances[0].path.GetFinishWayPoint();
+                Entrance entrance = entrances[0];
+                spawnPoint = entrance.path ? entrance.path.GetFinishWayPoint() : entrance.spawnPoint;
             }
         }
     }
