@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
   startTrigger: BossAppear
   endTrigger: BossSpawned
-  scenarioLogicPrefab: {fileID: 4168871946009603919, guid: cb74de551c3618d47ac0f4088227c169, type: 3}
+  scenarioLogicPrefab: {fileID: 2535072445462728790, guid: cb74de551c3618d47ac0f4088227c169, type: 3}

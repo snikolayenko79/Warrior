@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\Container\Data\Impls\Container.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\FrostYodanAppearanceLogic.cs" />
     <Compile Include="Assets\Scripts\SaveLoad\ISavable.cs" />
+    <Compile Include="Assets\Scripts\UI\Impls\UIViewFinalScreen.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\ICharacterData.cs" />
     <Compile Include="Assets\Scripts\Input\IInputEventSource.cs" />
     <Compile Include="Assets\Scripts\Store\Data\IPurchasable.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="Assets\Scripts\Container\Data\IContainer.cs" />
     <Compile Include="Assets\Scripts\Store\Logic\IPurchaseLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Attack\IAttackController.cs" />
+    <Compile Include="Assets\Scripts\Scenario\Impls\FinalScreenLogic.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIManager.cs" />
     <Compile Include="Assets\Scripts\Profile\IProfileData.cs" />
     <Compile Include="Assets\Scripts\Input\Impls\InputRouter.cs" />

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Fight
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.ScenarioStage
   startTrigger: BossSpawned
-  endTrigger: 
+  endTrigger: BossDie
   scenarioLogicPrefab: {fileID: 6047001294576934415, guid: 51c45bbe5201a644baa375d1f1c94578, type: 3}

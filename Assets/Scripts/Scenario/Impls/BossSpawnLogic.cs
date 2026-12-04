@@ -52,10 +52,10 @@ namespace Scenario
 
             if (enemy is IMovable movable)
             {
-                //movable.CurrentPath = new RandomPath(movable);
-                //_gameCharacterController.StateStart(enemy, _behaviourFollowPath);
-                //_gameCharacterController.StateStart(enemy, _behaviourAttackPlayer);
-                //_gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
+                movable.CurrentPath = new RandomPath(movable);
+                _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
+                _gameCharacterController.StateStart(enemy, _behaviourAttackPlayer);
+                _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
             }
         }
     }

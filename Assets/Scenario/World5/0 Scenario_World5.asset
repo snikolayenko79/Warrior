@@ -16,9 +16,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9c38522562b456d409b8b2203190410b, type: 2}
   - {fileID: 11400000, guid: ac3927bc58ab02944ad562eb477eb714, type: 2}
   - {fileID: 11400000, guid: 101e41c55f6fed9419edfb6aed5954a9, type: 2}
+  - {fileID: 11400000, guid: b0868206cb4734a4eb7e340697826fe1, type: 2}
   - {fileID: 11400000, guid: 2817a12c050c03b4da4d032c05b06a59, type: 2}
   scenarioTriggers:
   - BossSpawned
+  - BossDie
   - ExitBack
   scenarioAutoTriggers:
   - BossAppear
