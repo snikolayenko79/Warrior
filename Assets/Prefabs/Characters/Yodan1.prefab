@@ -1113,7 +1113,6 @@ MonoBehaviour:
   MyRigidbody: {fileID: 3255919575287677413}
   MyMoveSpeed: 0.012
   MyRotateSpeed: 150
-  dialogueActorName: Yodan1
   speechBubbleAnchor: {fileID: 3671525903324294428}
   attackSound: {fileID: 7424310423181721037}
   damageSound: {fileID: 4421945449663417776}

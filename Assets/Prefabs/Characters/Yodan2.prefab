@@ -1115,8 +1115,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   MyAnimator: {fileID: 2784061010632844528}
   MyRigidbody: {fileID: 3255919575287677413}
-  MyMoveSpeed: 0.012
-  MyRotateSpeed: 150
+  MyMoveSpeed: 0.018
+  MyRotateSpeed: 225
   speechBubbleAnchor: {fileID: 3671525903324294428}
   attackSound: {fileID: 7188852805751229752}
   damageSound: {fileID: 7316596832021273874}

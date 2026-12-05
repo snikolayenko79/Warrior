@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1918
     height: 988
   m_ShowMode: 4
-  m_Title: Console
+  m_Title: Game
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: GameView
+  m_Name: SceneView
   m_EditorClassIdentifier: UnityEditor.dll::UnityEditor.DockArea
   m_Children: []
   m_Position:
@@ -218,16 +218,16 @@ MonoBehaviour:
     y: 0
     width: 1286
     height: 633
-  m_MinSize: {x: 200, y: 200}
-  m_MaxSize: {x: 4000, y: 4000}
-  m_ActualView: {fileID: 13}
+  m_MinSize: {x: 202, y: 226}
+  m_MaxSize: {x: 4002, y: 4026}
+  m_ActualView: {fileID: 15}
   m_Panes:
   - {fileID: 15}
   - {fileID: 13}
   - {fileID: 16}
   - {fileID: 17}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &10
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ConsoleWindow
+  m_Name: ProjectBrowser
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -247,14 +247,14 @@ MonoBehaviour:
     y: 633
     width: 1556
     height: 299
-  m_MinSize: {x: 101, y: 126}
-  m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 19}
+  m_MinSize: {x: 231, y: 276}
+  m_MaxSize: {x: 10001, y: 10026}
+  m_ActualView: {fileID: 18}
   m_Panes:
   - {fileID: 18}
   - {fileID: 19}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -274,8 +274,8 @@ MonoBehaviour:
     y: 0
     width: 362
     height: 932
-  m_MinSize: {x: 276, y: 76}
-  m_MaxSize: {x: 4001, y: 4026}
+  m_MinSize: {x: 275, y: 50}
+  m_MaxSize: {x: 4000, y: 4000}
   m_ActualView: {fileID: 20}
   m_Panes:
   - {fileID: 20}
@@ -618,7 +618,7 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 1
+    m_EnableMouseInput: 0
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -691,21 +691,22 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: []
+      m_SelectedIDs:
+      - m_Data: 56874
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -84236
-      - m_Data: -82066
-      - m_Data: -81322
-      - m_Data: -64460
-      - m_Data: -39930
-      - m_Data: -38860
-      - m_Data: -37858
-      - m_Data: -34936
-      - m_Data: -31130
-      - m_Data: -27336
-      - m_Data: -24348
+      - m_Data: -61170
+      - m_Data: -60718
+      - m_Data: -60454
+      - m_Data: -60338
+      - m_Data: -56018
+      - m_Data: -55392
+      - m_Data: -54670
+      - m_Data: -54600
+      - m_Data: -44632
+      - m_Data: -44620
+      - m_Data: -32128
       - m_Data: -1336
       m_RenameOverlay:
         m_UserAcceptedRename: 0
@@ -756,7 +757,7 @@ MonoBehaviour:
     x: 271
     y: 87
     width: 1284
-    height: 605
+    height: 607
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1207,9 +1208,9 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: 0.20781028, y: -0.026782557, z: 0.0053733224, w: 0.97785145}
+    m_Target: {x: 0.29728654, y: -0.6121802, z: 0.26611605, w: 0.68276155}
     speed: 2
-    m_Value: {x: 0.20779733, y: -0.026780888, z: 0.0053729876, w: 0.9777905}
+    m_Value: {x: 0.29726797, y: -0.6121419, z: 0.26609942, w: 0.68271893}
   m_Size:
     m_Target: 7.4431205
     speed: 2
@@ -1268,10 +1269,10 @@ MonoBehaviour:
     m_TextWithWhitespace: "Animator\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 336
-    y: 79
-    width: 1173
-    height: 620
+    x: 271
+    y: 87
+    width: 1284
+    height: 607
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -1291,30 +1292,14 @@ MonoBehaviour:
     - {fileID: 4103018969888820389, guid: 0f17d8ebc8ae287449c674cc2637484f, type: 2}
     - {fileID: -6370308507314953457, guid: 5951f85cf3300dd458790da0a20cf370, type: 2}
     m_ValueSerializationHelper:
-    - e00: 0.83825237
+    - e00: 1
       e01: 0
       e02: 0
-      e03: 90.33688
+      e03: 40
       e10: 0
-      e11: 0.83825237
+      e11: 1
       e12: 0
-      e13: 14.591431
-      e20: 0
-      e21: 0
-      e22: 1
-      e23: 0
-      e30: 0
-      e31: 0
-      e32: 0
-      e33: 1
-    - e00: 0.9147071
-      e01: 0
-      e02: 0
-      e03: 197.4473
-      e10: 0
-      e11: 0.9147071
-      e12: 0
-      e13: 20.026016
+      e13: 24.5
       e20: 0
       e21: 0
       e22: 1
@@ -1326,11 +1311,27 @@ MonoBehaviour:
     - e00: 1
       e01: 0
       e02: 0
-      e03: 0
+      e03: 40
       e10: 0
       e11: 1
       e12: 0
-      e13: 0
+      e13: 24
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    - e00: 1
+      e01: 0
+      e02: 0
+      e03: 40
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 129
       e20: 0
       e21: 0
       e22: 1
@@ -1340,9 +1341,9 @@ MonoBehaviour:
       e32: 0
       e33: 1
   m_PreviewAnimator: {fileID: 0}
-  m_AnimatorController: {fileID: 9100000, guid: 8e2cbff15acf21d4a9e50246ab1478d7, type: 2}
+  m_AnimatorController: {fileID: 9100000, guid: 0f17d8ebc8ae287449c674cc2637484f, type: 2}
   m_BreadCrumbs:
-  - m_Target: {fileID: 4103018969888820389, guid: 8e2cbff15acf21d4a9e50246ab1478d7, type: 2}
+  - m_Target: {fileID: 4103018969888820389, guid: 0f17d8ebc8ae287449c674cc2637484f, type: 2}
     m_ScrollPosition: {x: 0, y: 0}
   stateMachineGraph: {fileID: 0}
   stateMachineGraphGUI: {fileID: 0}
@@ -2101,9 +2102,9 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 1
-    y: 718
+    y: 720
     width: 1555
-    height: 275
+    height: 273
   m_SerializedDataModeController:
     m_DataMode: 0
     m_PreferredDataMode: 0
@@ -2128,7 +2129,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scenario/World4
+    - Assets/Scenes
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -2138,28 +2139,28 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scenario/World4
+  - Assets/Scenes
   m_LastFoldersGridSize: -1
   m_LastProjectPath: D:\Work\GitHub\Warrior
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 289}
+    scrollPos: {x: 0, y: 323}
     m_SelectedIDs:
-    - m_Data: 54456
+    - m_Data: 54464
     m_LastClickedID:
-      m_Data: 54456
+      m_Data: 54464
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 53984
-    - m_Data: 53986
-    - m_Data: 53988
     - m_Data: 53990
     - m_Data: 53992
     - m_Data: 53994
     - m_Data: 53996
-    - m_Data: 54430
+    - m_Data: 53998
+    - m_Data: 54000
+    - m_Data: 54002
+    - m_Data: 54434
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -2193,13 +2194,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 53984
-    - m_Data: 53986
-    - m_Data: 53988
     - m_Data: 53990
     - m_Data: 53992
     - m_Data: 53994
     - m_Data: 53996
+    - m_Data: 53998
+    - m_Data: 54000
+    - m_Data: 54002
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -2226,8 +2227,9 @@ MonoBehaviour:
       m_Icon: {fileID: 0}
       m_ResourceFile: 
   m_ListAreaState:
-    m_SelectedInstanceIDs: []
-    m_LastClickedInstanceID: 0
+    m_SelectedInstanceIDs:
+    - m_Data: 56874
+    m_LastClickedInstanceID: 56874
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 0

@@ -189,9 +189,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActorCharapter
   MyAnimator: {fileID: 6875164904256994876}
   MyRigidbody: {fileID: 5498445192315834764}
-  MyMoveSpeed: 0.015
-  MyRotateSpeed: 300
-  dialogueActorName: Seller
+  MyMoveSpeed: 0.0225
+  MyRotateSpeed: 450
   speechBubbleAnchor: {fileID: 619942989939617516}
 --- !u!4 &406045789174979550 stripped
 Transform:

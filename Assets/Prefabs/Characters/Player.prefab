@@ -766,8 +766,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player
   MyAnimator: {fileID: 6875164904256994876}
   MyRigidbody: {fileID: 7442628728495409567}
-  MyMoveSpeed: 0.015
-  MyRotateSpeed: 300
+  MyMoveSpeed: 0.0225
+  MyRotateSpeed: 450
   speechBubbleAnchor: {fileID: 1392574285553782705}
   attackSound: {fileID: 3819927356865658536}
   damageSound: {fileID: 5667321880255781188}

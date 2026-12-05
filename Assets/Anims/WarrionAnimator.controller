@@ -129,7 +129,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Walk
-  m_Speed: 1
+  m_Speed: 1.3
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -2614471981997378517}
@@ -314,7 +314,7 @@ AnimatorStateMachine:
     m_Position: {x: 160, y: 444, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1254310024283518095}
-    m_Position: {x: 591, y: 449, z: 0}
+    m_Position: {x: 590, y: 450, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 475506871806361216}
     m_Position: {x: 190, y: 200, z: 0}
