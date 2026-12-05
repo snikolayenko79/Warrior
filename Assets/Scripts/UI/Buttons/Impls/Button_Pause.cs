@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class Button_Pause : MonoBehaviour
+public class Button_Pause : MonoBehaviour, IButton
 {
     private IUIManager _uiManager;
     private GameObject _pauseMenuPrefab;

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class Button_CloseView: MonoBehaviour
+public class Button_CloseView: MonoBehaviour, IButton
 {
     private IUIManager _uiManager;
 

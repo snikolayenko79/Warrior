@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class Button_Resume : MonoBehaviour
+public class Button_Resume : MonoBehaviour, IButton
 {
     private IUIManager _uiManager;
 

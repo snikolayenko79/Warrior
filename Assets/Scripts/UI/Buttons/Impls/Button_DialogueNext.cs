@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class Button_DialogueNext : MonoBehaviour
+public class Button_DialogueNext : MonoBehaviour, IButton
 {
     private IDialogManager _dialogManager;
 

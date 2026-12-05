@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class Button_MainMenu : MonoBehaviour
+public class Button_Continue : MonoBehaviour, IButton
 {
     private ISceneLoader _sceneLoader;
 
@@ -13,7 +13,6 @@ public class Button_MainMenu : MonoBehaviour
 
     public void OnClick()
     {
-        Time.timeScale = 1;
-        _sceneLoader.LoadScene("MainMenu");
+        _sceneLoader.LoadScene(Profile.GetVar<string>("LastLocationName", "World1"));
     }
 }

@@ -80,13 +80,6 @@ namespace Scenario
             string lastLocation = Profile.GetVar<string>("LastLocationName");
             bool isFirstAppear = string.IsNullOrEmpty(lastLocation);
             
-            if (isFirstAppear)
-            {
-                // На всякий случай очистим профиль игрока. Чтобы все в нуля начиналось.
-                Profile.ResetPlayerAsync();
-                _inventory.RemoveItemFromInventory(defaultInventoryItem);
-            }
-            
             GetEntranceData(isFirstAppear, locationName, lastLocation, out Transform spawnPoint, out SpecifiedPath path);
 
             if (!spawnPoint)
@@ -108,7 +101,6 @@ namespace Scenario
             Profile.SetVar<string>("LastLocationName", locationName);
             
             // ИДЕМ ОТ ТОЧКИ СПАВНА ДО ЗАДАННОЙ ПОЗИЦИИ
-            Debug.Log(path);
             if (!path.IsUnityNull())
             {
                 player.CurrentPath = path;
@@ -160,11 +152,9 @@ namespace Scenario
             {
                 spawnPoint = entrances[0].spawnPoint;
                 path = entrances[0].path;
-                Debug.Log("1");
             }
             else if (locationName != lastLocation)
             {
-                Debug.Log("2");
                 for (int i = 0; i < entrances.Count; i++)
                 {
                     Entrance entrance = entrances[i];
@@ -172,16 +162,12 @@ namespace Scenario
                     {
                         spawnPoint = entrance.spawnPoint;
                         path = entrance.path;
-                        Debug.Log(spawnPoint);
-                        Debug.Log(path);
-                        Debug.Log(entrance);
                         return;
                     }
                 }
             }
             else
             {
-                Debug.Log("4");
                 Entrance entrance = entrances[0];
                 spawnPoint = entrance.path ? entrance.path.GetFinishWayPoint() : entrance.spawnPoint;
             }

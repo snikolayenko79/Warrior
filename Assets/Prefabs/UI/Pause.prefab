@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 322.9, y: 580}
+  m_SizeDelta: {x: 400, y: 580}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7363532726159920303
 CanvasRenderer:
@@ -650,7 +650,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2972472365860356044, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_Name
-      value: ButtonEnd
+      value: ButtonMM
       objectReference: {fileID: 0}
     - target: {fileID: 2972472365860356044, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_IsActive
@@ -662,7 +662,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_text
-      value: End
+      value: Main menu
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSize

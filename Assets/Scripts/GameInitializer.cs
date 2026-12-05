@@ -12,8 +12,6 @@ public class GameInitializer : MonoBehaviour
     private UIManager _uiManager;
 
     private IUIView _loadingView;
-
-    private delegate void OnInitialized();
     
     [Inject]
     public void Construct(ISceneLoader sceneLoader,  UIManager uiManager)
@@ -29,20 +27,13 @@ public class GameInitializer : MonoBehaviour
             AfterInitialize);
     }
 
-    private async Task InitializeAsync(OnInitialized callback)
+    private async Task InitializeAsync(Action onComplete)
     {
         try
         {
-            await Profile.LoadCommonAsync();
-            await Profile.LoadPlayerAsync(Profile.ProfileKeys.DEFAULT_PLAYER_NAME);
-            await Profile.SaveAllAsync();
-            
+            await Profile.InitializeAsync();
             await Task.Delay(1000);
-
-            if (this != null)
-            {
-                callback?.Invoke();
-            }
+            onComplete?.Invoke();
         }
         catch (Exception ex)
         {

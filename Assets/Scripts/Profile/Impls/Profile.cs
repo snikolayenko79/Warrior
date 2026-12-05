@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -34,21 +35,63 @@ public static class Profile
         return Saver.ProfileFolder;
     }
     
+    public static async Task InitializeAsync(Action onComplete = null)
+    {
+        try
+        {
+            await LoadCommonAsync();
+            await LoadPlayerAsync(Profile.ProfileKeys.DEFAULT_PLAYER_NAME);
+            await SaveAllAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogException(ex);
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
+    }
+    
     // --- ЗАГРУЗКА ---
     
-    public static async Task LoadCommonAsync()
+    private static async Task LoadCommonAsync(Action onComplete = null)
     {
-        DataStorage.CommonData = await Saver.LoadAsync<ProfileData>(ProfileKeys.COMMON_FILE_NAME);
-        IsCommonLoaded = true;
+        try
+        {
+            DataStorage.CommonData = await Saver.LoadAsync<ProfileData>(ProfileKeys.COMMON_FILE_NAME);
+            IsCommonLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Load common profile error: {ex}");
+            IsCommonLoaded = false;
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
 
-    public static async Task LoadPlayerAsync(string playerId)
+    private static async Task LoadPlayerAsync(string playerId, Action onComplete = null)
     {
-        _currentPlayerId = playerId;
-        string fileName = $"{ProfileKeys.PLAYER_FILE_PREFIX}{playerId}";
-        
-        DataStorage.PlayerData = await Saver.LoadAsync<ProfileData>(fileName);
-        IsPlayerLoaded = true;
+        try
+        {
+            _currentPlayerId = playerId;
+            string fileName = $"{ProfileKeys.PLAYER_FILE_PREFIX}{playerId}";
+
+            DataStorage.PlayerData = await Saver.LoadAsync<ProfileData>(fileName);
+            IsPlayerLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Load player profile error: {ex}");
+            IsPlayerLoaded = false;
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
     
     public static void LoadCommonSync()
@@ -74,7 +117,7 @@ public static class Profile
     /// <summary>
     /// Запланировать сохранение профиля игрока через 1.5 сек после последнего изменения.
     /// </summary>
-    public static void RequestSavePlayer()
+    private static void RequestSavePlayer()
     {
         _isPlayerDirty = true;
 
@@ -89,7 +132,7 @@ public static class Profile
     /// <summary>
     /// Запланировать сохранение общих настроек через 1.5 сек после последнего изменения.
     /// </summary>
-    public static void RequestSaveCommon()
+    private static void RequestSaveCommon()
     {
         _isCommonDirty = true;
 
@@ -133,39 +176,90 @@ public static class Profile
     }
 
     // --- ПРЯМОЕ (МГНОВЕННОЕ) СОХРАНЕНИЕ ---
-    public static async Task SaveCommonAsync()
+    public static async Task SaveCommonAsync(Action onComplete = null)
     {
-        await Saver.SaveAsync(ProfileKeys.COMMON_FILE_NAME, DataStorage.CommonData);
+        try
+        {
+            await Saver.SaveAsync(ProfileKeys.COMMON_FILE_NAME, DataStorage.CommonData);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Save common profile error: {ex}");
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
 
-    public static async Task SavePlayerAsync()
+    public static async Task SavePlayerAsync(Action onComplete = null)
     {
-        string fileName = $"{ProfileKeys.PLAYER_FILE_PREFIX}{_currentPlayerId}";
-        await Saver.SaveAsync(fileName, DataStorage.PlayerData);
+        try
+        {
+            string fileName = $"{ProfileKeys.PLAYER_FILE_PREFIX}{_currentPlayerId}";
+            await Saver.SaveAsync(fileName, DataStorage.PlayerData);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Save player profile error: {ex}");
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
 
     // Параллельное сохранение обоих профилей
-    public static async Task SaveAllAsync()
+    public static async Task SaveAllAsync(Action onComplete = null)
     {
-        await Task.WhenAll(SaveCommonAsync(), SavePlayerAsync());
+        try
+        {
+            await Task.WhenAll(SaveCommonAsync(), SavePlayerAsync());
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
     
     /// <summary>
     /// Немедленно сохраняет только те профили, в которых есть несохраненные изменения.
     /// Идеально для OnApplicationPause и OnApplicationQuit.
     /// </summary>
-    public static async Task FlushPendingSavesAsync()
+    public static async Task FlushPendingSavesAsync(Action onComplete = null)
     {
-        Task commonTask = _isCommonDirty ? SaveCommonAsync() : Task.CompletedTask;
-        Task playerTask = _isPlayerDirty ? SavePlayerAsync() : Task.CompletedTask;
+        try
+        {
+            Task commonTask = _isCommonDirty ? SaveCommonAsync() : Task.CompletedTask;
+            Task playerTask = _isPlayerDirty ? SavePlayerAsync() : Task.CompletedTask;
 
-        await Task.WhenAll(commonTask, playerTask);
+            await Task.WhenAll(commonTask, playerTask);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"FlushPendingSavesAsync error: {ex}");
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
 
-    public static async Task ResetPlayerAsync()
+    public static async Task ResetPlayerAsync(Action onComplete = null)
     {
-        DataStorage.PlayerData.Clear();
-        await SavePlayerAsync();
+        try
+        {
+            DataStorage.PlayerData?.Clear();
+            await SavePlayerAsync();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Reset player profile error: {ex}");
+        }
+        finally
+        {
+            onComplete?.Invoke();
+        }
     }
 
     public static void SetVar<T>(string varName, T varValue, bool bCommon = false)

@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class Button_Start : MonoBehaviour
+public class Button_MainMenu : MonoBehaviour, IButton
 {
     private ISceneLoader _sceneLoader;
 
@@ -13,6 +13,7 @@ public class Button_Start : MonoBehaviour
 
     public void OnClick()
     {
-        _sceneLoader.LoadScene("World1");
+        Time.timeScale = 1;
+        _sceneLoader.LoadScene("MainMenu");
     }
 }
