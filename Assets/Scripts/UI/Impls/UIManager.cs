@@ -109,10 +109,13 @@ public class UIManager : IUIManager, IInitializable, IDisposable
         IUIView newView = CreateView(popupPrefab, args);
         
         // TODO. Логика не совсем правильная. Если модальное новое окно, то лочить нужно все нижние.
-        
+
         if (newView.IsModal)
-            _activeWindow.SetInteractable(false);
-            
+        {
+            if (!_activeWindow.IsUnityNull())
+                _activeWindow.SetInteractable(false);
+        }
+
         // Если новое окно требует паузу — останавливаем время
         if (newView.PauseTime)
             Time.timeScale = 0f;

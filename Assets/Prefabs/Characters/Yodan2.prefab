@@ -553,6 +553,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.002634062
       objectReference: {fileID: 0}
+    - target: {fileID: -6796009744405785935, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b6a615020da3b6547970327749fa81f2, type: 2}
     - target: {fileID: -6743266345602328875, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0.00007164547
@@ -1113,7 +1117,6 @@ MonoBehaviour:
   MyRigidbody: {fileID: 3255919575287677413}
   MyMoveSpeed: 0.012
   MyRotateSpeed: 150
-  dialogueActorName: Yodan2
   speechBubbleAnchor: {fileID: 3671525903324294428}
   attackSound: {fileID: 7188852805751229752}
   damageSound: {fileID: 7316596832021273874}

@@ -76,7 +76,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d8b36c48112662479a67d45b317f740, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.BossSpawnLogic
-  bossPrefab: {fileID: 8865622585812231216, guid: e49abe05ca165f140949d5afbc2faf0e, type: 3}
+  bossPrefab: {fileID: 8865622585812231216, guid: be5be2f510de8e342a991642ab8a43ff, type: 3}
   defaultWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
   spawnPoint: {fileID: 5021092715465939669}
   bossName: Boss

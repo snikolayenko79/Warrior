@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddb88a888e2ff104fa6f0ee5083f2cc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.FrostYodanAppearanceLogic
-  prefab: {fileID: 8865622585812231216, guid: 1496f393d4fe1f3478d8d9ce9ec500b3, type: 3}
+  prefab: {fileID: 8865622585812231216, guid: 9b4a8011fc44117489224ac4c3f8ee4e, type: 3}
   defaultWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
   spawnPoint: {fileID: 3201911928410128697}
   path: {fileID: 3470519435454111627}

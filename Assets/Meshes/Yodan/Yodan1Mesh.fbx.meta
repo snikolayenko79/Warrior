@@ -3,7 +3,12 @@ guid: 01989ca0c0069024ba27d4044c24da98
 ModelImporter:
   serializedVersion: 24300
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: assets_textures_Yodan1.bmp
+    second: {fileID: 2100000, guid: 9d164d49db84bc6438d7b9a95cc616e0, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
