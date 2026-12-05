@@ -49,7 +49,7 @@ public class NewInputEventSource : MonoBehaviour, IInputEventSource
             // Генерируем событие только при изменении состояния (чтобы не спамить нулями)
             if (context.performed || context.canceled)
             {
-                OnInputAction?.Invoke(hardwareActionName, new InputContext(vectorVal));
+                ActionTriggered(hardwareActionName, new InputContext(vectorVal));
             }
         }
         else if (context.valueType == typeof(float))
@@ -59,7 +59,7 @@ public class NewInputEventSource : MonoBehaviour, IInputEventSource
             
             if (context.performed || context.canceled)
             {
-                OnInputAction?.Invoke(hardwareActionName, new InputContext(floatVal));
+                ActionTriggered(hardwareActionName, new InputContext(floatVal));
             }
         }
         else
@@ -68,12 +68,17 @@ public class NewInputEventSource : MonoBehaviour, IInputEventSource
             // performed = кнопка зажата (1.0), canceled = кнопку отпустили (0.0)
             if (context.performed)
             {
-                OnInputAction?.Invoke(hardwareActionName, new InputContext(1f));
+                ActionTriggered(hardwareActionName, new InputContext(1f));
             }
             else if (context.canceled)
             {
-                OnInputAction?.Invoke(hardwareActionName, new InputContext(0f));
+                ActionTriggered(hardwareActionName, new InputContext(0f));
             }
         }
+    }
+
+    public void ActionTriggered(string actionName, InputContext inputContext)
+    {
+        OnInputAction?.Invoke(actionName, inputContext);
     }
 }

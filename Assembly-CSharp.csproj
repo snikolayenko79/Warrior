@@ -129,13 +129,14 @@
     <Compile Include="Assets\Scripts\GameManager\GameManager.cs" />
     <Compile Include="Assets\Scripts\Weapons\Impls\BladedWeapon.cs" />
     <Compile Include="Assets\Scripts\Zenject\CommonWorldInstaller.cs" />
-    <Compile Include="Assets\Scripts\Charapters\Spells\SpellController.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\IButton.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Spells\SpellController.cs" />
     <Compile Include="Assets\Scripts\Dialogues\IDialogueManager.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourAttackPlayer.cs" />
     <Compile Include="Assets\Scripts\Charapters\Move\IMoveController.cs" />
     <Compile Include="Assets\Scripts\Inventory\Logic\IInventoryUseLogic.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\Impls\Button_MainMenu.cs" />
+    <Compile Include="Assets\Scripts\UI\Buttons\Impls\Android\Button_Input.cs" />
     <Compile Include="Assets\Scripts\Charapters\Spells\ISpellCaster.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIViewFactory.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIViewText.cs" />

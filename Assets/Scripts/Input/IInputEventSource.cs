@@ -30,4 +30,5 @@ public struct InputContext
 public interface IInputEventSource
 {
     event Action<string, InputContext> OnInputAction;
+    void ActionTriggered(string actionName, InputContext inputContext);
 }

@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 997
   m_ShowMode: 4
-  m_Title: Game
+  m_Title: Console
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -695,8 +695,16 @@ MonoBehaviour:
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -10040
-      - m_Data: -9880
+      - m_Data: -31458
+      - m_Data: -10242
+      - m_Data: -9968
+      - m_Data: -8274
+      - m_Data: -7716
+      - m_Data: -6890
+      - m_Data: -3154
+      - m_Data: -2128
+      - m_Data: -2116
+      - m_Data: -2096
       - m_Data: -1336
       m_RenameOverlay:
         m_UserAcceptedRename: 0
@@ -1222,8 +1230,8 @@ MonoBehaviour:
     m_FarClip: 10000
     m_DynamicClip: 1
     m_OcclusionCulling: 0
-  m_LastSceneViewRotation: {x: 0.29728654, y: -0.6121802, z: 0.26611605, w: 0.68276155}
-  m_LastSceneViewOrtho: 1
+  m_LastSceneViewRotation: {x: -0.36364588, y: 0.02430994, z: -0.009484034, w: -0.9311766}
+  m_LastSceneViewOrtho: 0
   m_Viewpoint:
     m_SceneView: {fileID: 15}
     m_CameraOverscanSettings:
@@ -2138,21 +2146,22 @@ MonoBehaviour:
   m_FolderTreeState:
     scrollPos: {x: 0, y: 79}
     m_SelectedIDs:
-    - m_Data: 51428
+    - m_Data: 51494
     m_LastClickedID:
-      m_Data: 51428
+      m_Data: 51494
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51006
-    - m_Data: 51008
-    - m_Data: 51010
-    - m_Data: 51012
-    - m_Data: 51014
-    - m_Data: 51016
-    - m_Data: 51018
-    - m_Data: 51470
-    - m_Data: 51482
-    - m_Data: 52942
+    - m_Data: 51066
+    - m_Data: 51068
+    - m_Data: 51070
+    - m_Data: 51072
+    - m_Data: 51074
+    - m_Data: 51076
+    - m_Data: 51078
+    - m_Data: 51530
+    - m_Data: 51548
+    - m_Data: 63528
+    - m_Data: 63534
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -2186,13 +2195,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 51006
-    - m_Data: 51008
-    - m_Data: 51010
-    - m_Data: 51012
-    - m_Data: 51014
-    - m_Data: 51016
-    - m_Data: 51018
+    - m_Data: 51066
+    - m_Data: 51068
+    - m_Data: 51070
+    - m_Data: 51072
+    - m_Data: 51074
+    - m_Data: 51076
+    - m_Data: 51078
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
