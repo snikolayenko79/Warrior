@@ -302,7 +302,6 @@ GameObject:
   m_Component:
   - component: {fileID: 912338250377688490}
   - component: {fileID: 3689145447970261804}
-  - component: {fileID: 7592478761136206224}
   m_Layer: 0
   m_Name: CharapterFactory
   m_TagString: Untagged
@@ -337,18 +336,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ba2c6d5f11b2054eaf634e734d5becf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharapterFactory
---- !u!114 &7592478761136206224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5020633772115451386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d1ae74fc78cac8745821adad7459692e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ObjectPool
 --- !u!1 &5791682145558300586
 GameObject:
   m_ObjectHideFlags: 0

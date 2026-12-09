@@ -1,10 +1,15 @@
-using System;
 using UnityEngine;
-using System.Collections;
+using Zenject;
 
 public class CharacterFactory : MonoBehaviour, ICharacterFactory
 {
     private IObjectPool _objectPool = null;
+
+    [Inject]
+    public void Construct(IObjectPool objectPool)
+    {
+        _objectPool = objectPool;
+    }
 
     public GameObject SpawnCharapter(GameObject prefab, string characterName, Vector3 position, Quaternion rotation)
     {
@@ -13,13 +18,8 @@ public class CharacterFactory : MonoBehaviour, ICharacterFactory
 
         if (_objectPool == null)
         {
-            gameObject.TryGetComponent<IObjectPool>(out _objectPool);
-
-            if (_objectPool == null)
-            {
-                Debug.LogError($"На объекте фабрики {gameObject.name} отсутствует компонент наследующий интерфейс IObjectPool!", gameObject);
-                return null;
-            }
+            Debug.LogError($"Не найден класс наследующий интерфейс IObjectPool!", gameObject);
+            return null;
         }
 
         // 1. Извлекаем объект из пула (или инстанцируем, если пул пуст)

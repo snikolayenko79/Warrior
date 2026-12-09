@@ -29,5 +29,4 @@ public class ActorCharacter : Character, IDialogueActor
         base.OnEntityDestroy();
         _dialogueActorsRegistry.Unregister(this);
     }
-    
 }

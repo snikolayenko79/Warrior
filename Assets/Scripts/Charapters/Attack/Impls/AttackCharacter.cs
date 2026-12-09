@@ -132,7 +132,7 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, IDamageab
             Dead();
     }
     
-    public void Dead()
+    public virtual void Dead()
     {
         if (MyAnimator)
         {

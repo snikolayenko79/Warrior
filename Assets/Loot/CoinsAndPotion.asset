@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e865874e25856ea4aaed68d072bd96bd, type: 3}
+  m_Name: CoinsAndPotion
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  lootPrefabs:
+  - {fileID: 8788275007897211472, guid: 0d09a0bef1938ac43a814b03b257f780, type: 3}
+  - {fileID: 4975840015748237972, guid: 5809ca0256e9a00418244386f5774669, type: 3}

@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Zenject;
 
-public class ObjectPool : MonoBehaviour, IObjectPool
+public class ObjectPool : IObjectPool
 {
     private Dictionary<GameObject, Queue<GameObject>> _pooledObjects = new Dictionary<GameObject, Queue<GameObject>>();
 

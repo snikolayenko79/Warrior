@@ -1,0 +1,5 @@
+D:/Work/GitHub/Warrior/.utmp/RelWithDebInfo/2f5vc71h/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/Work/GitHub/Warrior/.utmp/RelWithDebInfo/2f5vc71h/arm64-v8a/CMakeFiles/rebuild_cache.dir
+D:/Work/GitHub/Warrior/.utmp/RelWithDebInfo/2f5vc71h/arm64-v8a/GameActivity/CMakeFiles/game.dir
+D:/Work/GitHub/Warrior/.utmp/RelWithDebInfo/2f5vc71h/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+D:/Work/GitHub/Warrior/.utmp/RelWithDebInfo/2f5vc71h/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir
