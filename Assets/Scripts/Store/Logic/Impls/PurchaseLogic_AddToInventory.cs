@@ -8,7 +8,6 @@ public class PurchaseLogic_AddToInventory : PurchaseLogic
     public UIView TextView;
     
     private IInventory _inventory;
-    
     private IUIManager _uiManager;
     
     [Inject]

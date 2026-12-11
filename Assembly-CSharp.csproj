@@ -111,6 +111,7 @@
     <Compile Include="Assets\Scripts\Charapters\Factory\ICharacterFactory.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\Impls\Inventory.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourFollowPath.cs" />
+    <Compile Include="Assets\Scripts\Loot\ILootItem.cs" />
     <Compile Include="Assets\Scripts\Store\Data\ICustomer.cs" />
     <Compile Include="Assets\Scripts\Store\Data\ICustomerData.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\ProfileData.cs" />
@@ -174,6 +175,8 @@
     <Compile Include="Assets\Scripts\UI\Impls\UIViewPause.cs" />
     <Compile Include="Assets\Scripts\GameInitializer.cs" />
     <Compile Include="Assets\Scripts\Scenario\ScenarioStageLogic.cs" />
+    <Compile Include="Assets\Scripts\Loot\Impls\Items\CoinsLoot.cs" />
+    <Compile Include="Assets\Scripts\Loot\Impls\Items\PotionLoot.cs" />
     <Compile Include="Assets\Scripts\Container\View\Impls\ContainerItemView.cs" />
     <Compile Include="Assets\Scripts\UI\IUIView.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIView.cs" />
@@ -185,6 +188,7 @@
     <Compile Include="Assets\Scripts\Container\View\IContainerItemView.cs" />
     <Compile Include="Assets\Scripts\Charapters\Move\MoveController.cs" />
     <Compile Include="Assets\Scripts\Charapters\Base\Impls\CharacterData.cs" />
+    <Compile Include="Assets\Scripts\Loot\Impls\LootItem.cs" />
     <Compile Include="Assets\Scripts\Data\IData.cs" />
     <Compile Include="Assets\Scripts\Charapters\Spells\ISpellController.cs" />
     <Compile Include="Assets\Scripts\Spells\Impls\FireBall.cs" />

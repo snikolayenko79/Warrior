@@ -6,11 +6,13 @@ public class LootDropController : IInitializable, IDisposable
 {
     private readonly ILootRegistry _registry;
     private readonly ObjectPool _objectPool;
+    private readonly Action<ILootItem> _returnAction; // Кешируем делегат один раз!
 
     public LootDropController(ILootRegistry registry, ObjectPool objectPool)
     {
         _registry = registry;
         _objectPool = objectPool;
+        _returnAction = ReturnLootToPool;
     }
 
     public void Initialize()
@@ -34,10 +36,24 @@ public class LootDropController : IInitializable, IDisposable
 
         foreach (var drop in source.LootTable.Roll())
         {
-            Debug.Log("Spawn " + drop.Prefab);
-            
             GameObject lootInstance = _objectPool.Get(drop.Prefab);
             lootInstance.transform.position = pos;
+            if (lootInstance.TryGetComponent<ILootItem>(out ILootItem loot))
+            {
+                loot.Init(_returnAction);
+            }
         }
+    }
+    
+    private void SpawnLootItem(GameObject prefab, Vector3 position)
+    {
+        GameObject go = _objectPool.Get(prefab);
+        LootItem loot = go.GetComponent<LootItem>();
+        loot.Init(_returnAction); // 0 байт аллокаций при спавне
+    }
+
+    private void ReturnLootToPool(ILootItem item)
+    {
+        _objectPool.ReturnToPool(item.GameObject);
     }
 }
