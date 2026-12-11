@@ -53,13 +53,13 @@ public class BehaviourPlayerAttack : BehaviourBase
         
         if (logicalActionName == "Spell" && context.FloatValue == 0)
         {
-            if (_spellcaster == null || _spellcaster.IsDead || _spellcaster.AvailableSpells.Count == 0)
+            if (_spellcaster == null || _spellcaster.IsDead || _spellcaster.KnownSpells.Count == 0)
                 return;
 
             if (!_spellcaster.IsSpellCast)
             {
                 _spellcaster.IsSpellCast = true;
-                _spellcaster.SelectedSpell = _spellcaster.AvailableSpells[0];
+                _spellcaster.SelectedSpell = _spellcaster.KnownSpells[0];
             }
         }
     }

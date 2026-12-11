@@ -9,6 +9,7 @@ public interface IAttackController
     void RegisterAttackable(IAttackable attackable);
     void UnregisterAttackable(IAttackable attackable);
     
+    WeaponData GetWeapon(string weaponName);
     void SelectWeapon(IAttacker attacker, WeaponData weapon);
     
     void UpdateAttack(IAttacker attacker);

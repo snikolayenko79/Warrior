@@ -17,6 +17,9 @@ public class LootDropController : IInitializable, IDisposable
 
     public void Initialize()
     {
+        foreach (var source in _registry.Sources)
+            SubscribeSource(source);
+
         _registry.OnSourceRegistered += SubscribeSource;
         _registry.OnSourceUnregistered += UnsubscribeSource;
     }
@@ -27,10 +30,19 @@ public class LootDropController : IInitializable, IDisposable
         _registry.OnSourceUnregistered -= UnsubscribeSource;
     }
 
-    private void SubscribeSource(ILootSource source) => source.OnLootReady += HandleLootReady;
-    private void UnsubscribeSource(ILootSource source) => source.OnLootReady -= HandleLootReady;
+    private void SubscribeSource(ILootSource source)
+    {
+        if (!source.LootTable.IsUnityNull())
+            source.OnLootReady += HandleLootReady;
+    }
 
-    private void HandleLootReady(ILootSource source, Vector3 pos)
+    private void UnsubscribeSource(ILootSource source)
+    {
+        if (!source.LootTable.IsUnityNull())
+            source.OnLootReady -= HandleLootReady;
+    }
+
+private void HandleLootReady(ILootSource source, Vector3 pos)
     {
         _registry.Unregister(source); // сразу снимаем с учёта при смерти
 

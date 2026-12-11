@@ -1,9 +1,11 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class SpellController : MonoBehaviour, ISpellController
 {   
     [Tooltip("Леер врагов (противоположной стороны).")]
     public LayerMask enemyLayer;
+    public List<SpellData> allSpells = new List<SpellData>();
     
     public void UpdateSpellCast(ISpellCaster caster)
     {
@@ -50,12 +52,20 @@ public class SpellController : MonoBehaviour, ISpellController
                 caster.IsSpellCastStarted = false;
         });
     }
-    
-    public void AddSpell(ISpellCaster caster, SpellData spell)
+
+    public SpellData GetSpell(string spellName)
     {
-        if (!caster.AvailableSpells.Contains(spell))
+        foreach (var spell in allSpells)
         {
-            caster.AvailableSpells.Add(spell);
+            if (spell.spellName == spellName)
+                return spell;
         }
+
+        return null;
+    }
+    
+    public void KnowSpell(ISpellCaster caster, SpellData spell)
+    {
+        caster.KnowSpell(spell);
     }
 }

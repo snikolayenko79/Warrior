@@ -50,8 +50,8 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, IDamageab
     
     public WeaponData SelectedWeapon
     {
-        get => _selectedWeapon;
-        set  => _selectedWeapon = value;
+        get => CurrentAttackCharacterData.SelectedWeapon;
+        set  => CurrentAttackCharacterData.SelectedWeapon = value;
     }
     
     public Transform WeaponPoint => weaponPoint;

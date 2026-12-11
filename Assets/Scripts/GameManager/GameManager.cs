@@ -20,12 +20,15 @@ public class GameManager : MonoBehaviour, IGameManager
     
     private ICharacterFactory _characterFactory;
 
+    private IAttackController _attackController;
+
     private int _gameplayLock = 0;
 
     [Inject]
-    public void Construct(ICharacterFactory characterFactory)
+    public void Construct(ICharacterFactory characterFactory, IAttackController attackController)
     {
         _characterFactory = characterFactory;
+        _attackController = attackController;
     }
     
     public GameObject CreateCharacter(string characterName, GameObject prefab, Vector3 position, Quaternion rotation, SideType side)
@@ -64,6 +67,12 @@ public class GameManager : MonoBehaviour, IGameManager
             {
                 // Если патруля нет (например, статичная турель), навигатор по умолчанию отсутствует
                 character.CurrentPath = null;
+            }
+
+            if (character is IAttacker attacker)
+            {
+                if (!attacker.SelectedWeapon.IsUnityNull())
+                    _attackController.SelectWeapon(attacker, attacker.SelectedWeapon);
             }
 
             // 5. Регистрируем сущность в глобальной системе симуляции движения

@@ -6,7 +6,7 @@ public class AttackController : MonoBehaviour, IAttackController
     [Tooltip("Леер врагов (противоположной стороны).")]
     public LayerMask playerLayer;
     public LayerMask enemyLayer;
-    
+    public List<WeaponData> allWeapons = new List<WeaponData>();
     public float attackDistance = 0.3f;
     
     private List<IAttacker> _attackers = new List<IAttacker>();
@@ -126,8 +126,22 @@ public class AttackController : MonoBehaviour, IAttackController
         });
     }
     
+    public WeaponData GetWeapon(string weaponName)
+    {
+        foreach (var weapon in allWeapons)
+        {
+            if (weapon.weaponName == weaponName)
+                return weapon;
+        }
+
+        return null;
+    }
+    
     public void SelectWeapon(IAttacker attacker, WeaponData weapon)
     {
+        if (attacker.IsUnityNull() || !weapon)
+            return;
+        
         attacker.SelectedWeapon = weapon;
         
         if (attacker.CurrentWeaponObject)

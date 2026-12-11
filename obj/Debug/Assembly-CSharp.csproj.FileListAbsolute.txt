@@ -531,3 +531,8 @@ D:\Work\GitHub\Warrior\obj\Debug\Assembly-CSharp.csproj.CoreCompileInputs.cache
 D:\Work\GitHub\Warrior\obj\Debug\Assembly.44154EF1.Up2Date
 D:\Work\GitHub\Warrior\obj\Debug\Assembly-CSharp.dll
 D:\Work\GitHub\Warrior\obj\Debug\Assembly-CSharp.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Assembly-CSharp\Unity.Android.Gradle.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Assembly-CSharp\Unity.Android.Types.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Assembly-CSharp\NiceIO.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Assembly-CSharp\Unity.Android.Types.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Assembly-CSharp\Unity.Android.Gradle.pdb

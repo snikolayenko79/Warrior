@@ -47,13 +47,12 @@ public class Player : AttackCharacter, ISpellCaster, ICustomer, IInventoryOwner
         set => _inventory = value;
     }
     
-    private List<SpellData> _availableSpells = new List<SpellData>();
     [SerializeField] Transform spellSpawnPoint;
     
-    public List<SpellData> AvailableSpells
+    public IReadOnlyList<SpellData> KnownSpells => playerData.KnownSpells;
+    public void KnowSpell(SpellData spell)
     {
-        get => _availableSpells;
-        set  => _availableSpells = value;
+        playerData.KnowSpell(spell);
     }
 
     public Transform SpellSpawnPoint => spellSpawnPoint;

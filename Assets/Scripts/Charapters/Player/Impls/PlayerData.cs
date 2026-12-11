@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 using Zenject;
 
 public class PlayerData : AttackCharacterData, ICustomerData, ISavable
@@ -7,6 +6,9 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
     [SerializeField]private int coinsInit;
     
     private int _currentCoins;
+    
+    private IAttackController _attackController;
+    private ISpellController _spellController;
 
     public int Coins
     {
@@ -16,6 +18,13 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
             _currentCoins = value;
             RaiseDataChanged();
         }
+    }
+
+    [Inject]
+    public void Construct(IAttackController attackController, ISpellController spellController)
+    {
+        _attackController = attackController;
+        _spellController = spellController;
     }
     
     public override void OnInitialize()
@@ -34,7 +43,13 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
         Profile.SetVar<float>(Container.Name  + "_health", _currentHealth);
         Profile.SetVar<int>(Container.Name  + "_coins", _currentCoins);
         Profile.SetVar<int>(Container.Name  + "_experience", _currentExperience);
-        
+        Profile.SetVar<string>(Container.Name  + "_selWeapon", SelectedWeapon.weaponName);
+        Profile.SetVar<int>(Container.Name  + "_knownSpellCount", _knownSpells.Count);
+        for (int i = 0; i < _knownSpells.Count; i++)
+        {
+            SpellData spell = _knownSpells[i];
+            Profile.SetVar<string>(Container.Name  + "_knownSpell_" + i.ToString(), spell.IsUnityNull() ? "" : spell.spellName);
+        }
         Profile.SetVar<bool>(Container.Name  + "_isNewData", false);
     }
     
@@ -44,5 +59,20 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
         _currentHealth = Profile.GetVar<float>(Container.Name  + "_health", _currentMaxHealth);
         _currentCoins = Profile.GetVar<int>(Container.Name  + "_coins", coinsInit);
         _currentExperience = Profile.GetVar<int>(Container.Name  + "_experience", experienceInit);
+        string selWeapon = Profile.GetVar<string>(Container.Name  + "_selWeapon");
+        if (!string.IsNullOrEmpty(selWeapon))
+            _selectedWeapon = _attackController.GetWeapon(selWeapon);
+        
+        int spellsCount = Profile.GetVar<int>(Container.Name  + "_knownSpellCount", 0);
+        for (int i = 0; i < spellsCount; i++)
+        {
+            string spellName = Profile.GetVar<string>(Container.Name  + "_knownSpell_" + i.ToString());
+            if (!string.IsNullOrEmpty(selWeapon))
+            {
+                SpellData spell = _spellController.GetSpell(spellName);
+                if (spell)
+                    _knownSpells.Add(spell);
+            }
+        }
     }
 }

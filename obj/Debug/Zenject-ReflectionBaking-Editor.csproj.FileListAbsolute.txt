@@ -441,3 +441,12 @@ D:\Work\GitHub\Warrior\obj\Debug\Zenject-ReflectionBaking-Editor.csproj.CoreComp
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-.FFCD42B8.Up2Date
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-ReflectionBaking-Editor.dll
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-ReflectionBaking-Editor.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\Unity.Android.Gradle.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\Unity.Android.Types.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\UnityEditor.Android.Extensions.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\AndroidPlayerBuildProgram.Data.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\NiceIO.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\UnityEditor.Android.Extensions.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\Unity.Android.Types.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\Unity.Android.Gradle.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-ReflectionBaking-Editor\AndroidPlayerBuildProgram.Data.pdb

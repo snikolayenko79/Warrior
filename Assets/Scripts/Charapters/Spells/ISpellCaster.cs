@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 public interface ISpellCaster
 {
-    List<SpellData> AvailableSpells { get; set; }
+    IReadOnlyList<SpellData> KnownSpells { get; }
+    void KnowSpell(SpellData spell);
     Transform SpellSpawnPoint { get; }
     void Spell(SpellData spell = null);
     bool IsSpellCast { get; set; }

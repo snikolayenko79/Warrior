@@ -441,3 +441,12 @@ D:\Work\GitHub\Warrior\obj\Debug\Zenject-PoolMonitor-Editor.csproj.CoreCompileIn
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-.59DA5966.Up2Date
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-PoolMonitor-Editor.dll
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-PoolMonitor-Editor.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\Unity.Android.Gradle.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\Unity.Android.Types.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\UnityEditor.Android.Extensions.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\AndroidPlayerBuildProgram.Data.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\NiceIO.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\UnityEditor.Android.Extensions.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\Unity.Android.Types.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\Unity.Android.Gradle.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-PoolMonitor-Editor\AndroidPlayerBuildProgram.Data.pdb

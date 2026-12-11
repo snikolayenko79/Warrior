@@ -8,6 +8,8 @@ public class LootRegistry : ILootRegistry
     public event Action<ILootSource> OnSourceUnregistered;
 
     private readonly HashSet<ILootSource> _sources = new();
+    
+    public IReadOnlyCollection<ILootSource> Sources => _sources;
 
     public void Register(ILootSource source)
     {

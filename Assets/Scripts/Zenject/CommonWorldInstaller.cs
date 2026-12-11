@@ -47,15 +47,12 @@ public class CommonWorldInstaller : MonoInstaller
     
     public override void InstallBindings()
     {
-        Container.BindInterfacesAndSelfTo<LootRegistry>().AsSingle();
-        Container.BindInterfacesTo<LootDropController>().AsSingle();
-        
         Container.Bind<IGameManager>().FromInstance(gameManager);
         Container.BindInterfacesAndSelfTo<ObjectPool>().AsSingle();
         Container.Bind<ICharacterFactory>().FromInstance(characterFactory);
         Container.Bind<GameCharacterController>().FromInstance(gameCharacterController);
         Container.Bind<IAttackController>().FromInstance(_attackController);
-        Container.Bind<SpellController>().FromInstance(_spellController);
+        Container.Bind<ISpellController>().FromInstance(_spellController);
         Container.Bind<BehaviourPlayerMove>().FromInstance(_behaviourPlayerMove);
         Container.Bind<BehaviourPlayerAttack>().FromInstance(_behaviourPlayerAttack);
         Container.Bind<BehaviourPlayerInteract>().FromInstance(_behaviourPlayerInteract);
@@ -77,5 +74,8 @@ public class CommonWorldInstaller : MonoInstaller
         
         if (Camera.main.TryGetComponent<CameraMoverBase>(out CameraMoverBase cameraMover))
             Container.Bind<CameraMoverBase>().FromInstance(cameraMover).AsSingle();
+        
+        Container.BindInterfacesAndSelfTo<LootRegistry>().AsSingle();
+        Container.BindInterfacesTo<LootDropController>().AsSingle();
     }
 }

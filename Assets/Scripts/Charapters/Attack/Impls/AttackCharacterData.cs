@@ -1,5 +1,5 @@
 using UnityEngine;
-using System;
+using System.Collections.Generic;
 
 public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
 {
@@ -10,6 +10,8 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
     protected float _currentHealth;
     protected float _currentMaxHealth;
     protected int _currentExperience;
+    protected WeaponData _selectedWeapon;
+    protected List<SpellData> _knownSpells = new List<SpellData>();
     
     public float Health
     {
@@ -37,6 +39,27 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
         set
         {
             _currentExperience = value;
+            RaiseDataChanged();
+        }
+    }
+    
+    public WeaponData SelectedWeapon
+    {
+        get => _selectedWeapon;
+        set
+        {
+            _selectedWeapon = value;
+            RaiseDataChanged();
+        }
+    }
+    
+    public IReadOnlyList<SpellData> KnownSpells => _knownSpells;
+
+    public void KnowSpell(SpellData spell)
+    {
+        if (!_knownSpells.Contains(spell))
+        {
+            _knownSpells.Add(spell);
             RaiseDataChanged();
         }
     }

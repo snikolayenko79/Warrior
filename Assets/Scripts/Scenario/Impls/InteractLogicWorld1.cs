@@ -19,7 +19,7 @@ namespace  Scenario
         private IGameManager _gameManager;
         private IDialogManager _dialogManager;
         private IUIManager _uiManager;
-        private SpellController _spellController;
+        private ISpellController _spellController;
         private BehaviourPlayerInteract _behaviourInteract;
 
         private Dialogue _currentDialogue;
@@ -33,7 +33,7 @@ namespace  Scenario
             IGameManager gameManager,
             IDialogManager dialogManager,
             IUIManager uiManager,
-            SpellController spellController,
+            ISpellController spellController,
             BehaviourPlayerInteract behaviourInteract)
         {
             _scenarioManager = scenarioManager;
@@ -110,7 +110,7 @@ namespace  Scenario
             if (spellCaster.IsUnityNull())
                 return;
             
-            _spellController.AddSpell(spellCaster, fireBallSpell);
+            _spellController.KnowSpell(spellCaster, fireBallSpell);
 
             if (spellCaster is IMovable movable)
             {

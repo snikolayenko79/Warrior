@@ -4,7 +4,7 @@ using Zenject;
 public class PotionLoot : LootItem
 {
     [SerializeField] private InventoryItem item;
-    [SerializeField] private UIView textInventoryFull;
+    [SerializeField] private UIView textViewPrefab;
     
     private IInventory _inventory;
     private IUIManager _uiManager;
@@ -20,7 +20,7 @@ public class PotionLoot : LootItem
     {
         if (_inventory.ItemsCount >= _inventory.MaxItemsCount)
         {
-            _uiManager.CreateView(textInventoryFull.gameObject, "Your inventory is full!", (float)Screen.width/2.0f, (float)Screen.height*0.95f);
+            _uiManager.CreateView(textViewPrefab.gameObject, "Your inventory is full!", (float)Screen.width/2.0f, (float)Screen.height*0.2f);
             return false;
         }
         

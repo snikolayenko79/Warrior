@@ -114,4 +114,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PotionLoot
   item: {fileID: 11400000, guid: 2f5163264d0f4ac418e888dda45a9d46, type: 2}
-  textInventoryFull: {fileID: 5458947698040673073, guid: 0763754651dee7b4b999ad14c87dd423, type: 3}
+  textViewPrefab: {fileID: 5458947698040673073, guid: 0763754651dee7b4b999ad14c87dd423, type: 3}

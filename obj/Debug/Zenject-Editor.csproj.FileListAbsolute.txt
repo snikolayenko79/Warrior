@@ -439,3 +439,12 @@ D:\Work\GitHub\Warrior\obj\Debug\Zenject-Editor.csproj.CoreCompileInputs.cache
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-.EB1AFDF7.Up2Date
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-Editor.dll
 D:\Work\GitHub\Warrior\obj\Debug\Zenject-Editor.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\Unity.Android.Gradle.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\Unity.Android.Types.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\UnityEditor.Android.Extensions.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\AndroidPlayerBuildProgram.Data.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\NiceIO.dll
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\UnityEditor.Android.Extensions.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\Unity.Android.Types.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\Unity.Android.Gradle.pdb
+D:\Work\GitHub\Warrior\Temp\Bin\Debug\Zenject-Editor\AndroidPlayerBuildProgram.Data.pdb

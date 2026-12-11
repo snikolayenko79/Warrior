@@ -11,6 +11,14 @@ public class BehaviourPlayerInteract : BehaviourBase
     private IInteractor _playerInteractor;
     private IMovable _playerMovable;
     private IInputListener _inputListener;
+    private IDialogManager _dialogManager;
+    
+    [Inject]
+    public void Construct(IGameManager gameManager, IDialogManager dialogManager)
+    {
+        base.Construct(gameManager);
+        _dialogManager = dialogManager;
+    }
     
     public void SetInputListener(IInputListener inputListener)
     {
@@ -43,6 +51,13 @@ public class BehaviourPlayerInteract : BehaviourBase
 
     private void OnInputAction(string logicalActionName, InputContext context)
     {
+        if (_dialogManager.IsDialogueRunning)
+        {
+            if (logicalActionName == "Attack" && context.FloatValue == 0)
+                _dialogManager.DialogueNext();
+            return;
+        }
+
         if (_gameManager.IsUnityNull() || _gameManager.IsGameplayLocked())
             return;
         

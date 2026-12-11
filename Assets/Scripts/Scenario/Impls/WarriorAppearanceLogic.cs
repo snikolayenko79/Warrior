@@ -111,6 +111,9 @@ namespace Scenario
                 _gameCharacterController.StateEnd(player, _behaviourFollowPath);
             }
             
+            // ВКЛЮЧАЕМ ИНПУТ, ЧТОБЫ ИГРОК МОГ ЗАКРЫТЬ ДИАЛОГ
+            _gameCharacterController.StateStart(player, _behaviourPlayerInteract);
+            
             // ПЕРВАЯ РЕПЛИКА ИГРОКА ПРИ ПЕРВОМ ВХОДЕ
             if (isFirstAppear)
             {
@@ -123,10 +126,9 @@ namespace Scenario
             // ПРИВЯЗКА КАМЕРЫ К ИГРОКУ
             _cameraMover.SetTarget(player);
             
-            // ВКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА
+            // ВКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА, ПЕРЕМЕЩЕНИЕ И АТАКА
             _gameCharacterController.StateStart(player, _behaviourPlayerMove);
             _gameCharacterController.StateStart(player, _behaviourPlayerAttack);
-            _gameCharacterController.StateStart(player, _behaviourPlayerInteract);
             
             _gameManager.SetGameplayLocked(false);
         }
