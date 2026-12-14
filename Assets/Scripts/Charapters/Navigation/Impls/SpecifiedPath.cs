@@ -34,4 +34,7 @@ public class SpecifiedPath : MonoBehaviour, INavigationPath
     {
         return waypoints[waypoints.Count - 1];
     }
+    
+    public Vector3 PrevPosition { get; set; }
+    public float Speed { get; set; }
 }

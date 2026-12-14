@@ -2213,6 +2213,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: -4.29
       objectReference: {fileID: 0}
+    - target: {fileID: 7165193364853694176, guid: 6d6b4a5572aefb14cb4a053bda61ad73, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8272838225793961943, guid: 6d6b4a5572aefb14cb4a053bda61ad73, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.14

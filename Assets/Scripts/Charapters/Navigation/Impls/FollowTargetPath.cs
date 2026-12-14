@@ -24,4 +24,7 @@ public class FollowTargetPath : INavigationPath
         // Для преследования этот метод пустой, так как цель "живая" 
         // и мы никогда не "заканчиваем" маршрут, пока цель не сменится глобально.
     }
+
+    public Vector3 PrevPosition { get; set; }
+    public float Speed { get; set; }
 }

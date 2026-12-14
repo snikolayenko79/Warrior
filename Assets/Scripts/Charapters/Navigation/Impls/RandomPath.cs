@@ -29,4 +29,7 @@ public class RandomPath: INavigationPath
     {
         _targetPosition = Vector3.zero;
     }
+    
+    public Vector3 PrevPosition { get; set; }
+    public float Speed { get; set; }
 }

@@ -8,4 +8,7 @@ public interface INavigationPath
 
     // Вызывается контроллером, когда персонаж физически дошел до текущей точки.
     void NextTarget();
+    
+    Vector3 PrevPosition { get; set; }
+    float Speed { get; set; }
 }

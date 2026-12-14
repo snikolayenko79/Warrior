@@ -48,9 +48,17 @@ public class BehaviourFollowPath : MovableBehaviourBase
         float moveSpeed = Mathf.Lerp(movable.MoveSpeed, movable.MaxMoveSpeed, 20 * Time.deltaTime);
         float step = moveSpeed * 50 * Time.deltaTime;
         
+        float currDelta = (movable.Position - movable.CurrentPath.PrevPosition).sqrMagnitude;
+        float currSpeed = currDelta / Time.deltaTime;
+        movable.CurrentPath.PrevPosition = movable.Position;
+        movable.CurrentPath.Speed += (currSpeed - movable.CurrentPath.Speed) * 0.1f;
+        Debug.Log(movable.CurrentPath.Speed);
+
+        bool isStopped = movable.CurrentPath.Speed < movable.MoveSpeed/2;
         bool isReached = sqrDistance <= SqrTreshold || sqrDistance <= step*step;
         bool isOvershotClose = sqrDistance <= SqrOvershootRadius && Vector3.Dot(movable.Orientation, toTarget) <= 0;
-        if (isReached ||  isOvershotClose)
+        
+        if (isStopped || isReached ||  isOvershotClose)
         {
             // Дошли до точки на маршруте
             movable.CurrentPath.NextTarget();
