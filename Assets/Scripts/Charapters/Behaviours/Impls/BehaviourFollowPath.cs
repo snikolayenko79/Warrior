@@ -52,7 +52,6 @@ public class BehaviourFollowPath : MovableBehaviourBase
         float currSpeed = currDelta / Time.deltaTime;
         movable.CurrentPath.PrevPosition = movable.Position;
         movable.CurrentPath.Speed += (currSpeed - movable.CurrentPath.Speed) * 0.1f;
-        Debug.Log(movable.CurrentPath.Speed);
 
         bool isStopped = movable.CurrentPath.Speed < movable.MoveSpeed/2;
         bool isReached = sqrDistance <= SqrTreshold || sqrDistance <= step*step;

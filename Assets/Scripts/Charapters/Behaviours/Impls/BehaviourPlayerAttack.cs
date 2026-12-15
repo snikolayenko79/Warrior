@@ -39,28 +39,42 @@ public class BehaviourPlayerAttack : BehaviourBase
     {
         if (_gameManager.IsUnityNull() || _gameManager.IsGameplayLocked())
             return;
-        
-        if (logicalActionName == "Attack" && context.FloatValue == 0)
-        {
-            if (_attacker == null || _attacker.IsDead)
-                return;
 
-            if (!_attacker.IsAttacking)
+        if (context.FloatValue == 0)
+        {
+            if (logicalActionName == "Attack")
             {
-                _attacker.IsAttacking = true;
+                if (_attacker == null || _attacker.IsDead)
+                    return;
+
+                if (!_attacker.IsAttacking)
+                {
+                    _attacker.IsAttacking = true;
+                }
+            }
+            
+            if (logicalActionName == "Fireball" || logicalActionName == "IceBlock")
+            {
+                if (_spellcaster == null || _spellcaster.IsDead || _spellcaster.IsSpellCast)
+                    return;
+                
+                SpellData spell = GetKnownSpell(_spellcaster, logicalActionName);
+                if (spell)
+                {
+                    _spellcaster.IsSpellCast = true;
+                    _spellcaster.SelectedSpell = spell;
+                }
             }
         }
-        
-        if (logicalActionName == "Spell" && context.FloatValue == 0)
+    }
+    
+    private SpellData GetKnownSpell(ISpellCaster spellcaster, string spellName)
+    {
+        foreach (var spell in spellcaster.KnownSpells)
         {
-            if (_spellcaster == null || _spellcaster.IsDead || _spellcaster.KnownSpells.Count == 0)
-                return;
-
-            if (!_spellcaster.IsSpellCast)
-            {
-                _spellcaster.IsSpellCast = true;
-                _spellcaster.SelectedSpell = _spellcaster.KnownSpells[0];
-            }
+            if (spell && spell.spellName == spellName)
+                return spell;
         }
+        return null;
     }
 }

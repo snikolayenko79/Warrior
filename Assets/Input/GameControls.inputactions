@@ -37,7 +37,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Spell",
+                    "name": "Spell1",
                     "type": "Button",
                     "id": "a807dc77-d0d3-4e52-9de1-0b3f38371777",
                     "expectedControlType": "",
@@ -60,6 +60,16 @@
                     "name": "Interact",
                     "type": "Button",
                     "id": "7d7e5ab2-e029-4803-8bed-940cba6babcf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Spell2",
+                    "type": "Button",
+                    "id": "2213e598-307a-4c9d-89e1-8b1bdea99da2",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -170,11 +180,11 @@
                 {
                     "name": "",
                     "id": "65d8c3e3-9bee-47bd-ad7c-c45fe5813ee4",
-                    "path": "<Keyboard>/p",
+                    "path": "<Keyboard>/1",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Spell",
+                    "action": "Spell1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -208,6 +218,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interact",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6341ca1f-a039-4039-81dd-6ae4a4dbfc94",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Spell2",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

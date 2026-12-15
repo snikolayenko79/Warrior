@@ -90,7 +90,8 @@ public class InputRouter : IInputRouter
             { "Rotate", "Rotate" },
             { "Move", "Move" },
             { "Attack", "Attack" },
-            { "Spell", "Spell" }
+            { "Spell1", "Fireball" },
+            { "Spell2", "IceBlock" }
         };
     }
 }

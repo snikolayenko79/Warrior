@@ -23,7 +23,7 @@ public class FireBall : SpellBehaviour
         float elapsedTime;
         Color clr;
             
-        GameObject projectile = Instantiate(projectilePrefab, caster.SpellSpawnPoint.position, caster.SpellSpawnPoint.rotation);
+        GameObject projectile = Instantiate(projectilePrefab, caster.SpellSpawnPoint.position, caster.SpellSpawnPoint.rotation * projectilePrefab.transform.rotation);
         projectile.transform.SetParent(this.transform, true);// отвязываем от персонажа, чтобы не влияло перемещение персонажа
         Renderer meshRenderer = projectile.GetComponentInChildren<Renderer>();
         if (meshRenderer)
@@ -84,7 +84,6 @@ public class FireBall : SpellBehaviour
           }
 
           onSpellReadyToDamage(explosion.GetComponent<Collider>());
-          
           Destroy(explosion.gameObject);
     }
 }

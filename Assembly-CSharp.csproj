@@ -76,6 +76,7 @@
     <Compile Include="Assets\Scripts\Scenario\Impls\ExitLogicWillagers.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\ExitLogicEnemies.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\WarriorAppearanceLogic.cs" />
+    <Compile Include="Assets\Scripts\Spells\Impls\IceBlock.cs" />
     <Compile Include="Assets\Scripts\SceneManagament\Impls\SceneLoader.cs" />
     <Compile Include="Assets\Scripts\UI\IUImanager.cs" />
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverFollowByPlayer.cs" />

@@ -428,7 +428,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputListener
   myActionsName:
   - Attack
-  - Spell
+  - Fireball
+  - IceBlock
 --- !u!114 &5032532659843838979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -585,6 +586,7 @@ MonoBehaviour:
     m_Bits: 64
   allSpells:
   - {fileID: 11400000, guid: f106d02ef4b0dbd4297acfa41668aaef, type: 2}
+  - {fileID: 11400000, guid: 63247dfc37f1bca4a98bb230d783ba72, type: 2}
 --- !u!1 &7473627302193159439
 GameObject:
   m_ObjectHideFlags: 0
