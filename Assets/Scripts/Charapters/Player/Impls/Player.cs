@@ -53,7 +53,10 @@ public class Player : AttackCharacter, ISpellCaster, ICustomer, IInventoryOwner
     public void KnowSpell(SpellData spell)
     {
         playerData.KnowSpell(spell);
+        OnSpellKnow?.Invoke(spell);
     }
+    
+    public event Action<SpellData> OnSpellKnow;
 
     public Transform SpellSpawnPoint => spellSpawnPoint;
 

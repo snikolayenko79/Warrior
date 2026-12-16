@@ -1,10 +1,12 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public interface ISpellCaster
 {
     IReadOnlyList<SpellData> KnownSpells { get; }
     void KnowSpell(SpellData spell);
+    event Action<SpellData> OnSpellKnow;
     Transform SpellSpawnPoint { get; }
     void Spell(SpellData spell = null);
     bool IsSpellCast { get; set; }

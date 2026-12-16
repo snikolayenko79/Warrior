@@ -211,6 +211,7 @@
     <Compile Include="Assets\Scripts\Door.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\Impls\Button_Pause.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\ProfileDataStorage.cs" />
+    <Compile Include="Assets\Scripts\UI\Impls\SpellButtonsUI.cs" />
     <Compile Include="Assets\Scripts\Weapons\WeaponData.cs" />
     <Compile Include="Assets\Scripts\Container\Data\Impls\ContainerItem.cs" />
     <Compile Include="Assets\Scripts\Data\IDataContainer.cs" />

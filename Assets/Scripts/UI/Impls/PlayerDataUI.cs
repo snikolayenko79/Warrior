@@ -17,26 +17,7 @@ public class PlayerDataUI : MonoBehaviour
     public void Construct(IGameManager gameManager)
     {
         _gameManager = gameManager;
-
-        if (_gameManager.PlayerCharacter != null)
-        {
-            if (_gameManager.PlayerCharacter is Player player)
-            {
-                if (_playerData != null)
-                {
-                    _playerData.OnDataInitializedEvent -= OnDataInitialized;
-                    _playerData.OnDataChangedEvent -= OnDataChanged;
-                }
-                
-                _playerData = player.CurrentPlayerData;
-                
-                _playerData.OnDataInitializedEvent += OnDataInitialized;
-                _playerData.OnDataChangedEvent += OnDataChanged;
-                
-                UpdateUI(_playerData);
-            }
-        }
-        
+        OnPlayerCreated(_gameManager.PlayerCharacter);
         if (isActiveAndEnabled)
             _gameManager.OnPlayerCreated += OnPlayerCreated;
     }
