@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IceBlock
   iceBlockPrefab: {fileID: 1729742716296460142, guid: a3297ce42cd62c049b509e6e419c14f8, type: 3}
   delay: 0.58
-  speed: 1
+  speed: 2
   startY: -1.67
-  endY: 0
+  endY: -0.5
+  radius: 0.45

@@ -119,7 +119,7 @@ MonoBehaviour:
   m_MinSize: {x: 300, y: 112}
   m_MaxSize: {x: 24288, y: 16192}
   vertical: 0
-  controlID: 39
+  controlID: 38
   draggingID: 0
 --- !u!114 &6
 MonoBehaviour:
@@ -145,7 +145,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 112}
   m_MaxSize: {x: 16192, y: 16192}
   vertical: 1
-  controlID: 40
+  controlID: 39
   draggingID: 0
 --- !u!114 &7
 MonoBehaviour:
@@ -171,7 +171,7 @@ MonoBehaviour:
   m_MinSize: {x: 200, y: 56}
   m_MaxSize: {x: 16192, y: 8096}
   vertical: 0
-  controlID: 41
+  controlID: 40
   draggingID: 0
 --- !u!114 &8
 MonoBehaviour:
@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: GameView
+  m_Name: SceneView
   m_EditorClassIdentifier: UnityEditor.dll::UnityEditor.DockArea
   m_Children: []
   m_Position:
@@ -220,14 +220,14 @@ MonoBehaviour:
     height: 647
   m_MinSize: {x: 202, y: 226}
   m_MaxSize: {x: 4002, y: 4026}
-  m_ActualView: {fileID: 13}
+  m_ActualView: {fileID: 15}
   m_Panes:
   - {fileID: 15}
   - {fileID: 13}
   - {fileID: 16}
   - {fileID: 17}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &10
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ConsoleWindow
+  m_Name: ProjectBrowser
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -247,14 +247,14 @@ MonoBehaviour:
     y: 647
     width: 1568
     height: 294
-  m_MinSize: {x: 101, y: 126}
-  m_MaxSize: {x: 4001, y: 4026}
-  m_ActualView: {fileID: 19}
+  m_MinSize: {x: 231, y: 276}
+  m_MaxSize: {x: 10001, y: 10026}
+  m_ActualView: {fileID: 18}
   m_Panes:
   - {fileID: 18}
   - {fileID: 19}
-  m_Selected: 1
-  m_LastSelected: 0
+  m_Selected: 0
+  m_LastSelected: 1
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -618,7 +618,7 @@ MonoBehaviour:
     m_HSlider: 0
     m_VSlider: 0
     m_IgnoreScrollWheelUntilClicked: 0
-    m_EnableMouseInput: 1
+    m_EnableMouseInput: 0
     m_EnableSliderZoomHorizontal: 0
     m_EnableSliderZoomVertical: 0
     m_UniformScale: 1
@@ -692,11 +692,20 @@ MonoBehaviour:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs:
-      - m_Data: 39222
+      - m_Data: 51870
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
+      - m_Data: -37540
+      - m_Data: -30512
+      - m_Data: -28138
+      - m_Data: -23798
+      - m_Data: -16034
+      - m_Data: -16022
+      - m_Data: -16014
+      - m_Data: -16000
       - m_Data: -1340
+      - m_Data: -12
       m_RenameOverlay:
         m_UserAcceptedRename: 0
         m_Name: 
@@ -1149,9 +1158,9 @@ MonoBehaviour:
   m_AudioPlay: 0
   m_DebugDrawModesUseInteractiveLightBakingData: 0
   m_Position:
-    m_Target: {x: 0, y: 0.5400001, z: -7.7299995}
+    m_Target: {x: -0.4492173, y: 1.7565262, z: -6.0424395}
     speed: 2
-    m_Value: {x: 0, y: 0.5400001, z: -7.7299995}
+    m_Value: {x: -0.4492173, y: 1.7565262, z: -6.0424395}
   m_RenderMode: 0
   m_CameraMode:
     drawMode: 0
@@ -1197,13 +1206,13 @@ MonoBehaviour:
     m_GridAxis: 1
     m_gridOpacity: 0.5
   m_Rotation:
-    m_Target: {x: -0.15324941, y: 0.77132106, z: -0.20255555, w: -0.5835665}
+    m_Target: {x: -0.5142735, y: 0.06342661, z: -0.038175404, w: -0.8544267}
     speed: 2
-    m_Value: {x: -0.15324941, y: 0.77132106, z: -0.20255555, w: -0.5835665}
+    m_Value: {x: -0.5142729, y: 0.06342653, z: -0.03817536, w: -0.85442567}
   m_Size:
-    m_Target: 10
+    m_Target: 1.3280874
     speed: 2
-    m_Value: 10
+    m_Value: 1.3280874
   m_Ortho:
     m_Target: 0
     speed: 2
@@ -2118,7 +2127,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scripts/Scenario/Impls
+    - Assets/Spells/IceBlock
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -2128,18 +2137,18 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scripts/Scenario/Impls
+  - Assets/Spells/IceBlock
   m_LastFoldersGridSize: -1
   m_LastProjectPath: D:\Work\GitHub\Warrior
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 712}
+    scrollPos: {x: 0, y: 888}
     m_SelectedIDs:
-    - m_Data: 51604
+    - m_Data: 51980
     m_LastClickedID:
-      m_Data: 51604
+      m_Data: 51980
     m_ExpandedIDs:
     - m_Data: 0
     - m_Data: 51130
@@ -2149,10 +2158,9 @@ MonoBehaviour:
     - m_Data: 51138
     - m_Data: 51140
     - m_Data: 51142
-    - m_Data: 51578
-    - m_Data: 51608
-    - m_Data: 51710
-    - m_Data: 51714
+    - m_Data: 51586
+    - m_Data: 51616
+    - m_Data: 51632
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -2220,9 +2228,9 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 39222
-    m_LastClickedInstanceID: 39222
-    m_HadKeyboardFocusLastEvent: 0
+    - m_Data: 51870
+    m_LastClickedInstanceID: 51870
+    m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 0
     - m_Data: 49292

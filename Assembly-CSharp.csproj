@@ -146,6 +146,7 @@
     <Compile Include="Assets\Scripts\Charapters\Spells\ISpellCaster.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIViewFactory.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIViewText.cs" />
+    <Compile Include="Assets\Scripts\Spells\Impls\SpellEntity.cs" />
     <Compile Include="Assets\Scripts\Store\Logic\Impls\PurchaseLogic_AddToInventory.cs" />
     <Compile Include="Assets\Scripts\SceneManagament\ISceneLoader.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\InteractLogicWorld3.cs" />
@@ -194,6 +195,7 @@
     <Compile Include="Assets\Scripts\Charapters\Spells\ISpellController.cs" />
     <Compile Include="Assets\Scripts\Spells\Impls\FireBall.cs" />
     <Compile Include="Assets\Scripts\SaveLoad\ISaveLoadService.cs" />
+    <Compile Include="Assets\Scripts\Spells\ISpellEntity.cs" />
     <Compile Include="Assets\Scripts\Profile\IProfileSaver.cs" />
     <Compile Include="Assets\Scripts\Charapters\Enemy\Impls\Enemy.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\DialogWithFrostYodan.cs" />

@@ -9,13 +9,14 @@ public class IceBlock : SpellBehaviour
     public float speed;
     public float startY;
     public float endY = 0;
+    public float radius = 0;
     
-    public override void Execute(ISpellCaster caster, OnSpellReadyToDamage  onSpellReadyToDamage)
+    public override void Execute(ISpellCaster caster, OnSpellReady  onSpellReady)
     {
-        StartCoroutine(ExecuteCoroutine(caster, onSpellReadyToDamage));
+        StartCoroutine(ExecuteCoroutine(caster, onSpellReady));
     }
 
-    private IEnumerator ExecuteCoroutine(ISpellCaster caster, OnSpellReadyToDamage  onSpellReadyToDamage)
+    private IEnumerator ExecuteCoroutine(ISpellCaster caster, OnSpellReady  onSpellReady)
     {
         yield return null;
         yield return  new WaitForSeconds(delay);
@@ -33,8 +34,10 @@ public class IceBlock : SpellBehaviour
              iceBlock.transform.position = pos;
              yield return null;
          }
-
-          onSpellReadyToDamage(iceBlock.GetComponent<Collider>());
-          Destroy(iceBlock.gameObject);
+         
+         onSpellReady(new SpellEntity(iceBlock.transform.position, radius));
+         
+         yield return  new WaitForSeconds(1);
+         Destroy(iceBlock.gameObject);
     }
 }

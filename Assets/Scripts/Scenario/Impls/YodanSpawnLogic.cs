@@ -57,13 +57,13 @@ namespace Scenario
                 if (character is IAttacker attacker)
                     _attackController.SelectWeapon(attacker, defaultWeapon);
                 
-                if (character is IMovable movable)
-                {
-                    movable.CurrentPath = new RandomPath(movable);
-                    _gameCharacterController.StateStart(character, _behaviourFollowPath);
-                    _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
-                    _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
-                }
+                // if (character is IMovable movable)
+                // {
+                //     movable.CurrentPath = new RandomPath(movable);
+                //     _gameCharacterController.StateStart(character, _behaviourFollowPath);
+                //     _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
+                //     _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
+                // }
             }
             
             yield break;

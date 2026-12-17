@@ -9,13 +9,14 @@ public class FireBall : SpellBehaviour
     public float speed;
     public float distance;
     public float delay = 0;
+    public float radius = 0;
     
-    public override void Execute(ISpellCaster caster, OnSpellReadyToDamage  onSpellReadyToDamage)
+    public override void Execute(ISpellCaster caster, OnSpellReady  onSpellReady)
     {
-        StartCoroutine(ExecuteCoroutine(caster, onSpellReadyToDamage));
+        StartCoroutine(ExecuteCoroutine(caster, onSpellReady));
     }
 
-    private IEnumerator ExecuteCoroutine(ISpellCaster caster, OnSpellReadyToDamage  onSpellReadyToDamage)
+    private IEnumerator ExecuteCoroutine(ISpellCaster caster, OnSpellReady  onSpellReady)
     {
         yield return null;
         yield return  new WaitForSeconds(delay);
@@ -70,7 +71,7 @@ public class FireBall : SpellBehaviour
           while (elapsedTime < 0.2f)
           {
               elapsedTime += Time.deltaTime;
-              scaleFactor = Mathf.Lerp(1, 2, elapsedTime / 0.2f);
+              scaleFactor = Mathf.Lerp(1, 4, elapsedTime / 0.2f);
               explosion.transform.localScale = scale * scaleFactor;
          
               if (meshRenderer)
@@ -83,7 +84,7 @@ public class FireBall : SpellBehaviour
               yield return null;
           }
 
-          onSpellReadyToDamage(explosion.GetComponent<Collider>());
+          onSpellReady(new SpellEntity(explosion.transform.position, radius));
           Destroy(explosion.gameObject);
     }
 }
