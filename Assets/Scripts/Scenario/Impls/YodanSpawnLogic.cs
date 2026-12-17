@@ -52,17 +52,17 @@ namespace Scenario
                 
                 GameObject prefab = prefabs[i];
                 Transform spawnPoint = spawnPoints[i];
-                GameObject go = _gameManager.CreateCharacter(yodanName, prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-                
-                Enemy enemy = go.GetComponent<Enemy>();
-                _attackController.SelectWeapon(enemy, defaultWeapon);
+                ICharacter character = _gameManager.CreateCharacter(yodanName, prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
 
-                if (enemy is IMovable movable)
+                if (character is IAttacker attacker)
+                    _attackController.SelectWeapon(attacker, defaultWeapon);
+                
+                if (character is IMovable movable)
                 {
                     movable.CurrentPath = new RandomPath(movable);
-                    _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
-                    _gameCharacterController.StateStart(enemy, _behaviourAttackPlayer);
-                    _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
+                    _gameCharacterController.StateStart(character, _behaviourFollowPath);
+                    _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
+                    _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
                 }
             }
             

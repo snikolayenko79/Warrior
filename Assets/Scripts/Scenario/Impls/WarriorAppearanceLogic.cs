@@ -89,30 +89,36 @@ namespace Scenario
             }
             
             // СОЗДАЕМ ИГРОКА
-            Player player = CreatePlayer(spawnPoint);
+            ICharacter character = CreatePlayer(spawnPoint);
         
             // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ ПРИ ПЕРВОМ ВХОДЕ
             if (isFirstAppear)
             {
                 _inventory.AddItemToInventory(defaultInventoryItem);
-                _attackController.SelectWeapon(player, defaultWeapon);
+                if (character is IAttacker attacker)
+                    _attackController.SelectWeapon(attacker, defaultWeapon);
             }
 
             Profile.SetVar<string>("LastLocationName", locationName);
             
+            IMovable movable = character as IMovable;
+            
             // ИДЕМ ОТ ТОЧКИ СПАВНА ДО ЗАДАННОЙ ПОЗИЦИИ
             if (!path.IsUnityNull())
             {
-                player.CurrentPath = path;
-                _gameCharacterController.StateStart(player, _behaviourFollowPath);
-                yield return null;
-                while (player.IsMoving)
+                if (!movable.IsUnityNull())
+                {
+                    movable.CurrentPath = path;
+                    _gameCharacterController.StateStart(character, _behaviourFollowPath);
                     yield return null;
-                _gameCharacterController.StateEnd(player, _behaviourFollowPath);
+                    while (movable.IsMoving)
+                        yield return null;
+                    _gameCharacterController.StateEnd(character, _behaviourFollowPath);
+                }
             }
             
             // ВКЛЮЧАЕМ ИНПУТ, ЧТОБЫ ИГРОК МОГ ЗАКРЫТЬ ДИАЛОГ
-            _gameCharacterController.StateStart(player, _behaviourPlayerInteract);
+            _gameCharacterController.StateStart(character, _behaviourPlayerInteract);
             
             // ПЕРВАЯ РЕПЛИКА ИГРОКА ПРИ ПЕРВОМ ВХОДЕ
             if (isFirstAppear)
@@ -124,25 +130,28 @@ namespace Scenario
             }
             
             // ПРИВЯЗКА КАМЕРЫ К ИГРОКУ
-            _cameraMover.SetTarget(player);
+            if (!movable.IsUnityNull())
+                _cameraMover.SetTarget(movable);
             
             // ВКЛЮЧАЕМ ИНПУТ ДЛЯ ИГРОКА, ПЕРЕМЕЩЕНИЕ И АТАКА
-            _gameCharacterController.StateStart(player, _behaviourPlayerMove);
-            _gameCharacterController.StateStart(player, _behaviourPlayerAttack);
+            _gameCharacterController.StateStart(character, _behaviourPlayerMove);
+            _gameCharacterController.StateStart(character, _behaviourPlayerAttack);
             
             _gameManager.SetGameplayLocked(false);
         }
 
-        private Player CreatePlayer(Transform spawnPoint)
+        private ICharacter CreatePlayer(Transform spawnPoint)
         {
-            GameObject goPlayer = _gameManager.CreateCharacter("Warrior", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Player);
-            Player player = goPlayer.GetComponent<Player>();
+            ICharacter character = _gameManager.CreateCharacter("Warrior", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Player);
             
             // TODO. Как минимум отказаться от добавления прямо в список.
-            _behaviourAttackPlayer.players.Add(player);
-            _behaviourFollowPlayer.players.Add(player);
+            if (character is Player player)
+            {
+                _behaviourAttackPlayer.players.Add(player);
+                _behaviourFollowPlayer.players.Add(player);
+            }
 
-            return player;
+            return character;
         }
 
         void GetEntranceData(bool isFirstAppear, string locationName, string lastLocation, out Transform spawnPoint, out SpecifiedPath path)

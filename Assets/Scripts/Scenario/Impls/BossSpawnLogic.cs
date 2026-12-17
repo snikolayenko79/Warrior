@@ -45,17 +45,17 @@ namespace Scenario
             if (Profile.GetVar<bool>(bossName + "_dead", false))
                 yield break;
             
-            GameObject go = _gameManager.CreateCharacter(bossName, bossPrefab, spawnPoint.position, spawnPoint.rotation * bossPrefab.transform.rotation, SideType.Enemy);
+            ICharacter character = _gameManager.CreateCharacter(bossName, bossPrefab, spawnPoint.position, spawnPoint.rotation * bossPrefab.transform.rotation, SideType.Enemy);
                 
-            Enemy enemy = go.GetComponent<Enemy>();
-            _attackController.SelectWeapon(enemy, defaultWeapon);
+            if (character is IAttacker attacker)
+                _attackController.SelectWeapon(attacker, defaultWeapon);
 
-            if (enemy is IMovable movable)
+            if (character is IMovable movable)
             {
                 movable.CurrentPath = new RandomPath(movable);
-                _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
-                _gameCharacterController.StateStart(enemy, _behaviourAttackPlayer);
-                _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
+                _gameCharacterController.StateStart(character, _behaviourFollowPath);
+                _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
+                _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
             }
         }
     }

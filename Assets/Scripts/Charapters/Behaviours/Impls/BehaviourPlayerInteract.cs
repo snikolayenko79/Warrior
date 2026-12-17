@@ -71,23 +71,21 @@ public class BehaviourPlayerInteract : BehaviourBase
             {
                 var character = characters[i];
                 
-                if (character.IsUnityNull())
+                if (character.IsUnityNull() || character.IsDead)
                     continue;
                 
                 // TODO. Избавиться от получения компоненты.
-                if (!character.TryGetComponent<IInteractor>(out IInteractor interactor))
-                    continue;
-
-                if (interactor.IsDead)
-                    continue;
-                        
-                if (interactor == _playerInteractor)
-                    continue;
-                
-                if (CanInteractWith(interactor))
+                //if (!character.TryGetComponent<IInteractor>(out IInteractor interactor))
+                if (character is IInteractor interactor)
                 {
-                    OnInteract?.Invoke(_playerInteractor, interactor);
-                    break;
+                    if (interactor == _playerInteractor)
+                        continue;
+
+                    if (CanInteractWith(interactor))
+                    {
+                        OnInteract?.Invoke(_playerInteractor, interactor);
+                        break;
+                    }
                 }
             }
         }

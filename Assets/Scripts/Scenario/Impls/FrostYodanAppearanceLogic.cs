@@ -43,22 +43,25 @@ namespace Scenario
                 yield break;
 
             // СОЗДАЕМ ВРАГА
-            GameObject go = _gameManager.CreateCharacter("FrostYodan", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-            Enemy enemy = go.GetComponent<Enemy>();
+            ICharacter character = _gameManager.CreateCharacter("FrostYodan", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
             
             // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ. У ВРАГОВ ОНО НЕ СОХРАНЯЕТСЯ
-            _attackController.SelectWeapon(enemy, defaultWeapon);
+            if (character is IAttacker attacker)
+                _attackController.SelectWeapon(attacker, defaultWeapon);
             
             // ЗВУК ПРИ ВЫХОДЕ
             if (roarSound)
                 roarSound.Play();
             
             // ИДЕМ ОТ ТОЧКИ СПАВНА ДО ЗАДАННОЙ ПОЗИЦИИ
-            enemy.CurrentPath = path;
-            _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
-            yield return null;
-            while (enemy.IsMoving)
+            if (character is IMovable movable)
+            {
+                movable.CurrentPath = path;
+                _gameCharacterController.StateStart(character, _behaviourFollowPath);
                 yield return null;
+                while (movable.IsMoving)
+                    yield return null;
+            }
         }
     }
 }

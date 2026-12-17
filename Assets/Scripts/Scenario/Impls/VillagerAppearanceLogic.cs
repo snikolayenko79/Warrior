@@ -39,7 +39,7 @@ namespace Scenario
             bool isFirstAppear = Profile.GetVar<bool>(villagerName + "_firstAppear", true);
 
             // СОЗДАНИЕ ЖИТЕЛЯ
-            Character villager = CreateVillager(isFirstAppear);
+            ICharacter villager = CreateVillager(isFirstAppear);
             
             if (isFirstAppear)
                 yield return new WaitForSeconds(delay);
@@ -56,21 +56,22 @@ namespace Scenario
             // ЖИТЕЛЬ ВЫХОДИТ ИЗ ДОМА
             if (isFirstAppear)
             {
-                villager.CurrentPath = path;
-                _gameCharacterController.StateStart(villager, _behaviourFollowPath);
-                yield return null;
-                while (villager.IsMoving)
+                if (villager is IMovable movable)
+                {
+                    movable.CurrentPath = path;
+                    _gameCharacterController.StateStart(villager, _behaviourFollowPath);
                     yield return null;
-                _gameCharacterController.StateEnd(villager, _behaviourFollowPath);
+                    while (movable.IsMoving)
+                        yield return null;
+                    _gameCharacterController.StateEnd(villager, _behaviourFollowPath);
+                }
             }
         }
         
-        private Character CreateVillager(bool isFirstAppear)
+        private ICharacter CreateVillager(bool isFirstAppear)
         {
             Transform pSpawn = isFirstAppear ? spawnPoint : path.GetFinishWayPoint();
-            GameObject go = _gameManager.CreateCharacter(villagerName, prefab, pSpawn.position, pSpawn.rotation * prefab.transform.rotation, SideType.Friendly);
-            
-            return go.GetComponent<Character>();
+            return _gameManager.CreateCharacter(villagerName, prefab, pSpawn.position, pSpawn.rotation * prefab.transform.rotation, SideType.Friendly);
         }
     }
 }

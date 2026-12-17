@@ -54,10 +54,13 @@ namespace Scenario
             bool isFirstAppear = Profile.GetVar<bool>("Yodan1_firstAppear", true);
             
             // СОЗДАЕМ ВРАГА
-            Enemy enemy = CreateYodan();
-            
+            ICharacter character = _gameManager.CreateCharacter("Yodan1", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
+
             // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ. У ВРАГОВ ОНО НЕ СОХРАНЯЕТСЯ
-            _attackController.SelectWeapon(enemy, defaultWeapon);
+            if (character is IAttacker attacker)
+                _attackController.SelectWeapon(attacker, defaultWeapon);
+            
+            IMovable movable = character as IMovable;
             
             if (isFirstAppear)
             {
@@ -69,10 +72,11 @@ namespace Scenario
                 yield return new WaitForSeconds(0.5f);
                 
                 // ИДЕМ ОТ ТОЧКИ СПАВНА ДО ЗАДАННОЙ ПОЗИЦИИ
-                enemy.CurrentPath = path;
-                _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
+                if (!movable.IsUnityNull())
+                    movable.CurrentPath = path;
+                _gameCharacterController.StateStart(character, _behaviourFollowPath);
                 yield return null;
-                while (enemy.IsMoving)
+                while (movable.IsMoving)
                     yield return null;
                 
                 // ДИАЛОГ С ИГРОКОМ ПРИ 1-М ВЫХОДЕ
@@ -87,21 +91,16 @@ namespace Scenario
             else
             {
                 // ХОДИМ ПО РАНДОМНОМУ МАРШРУТУ
-                enemy.CurrentPath = new RandomPath(enemy);
-                _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
+                if (!movable.IsUnityNull())
+                    movable.CurrentPath = new RandomPath(movable);
+                _gameCharacterController.StateStart(character, _behaviourFollowPath);
             }
 
             // ДАЕМ ВОЗМОЖНОСТИ ПРЕСЛЕДОВАТЬ ИГРОКА И АТАКОВАТЬ
-            _gameCharacterController.StateStart(enemy, _behaviourAttackPlayer);
-            _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
+            _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
+            _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
             
             Profile.SetVar<bool>("Yodan1_firstAppear", false);
-        }
-        
-        private Enemy CreateYodan()
-        {
-            GameObject go = _gameManager.CreateCharacter("Yodan1", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-            return go.GetComponent<Enemy>();
         }
     }
 }

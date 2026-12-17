@@ -12,8 +12,8 @@ public class GameManager : MonoBehaviour, IGameManager
     public float timeBeforeDespawn = 2.0f; // Время в секундах, пока играет анимация смерти
     
     // TODO. хранить ICharacter?
-    private Dictionary<SideType, List<GameObject>> _characters = new  Dictionary<SideType, List<GameObject>>();
-    private List<GameObject> _allCharacters = new List<GameObject>();
+    private Dictionary<SideType, List<ICharacter>> _characters = new  Dictionary<SideType, List<ICharacter>>();
+    private List<ICharacter> _allCharacters = new List<ICharacter>();
     private ICharacter _playerCharacter;
     
     public event System.Action<ICharacter> OnPlayerCreated;
@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour, IGameManager
         _attackController = attackController;
     }
     
-    public GameObject CreateCharacter(string characterName, GameObject prefab, Vector3 position, Quaternion rotation, SideType side)
+    public ICharacter CreateCharacter(string characterName, GameObject prefab, Vector3 position, Quaternion rotation, SideType side)
     {
         // TODO. Создавать ICharacter?
         GameObject go = _characterFactory.SpawnCharapter(prefab, characterName, position, rotation);
@@ -41,16 +41,16 @@ public class GameManager : MonoBehaviour, IGameManager
         // примет эту точку за стартовую, и рывка вперед не произойдет.
         Physics.SyncTransforms();
         
-        if (!_characters.ContainsKey(side))
-            _characters[side] = new List<GameObject>();
-        
-        _characters[side].Add(go);
-        _allCharacters.Add(go);
-        
         // 2. Получаем интерфейс движения
         Character character = go.GetComponent<Character>();
         if (!character.IsUnityNull())
         {
+            if (!_characters.ContainsKey(side))
+                _characters[side] = new List<ICharacter>();
+        
+            _characters[side].Add(character);
+            _allCharacters.Add(character);
+            
             character.OnDead += OnCharapterDead;
         
             // 3. Возвращаем персонажу "жизнь" (сбрасываем здоровье до 100)
@@ -88,20 +88,20 @@ public class GameManager : MonoBehaviour, IGameManager
             }
         }
         
-        return go;
+        return character;
     }
 
-    public IReadOnlyList<GameObject> GetCharactersBySide(SideType side)
+    public IReadOnlyList<ICharacter> GetCharactersBySide(SideType side)
     {
-        if (_characters.TryGetValue(side, out List<GameObject> characters))
+        if (_characters.TryGetValue(side, out List<ICharacter> characters))
         {
             return characters;
         }
         
-        return System.Array.Empty<GameObject>();
+        return System.Array.Empty<ICharacter>();
     }
     
-    public IReadOnlyList<GameObject> GetAllCharacters()
+    public IReadOnlyList<ICharacter> GetAllCharacters()
     {
         return _allCharacters;
     }

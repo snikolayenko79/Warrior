@@ -53,30 +53,25 @@ namespace  Scenario
         
         protected override IEnumerator ExecuteCoroutine()
         {
-            ICharacter character = _gameManager.PlayerCharacter;
-            if (_gameManager.PlayerCharacter is Player player)
+            if (!_gameManager.PlayerCharacter.IsUnityNull())
             {
                 // ВЫКЛЮЧАЕМ ВОЗМОЖНОСТЬ ДЛЯ ИГРОКА АТАКОВАТЬ (чтобы не мешала диалогу с ледяным монстром)
-                _gameCharacterController.StateEnd(player, _behaviourPlayerAttack);
+                _gameCharacterController.StateEnd(_gameManager.PlayerCharacter, _behaviourPlayerAttack);
                 _behaviourPlayerInteract.OnInteract += OnInteract;
                 
                 while (!_dialogEnded)
                     yield return null;
                 
                 // ВКЛЮЧАЕМ ВОЗМОЖНОСТЬ ДЛЯ ИГРОКА АТАКОВАТЬ
-                _gameCharacterController.StateStart(player, _behaviourPlayerAttack);
+                _gameCharacterController.StateStart(_gameManager.PlayerCharacter, _behaviourPlayerAttack);
                 _behaviourPlayerInteract.OnInteract -= OnInteract;
                 
                 // ДАЕМ ВОЗМОЖНОСТИ ЛЕДЯНОМУ МОНСТРУ ПРЕСЛЕДОВАТЬ ИГРОКА И АТАКОВАТЬ
-                foreach (var obj in _gameManager.GetCharactersBySide(SideType.Enemy))
+                foreach (var enemy in _gameManager.GetCharactersBySide(SideType.Enemy))
                 {
-                    if (obj.TryGetComponent<Enemy>(out Enemy enemy))
-                    {
-                        _gameCharacterController.StateStart(enemy, _behaviourEnemyAttack);
-                        _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
-                        _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
-                    }
-                    
+                    _gameCharacterController.StateStart(enemy, _behaviourEnemyAttack);
+                    _gameCharacterController.StateStart(enemy, _behaviourFollowPlayer);
+                    _gameCharacterController.StateStart(enemy, _behaviourFollowPath);
                 }
             }
         }

@@ -470,7 +470,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSize
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontStyle
@@ -478,7 +478,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSizeBase
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7969265224191334127, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -620,7 +620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSize
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontStyle
@@ -628,7 +628,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSizeBase
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7969265224191334127, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -766,7 +766,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSize
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontStyle
@@ -774,7 +774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSizeBase
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -884,7 +884,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSize
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontStyle
@@ -892,7 +892,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7671350150991926695, guid: 8e8038cbf4033b84db5ea77c7fb75c81, type: 3}
       propertyPath: m_fontSizeBase
-      value: 32
+      value: 28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

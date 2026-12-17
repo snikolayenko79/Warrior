@@ -8,7 +8,7 @@ namespace Scenario
 {
     public class FightLogic : ScenarioStageLogic
     {
-[SerializeField]private string _fightEndedVar = "_AllEnemiesDie";
+        [SerializeField]private string _fightEndedVar = "_AllEnemiesDie";
         private ScenarioManager _scenarioManager;
         private IGameManager _gameManager;
         private ISceneLoader _sceneLoader;
@@ -59,9 +59,9 @@ namespace Scenario
             
             foreach (var enemy in _gameManager.GetCharactersBySide(SideType.Enemy))
             {
-                if (enemy.TryGetComponent<Character>(out var ch))
+                if (enemy is Character ch)
                 {
-                    if (ch.IsDead)
+                    if (enemy.IsDead)
                         continue;
                     enemies.Add(ch);
                     ch.OnDead += OnDead;
