@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FireBall : SpellBehaviour
+public class FireBallLogic : SpellLogic
 {
     public GameObject projectilePrefab;
     public GameObject explosionPrefab;
@@ -11,12 +11,12 @@ public class FireBall : SpellBehaviour
     public float delay = 0;
     public float radius = 0;
     
-    public override void Execute(ISpellCaster caster, OnSpellReady  onSpellReady)
+    public override void Execute(ISpellCaster caster, SpellData spellData, SpellDlg onSpellReady, SpellDlg onSpellEnd)
     {
-        StartCoroutine(ExecuteCoroutine(caster, onSpellReady));
+        StartCoroutine(ExecuteCoroutine(caster, spellData, onSpellReady, onSpellEnd));
     }
 
-    private IEnumerator ExecuteCoroutine(ISpellCaster caster, OnSpellReady  onSpellReady)
+    private IEnumerator ExecuteCoroutine(ISpellCaster caster, SpellData spellData, SpellDlg onSpellReady, SpellDlg onSpellEnd)
     {
         yield return null;
         yield return  new WaitForSeconds(delay);
@@ -71,7 +71,7 @@ public class FireBall : SpellBehaviour
           while (elapsedTime < 0.2f)
           {
               elapsedTime += Time.deltaTime;
-              scaleFactor = Mathf.Lerp(1, 4, elapsedTime / 0.2f);
+              scaleFactor = Mathf.Lerp(1, 3, elapsedTime / 0.2f);
               explosion.transform.localScale = scale * scaleFactor;
          
               if (meshRenderer)
@@ -84,7 +84,8 @@ public class FireBall : SpellBehaviour
               yield return null;
           }
 
-          onSpellReady(new SpellEntity(explosion.transform.position, radius));
-          Destroy(explosion.gameObject);
+          SpellEntity spellEntity = new SpellEntity(explosion.transform.position, radius);
+          onSpellReady(spellEntity, caster, spellData, this);
+          onSpellEnd(spellEntity, caster, spellData, this);
     }
 }

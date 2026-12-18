@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7663880515705403279}
   - component: {fileID: -7973981225124884097}
   m_Layer: 0
-  m_Name: FireballBehaviour
+  m_Name: FireballLogic
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47,6 +47,6 @@ MonoBehaviour:
   projectilePrefab: {fileID: 4267434348080443192, guid: d238bedafa27dd34090796985b744cc2, type: 3}
   explosionPrefab: {fileID: 7421424542475016076, guid: c29d719eb201b234bb55af40178d8f45, type: 3}
   speed: 5
-  distance: 3
+  distance: 1
   delay: 0.5
-  radius: 1.4
+  radius: 1.05

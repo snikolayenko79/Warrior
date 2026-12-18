@@ -8,5 +8,5 @@ public class SpellData : ScriptableObject
     public float spellCost;
     public float spellDamage;
     public float castRange;
-    public SpellBehaviour spellBehaviourPrefab;
+    public SpellLogic spellLogicPrefab;
 }

@@ -34,44 +34,55 @@ public class SpellController : MonoBehaviour, ISpellController
         caster.IsSpellCastStarted = true;
         caster.Spell();
         
-        SpellBehaviour spellLogic = Instantiate(spell.spellBehaviourPrefab, this.transform);
-        spellLogic.Execute(caster, (ISpellEntity spellEntity) =>
+        SpellLogic currentSpellLogic = Instantiate(spell.spellLogicPrefab, this.transform);
+        currentSpellLogic.Execute(caster, spell, OnSpellReady, OnSpellEnd);
+    }
+    
+    private void OnSpellReady(ISpellEntity spellEntity, ISpellCaster caster, SpellData spell, SpellLogic spellLogic)
+    {
+        // // 1. Получаем размеры и координаты зоны
+        // Vector3 center = damageZone.bounds.center;
+        // Vector3 halfExtents = damageZone.bounds.extents;
+        // Quaternion orientation = damageZone.transform.rotation;
+        //
+        // // 2. Находим все коллайдеры врагов в зоне
+        // Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, orientation, enemyLayer);
+        //
+        // // 3. Перебираем им и наносим урон через интерфейс
+        // foreach (Collider enemyCollider in hitColliders)
+        // {
+        //     //Debug.Log(enemyCollider.gameObject.name, enemyCollider.gameObject);
+        //     // TryGetComponent ищет интерфейс IDamageable на объекте без лишних аллокаций
+        //     if (enemyCollider.TryGetComponent<IDamageable>(out var damageable))
+        //     {
+        //         if (!damageable.IsDead)
+        //             damageable.TakeDamage(spell.spellDamage);
+        //     }
+        // }
+        IReadOnlyList<ICharacter> enemies = _gameManager.GetCharactersBySide(SideType.Enemy);
+        for (int i = enemies.Count - 1; i >= 0; i--)
         {
-            // // 1. Получаем размеры и координаты зоны
-            // Vector3 center = damageZone.bounds.center;
-            // Vector3 halfExtents = damageZone.bounds.extents;
-            // Quaternion orientation = damageZone.transform.rotation;
-            //
-            // // 2. Находим все коллайдеры врагов в зоне
-            // Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, orientation, enemyLayer);
-            //
-            // // 3. Перебираем им и наносим урон через интерфейс
-            // foreach (Collider enemyCollider in hitColliders)
-            // {
-            //     //Debug.Log(enemyCollider.gameObject.name, enemyCollider.gameObject);
-            //     // TryGetComponent ищет интерфейс IDamageable на объекте без лишних аллокаций
-            //     if (enemyCollider.TryGetComponent<IDamageable>(out var damageable))
-            //     {
-            //         if (!damageable.IsDead)
-            //             damageable.TakeDamage(spell.spellDamage);
-            //     }
-            // }
-            IReadOnlyList<ICharacter> enemies = _gameManager.GetCharactersBySide(SideType.Enemy);
-            for (int i = enemies.Count - 1; i >= 0; i--)
+            ICharacter enemie = enemies[i];
+            if (enemie is IMovable movable)
             {
-                ICharacter enemie = enemies[i];
-                if (enemie is IMovable movable)
-                {
-                    if ((movable.Position - spellEntity.Position).sqrMagnitude > spellEntity.SqrRadius)
-                        continue;
-                }
-                if (enemie is IDamageable damageable && !damageable.IsDead)
-                    damageable.TakeDamage(spell.spellDamage);
+                if ((movable.Position - spellEntity.Position).sqrMagnitude > spellEntity.SqrRadius)
+                    continue;
             }
-            
-            if (caster != null)
-                caster.IsSpellCastStarted = false;
-        });
+            if (enemie is IDamageable damageable && !damageable.IsDead)
+                damageable.TakeDamage(spell.spellDamage);
+        }
+    }
+    
+    private void OnSpellEnd(ISpellEntity spellEntity, ISpellCaster caster, SpellData spell, SpellLogic spellLogic)
+    {
+        if (caster != null)
+            caster.IsSpellCastStarted = false;
+
+        if (!spellLogic.IsUnityNull())
+        {
+            Destroy(spellLogic.gameObject);
+            spellLogic = null;
+        }
     }
 
     public SpellData GetSpell(string spellName)

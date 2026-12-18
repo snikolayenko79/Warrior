@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IceBlock : SpellBehaviour
+public class IceBlockLogic : SpellLogic
 {
     public GameObject iceBlockPrefab;
     public float delay = 0;
@@ -11,12 +11,12 @@ public class IceBlock : SpellBehaviour
     public float endY = 0;
     public float radius = 0;
     
-    public override void Execute(ISpellCaster caster, OnSpellReady  onSpellReady)
+    public override void Execute(ISpellCaster caster, SpellData spellData, SpellDlg onSpellReady, SpellDlg onSpellEnd)
     {
-        StartCoroutine(ExecuteCoroutine(caster, onSpellReady));
+        StartCoroutine(ExecuteCoroutine(caster, spellData, onSpellReady, onSpellEnd));
     }
 
-    private IEnumerator ExecuteCoroutine(ISpellCaster caster, OnSpellReady  onSpellReady)
+    private IEnumerator ExecuteCoroutine(ISpellCaster caster, SpellData spellData, SpellDlg onSpellReady, SpellDlg onSpellEnd)
     {
         yield return null;
         yield return  new WaitForSeconds(delay);
@@ -35,9 +35,11 @@ public class IceBlock : SpellBehaviour
              yield return null;
          }
          
-         onSpellReady(new SpellEntity(iceBlock.transform.position, radius));
+         SpellEntity spellEntity = new SpellEntity(iceBlock.transform.position, radius);
+         onSpellReady(spellEntity, caster, spellData, this);
          
          yield return  new WaitForSeconds(1);
-         Destroy(iceBlock.gameObject);
+         
+         onSpellEnd(spellEntity, caster, spellData, this);
     }
 }

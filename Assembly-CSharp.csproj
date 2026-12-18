@@ -66,6 +66,7 @@
     <Compile Include="Assets\Scripts\Input\Impls\NewInputEventSource.cs" />
     <Compile Include="Assets\Scripts\Loot\ILootTable.cs" />
     <Compile Include="Assets\Scripts\Input\Impls\InputListener.cs" />
+    <Compile Include="Assets\Scripts\Spells\Impls\IceBlockLogic.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIViewHud.cs" />
     <Compile Include="Assets\Scripts\Dialogues\IDialogue.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourPlayerInteract.cs" />
@@ -76,7 +77,6 @@
     <Compile Include="Assets\Scripts\Scenario\Impls\ExitLogicWillagers.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\ExitLogicEnemies.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\WarriorAppearanceLogic.cs" />
-    <Compile Include="Assets\Scripts\Spells\Impls\IceBlock.cs" />
     <Compile Include="Assets\Scripts\SceneManagament\Impls\SceneLoader.cs" />
     <Compile Include="Assets\Scripts\UI\IUImanager.cs" />
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverFollowByPlayer.cs" />
@@ -101,7 +101,6 @@
     <Compile Include="Assets\Scripts\Dialogues\Impls\DialogueManager.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\JsonProfileSaver.cs" />
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverBase.cs" />
-    <Compile Include="Assets\Scripts\Spells\ISpellBehaviour.cs" />
     <Compile Include="Assets\Scripts\Dialogues\Impls\UITrianglePointer.cs" />
     <Compile Include="Assets\Scripts\Loot\ILootSource.cs" />
     <Compile Include="Assets\Scripts\Zenject\World1Installer.cs" />
@@ -155,6 +154,7 @@
     <Compile Include="Assets\Scripts\FPSCounter.cs" />
     <Compile Include="Assets\Scripts\Container\Data\IContainerItem.cs" />
     <Compile Include="Assets\Scripts\Charapters\IInteractor.cs" />
+    <Compile Include="Assets\Scripts\Spells\Impls\FireBallLogic.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\IInventoryOwner.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
     <Compile Include="Assets\Scripts\Container\View\Impls\ContainerWindowUI.cs" />
@@ -193,7 +193,6 @@
     <Compile Include="Assets\Scripts\Loot\Impls\LootItem.cs" />
     <Compile Include="Assets\Scripts\Data\IData.cs" />
     <Compile Include="Assets\Scripts\Charapters\Spells\ISpellController.cs" />
-    <Compile Include="Assets\Scripts\Spells\Impls\FireBall.cs" />
     <Compile Include="Assets\Scripts\SaveLoad\ISaveLoadService.cs" />
     <Compile Include="Assets\Scripts\Spells\ISpellEntity.cs" />
     <Compile Include="Assets\Scripts\Profile\IProfileSaver.cs" />
@@ -222,6 +221,7 @@
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourPlayerAttack.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\Profile.cs" />
     <Compile Include="Assets\Input\GameControls.cs" />
+    <Compile Include="Assets\Scripts\Spells\ISpellLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Attack\Impls\AttackCharacter.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\VillagerAppearanceLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Navigation\Impls\FollowTargetPath.cs" />
