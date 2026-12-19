@@ -70,8 +70,8 @@ public class PlayerDataUI : MonoBehaviour
         
         if (healthText)
             healthText.text = playerData.Health.ToString() + "/" + playerData.MaxHealth.ToString();
-        //if (manaText)
-        //    manaText.text = _playerCharacter.Mana.ToString();
+        if (manaText)
+            manaText.text = playerData.Mana.ToString() + "/100";
         if (experienceText)
             experienceText.text = playerData.Experience.ToString() + "/100";
         if (healthText)

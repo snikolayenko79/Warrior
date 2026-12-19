@@ -11,7 +11,6 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
     protected float _currentMaxHealth;
     protected int _currentExperience;
     protected WeaponData _selectedWeapon;
-    protected List<SpellData> _knownSpells = new List<SpellData>();
     
     public float Health
     {
@@ -49,17 +48,6 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
         set
         {
             _selectedWeapon = value;
-            RaiseDataChanged();
-        }
-    }
-    
-    public IReadOnlyList<SpellData> KnownSpells => _knownSpells;
-
-    public void KnowSpell(SpellData spell)
-    {
-        if (!_knownSpells.Contains(spell))
-        {
-            _knownSpells.Add(spell);
             RaiseDataChanged();
         }
     }

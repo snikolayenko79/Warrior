@@ -8,7 +8,4 @@ public interface IAttackCharacterData
     int Experience { get; set; }
     
     WeaponData SelectedWeapon { get; set; }
-    
-    IReadOnlyList<SpellData> KnownSpells { get; }
-    void KnowSpell(SpellData spell);
 }

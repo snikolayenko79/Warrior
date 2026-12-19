@@ -81,10 +81,12 @@
     <Compile Include="Assets\Scripts\UI\IUImanager.cs" />
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverFollowByPlayer.cs" />
     <Compile Include="Assets\Scripts\Inventory\View\InventorySlotUI.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Spells\Impls\SpellCharacterData.cs" />
     <Compile Include="Assets\Scripts\Charapters\SideType.cs" />
     <Compile Include="Assets\Scripts\Container\Data\IContainer.cs" />
     <Compile Include="Assets\Scripts\Store\Logic\IPurchaseLogic.cs" />
     <Compile Include="Assets\Scripts\Charapters\Attack\IAttackController.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Spells\ISpellCharacterData.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\FinalScreenLogic.cs" />
     <Compile Include="Assets\Scripts\UI\Impls\UIManager.cs" />
     <Compile Include="Assets\Scripts\Profile\IProfileData.cs" />
@@ -97,6 +99,7 @@
     <Compile Include="Assets\Scripts\Zenject\World3Installer.cs" />
     <Compile Include="Assets\Scripts\Zenject\ProjectInstaller.cs" />
     <Compile Include="Assets\Scripts\Inventory\Logic\Impls\InventoryUseLogic_SelectWeapon.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Spells\Impls\SpellCharacter.cs" />
     <Compile Include="Assets\Scripts\Container\Data\Impls\ContainerConfig.cs" />
     <Compile Include="Assets\Scripts\Dialogues\Impls\DialogueManager.cs" />
     <Compile Include="Assets\Scripts\Profile\Impls\JsonProfileSaver.cs" />
@@ -107,6 +110,7 @@
     <Compile Include="Assets\Scripts\Inventory\Data\Impls\InventoryConfig.cs" />
     <Compile Include="Assets\Scripts\ObjectPool\IObjectPool.cs" />
     <Compile Include="Assets\Scripts\Dialogues\IDialogueActorsRegistry.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Spells\Impls\SpellController.cs" />
     <Compile Include="Assets\Scripts\Charapters\Attack\IDamageable.cs" />
     <Compile Include="Assets\Scripts\Charapters\Factory\ICharacterFactory.cs" />
     <Compile Include="Assets\Scripts\Inventory\Data\Impls\Inventory.cs" />
@@ -134,7 +138,6 @@
     <Compile Include="Assets\Scripts\Weapons\Impls\BladedWeapon.cs" />
     <Compile Include="Assets\Scripts\Zenject\CommonWorldInstaller.cs" />
     <Compile Include="Assets\Scripts\UI\Buttons\IButton.cs" />
-    <Compile Include="Assets\Scripts\Charapters\Spells\SpellController.cs" />
     <Compile Include="Assets\Scripts\Loot\Impls\LootTable.cs" />
     <Compile Include="Assets\Scripts\Dialogues\IDialogueManager.cs" />
     <Compile Include="Assets\Scripts\Charapters\Behaviours\Impls\BehaviourAttackPlayer.cs" />

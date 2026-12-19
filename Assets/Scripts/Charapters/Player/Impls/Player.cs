@@ -1,9 +1,8 @@
 using System;
 using UnityEngine;
-using System.Collections.Generic;
 using Zenject;
 
-public class Player : AttackCharacter, ISpellCaster, ICustomer, IInventoryOwner
+public class Player : SpellCharacter, IInventoryOwner, ICustomer
 {
     [SerializeField]private PlayerData playerData;
     private IInventory _inventory;
@@ -45,46 +44,6 @@ public class Player : AttackCharacter, ISpellCaster, ICustomer, IInventoryOwner
     {
         get => _inventory;
         set => _inventory = value;
-    }
-    
-    [SerializeField] Transform spellSpawnPoint;
-    
-    public IReadOnlyList<SpellData> KnownSpells => playerData.KnownSpells;
-    public void KnowSpell(SpellData spell)
-    {
-        playerData.KnowSpell(spell);
-        OnSpellKnow?.Invoke(spell);
-    }
-    
-    public event Action<SpellData> OnSpellKnow;
-
-    public Transform SpellSpawnPoint => spellSpawnPoint;
-
-    public void Spell(SpellData spell = null)
-    {
-        if (MyAnimator != null)
-            MyAnimator.SetTrigger("Spell");
-    }
-    
-    private bool _isSpellCast = false;
-    public bool IsSpellCast
-    {
-        get => _isSpellCast;
-        set => _isSpellCast = value;
-    }
-
-    private SpellData _selectedSpell = null;
-    public SpellData SelectedSpell
-    {
-        get => _selectedSpell;
-        set => _selectedSpell = value;
-    }
-
-    private bool _isSpellCastStarted  = false;
-    public bool IsSpellCastStarted
-    {
-        get => _isSpellCastStarted;
-        set => _isSpellCastStarted = value;
     }
     
     public int Coins

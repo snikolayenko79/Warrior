@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zenject;
 
-public class PlayerData : AttackCharacterData, ICustomerData, ISavable
+public class PlayerData : SpellCharacterData, ICustomerData, ISavable
 {
     [SerializeField]private int coinsInit;
     
@@ -45,6 +45,7 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
         Profile.SetVar<int>(Container.Name  + "_experience", _currentExperience);
         Profile.SetVar<string>(Container.Name  + "_selWeapon", SelectedWeapon.weaponName);
         Profile.SetVar<int>(Container.Name  + "_knownSpellCount", _knownSpells.Count);
+        Profile.SetVar<float>(Container.Name  + "_mana", _currentMana);
         for (int i = 0; i < _knownSpells.Count; i++)
         {
             SpellData spell = _knownSpells[i];
@@ -63,6 +64,7 @@ public class PlayerData : AttackCharacterData, ICustomerData, ISavable
         if (!string.IsNullOrEmpty(selWeapon))
             _selectedWeapon = _attackController.GetWeapon(selWeapon);
         
+        _currentMana = Profile.GetVar<float>(Container.Name  + "_mana", manaInit);
         int spellsCount = Profile.GetVar<int>(Container.Name  + "_knownSpellCount", 0);
         for (int i = 0; i < spellsCount; i++)
         {

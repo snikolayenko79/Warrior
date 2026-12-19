@@ -31,6 +31,10 @@ public class SpellController : MonoBehaviour, ISpellController
         if (caster is { IsSpellCastStarted: true})
             return;
         
+        if (caster.Mana < spell.spellCost)
+            return;
+        
+        caster.Mana -= spell.spellCost;
         caster.IsSpellCastStarted = true;
         caster.Spell();
         
