@@ -8,10 +8,14 @@ namespace Scenario
 {
     public class FightLogic : ScenarioStageLogic
     {
-        [SerializeField]private string _fightEndedVar = "_AllEnemiesDie";
+        [SerializeField] private string fightEndedVar = "_AllEnemiesDie";
+        [SerializeField] private int experience = 5;
+        [SerializeField] private UIView textViewPrefab;
+        
         private ScenarioManager _scenarioManager;
         private IGameManager _gameManager;
         private ISceneLoader _sceneLoader;
+        private IUIManager _uiManager;
         
         List<Character> enemies = new List<Character>();
         
@@ -19,11 +23,13 @@ namespace Scenario
         public void Construct(
             ScenarioManager scenarioManager,
             IGameManager gameManager,
-            ISceneLoader sceneLoader)
+            ISceneLoader sceneLoader,
+            IUIManager uiManager)
         {
             _scenarioManager = scenarioManager;
             _gameManager = gameManager;
             _sceneLoader = sceneLoader;
+            _uiManager = uiManager;
         }
         
         protected override IEnumerator ExecuteCoroutine()
@@ -50,7 +56,9 @@ namespace Scenario
                 yield return null;
             }
 
-            Profile.SetVar<bool>(_sceneLoader.GetActiveSceneName() + _fightEndedVar, true);
+            if (!Profile.GetVar<bool>(_sceneLoader.GetActiveSceneName() + fightEndedVar, false))
+                AddExpirience();
+            Profile.SetVar<bool>(_sceneLoader.GetActiveSceneName() + fightEndedVar, true);
         }
 
         private void InitEnemiesList()
@@ -73,6 +81,26 @@ namespace Scenario
         {
             enemies.Remove(ch);
             ch.OnDead -= OnDead;
+        }
+
+        private void AddExpirience()
+        {
+            if (experience <= 0)
+                return;
+            
+            if (_gameManager.PlayerCharacter is IAttacker attacker)
+            {
+                attacker.Experience += experience;
+
+                if (textViewPrefab)
+                {
+                    Vector3 screenPos = Vector3.zero;
+                    if (_gameManager.PlayerCharacter is IMovable movable)
+                        screenPos = Camera.main.WorldToScreenPoint(movable.Position);
+                    _uiManager.CreateView(textViewPrefab.gameObject, "+ " + experience.ToString() + " expirience",
+                        screenPos.x, screenPos.y);
+                }
+            }
         }
     }
 }

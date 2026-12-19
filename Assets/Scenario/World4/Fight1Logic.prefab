@@ -44,4 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 961ceb262201be143b755c48b066c8f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scenario.FightLogic
-  fightEndedVar: AllEnemiesDie
+  _fightEndedVar: _AllEnemiesDie
+  experience: 5
+  textViewPrefab: {fileID: 5458947698040673073, guid: 0763754651dee7b4b999ad14c87dd423, type: 3}
