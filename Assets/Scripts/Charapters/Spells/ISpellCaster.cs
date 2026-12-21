@@ -14,4 +14,7 @@ public interface ISpellCaster
     SpellData SelectedSpell { get; set; }
     bool IsSpellCastStarted { get; set; }
     bool IsDead { get; }
+    Vector3 Position { get; set; }
+    float LockSpellCounter { get; set; }
+    SideType Side { get; }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 using System;
 using Zenject;
 
-public class Enemy : AttackCharacter, ILootSource
+public class Enemy : SpellCharacter, ILootSource
 {
     [Inject]
     public void Construct(IDialogueActorsRegistry registry, ILootRegistry lootRegistry)

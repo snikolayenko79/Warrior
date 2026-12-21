@@ -7,7 +7,6 @@ namespace Scenario
     public class BossSpawnLogic : ScenarioStageLogic
     {
         public GameObject bossPrefab;
-        public WeaponData defaultWeapon;
         public Transform spawnPoint;
         public string bossName;
         
@@ -46,9 +45,6 @@ namespace Scenario
                 yield break;
             
             ICharacter character = _gameManager.CreateCharacter(bossName, bossPrefab, spawnPoint.position, spawnPoint.rotation * bossPrefab.transform.rotation, SideType.Enemy);
-                
-            if (character is IAttacker attacker)
-                _attackController.SelectWeapon(attacker, defaultWeapon);
 
             if (character is IMovable movable)
             {

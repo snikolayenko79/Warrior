@@ -47,6 +47,6 @@ MonoBehaviour:
   projectilePrefab: {fileID: 4267434348080443192, guid: d238bedafa27dd34090796985b744cc2, type: 3}
   explosionPrefab: {fileID: 7421424542475016076, guid: c29d719eb201b234bb55af40178d8f45, type: 3}
   speed: 5
-  distance: 1
+  distance: 2
   delay: 0.5
   radius: 1.05

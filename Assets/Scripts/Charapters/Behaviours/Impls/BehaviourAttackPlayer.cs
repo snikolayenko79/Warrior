@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using Zenject;
 
-public class BehaviourAttackPlayer : AttackerBehaviourBase
+public class BehaviourAttackPlayer : BehaviourBase
 {
     public List<Player> players = new List<Player>();
     
@@ -11,11 +11,13 @@ public class BehaviourAttackPlayer : AttackerBehaviourBase
     const float PauseBetweenAttacks = 2f;
 
     private IAttackController _attackController;
+    private ISpellController _spellController;
 
     [Inject]
-    public void Construct(IAttackController attackController)
+    public void Construct(IAttackController attackController, ISpellController spellController)
     {
         _attackController = attackController;
+        _spellController = spellController;
     }
     
     public override void StateStart(ICharacter character)
@@ -23,33 +25,47 @@ public class BehaviourAttackPlayer : AttackerBehaviourBase
         
     }
     
-    protected override void AttackerUpdate(IAttacker attacker)
+    public override void StateUpdate(ICharacter character)
     {
-        if (attacker.IsAttacking || attacker.IsDead)
+        if (character.IsDead)
             return;
-
-        if (attacker.LockAttackCounter > 0)
-        {
+        
+        ISpellCaster caster = character as ISpellCaster;
+        IAttacker attacker = character as IAttacker;
+        
+        bool isCaster = !caster.IsUnityNull();
+        bool isAttacker = !attacker.IsUnityNull();
+        
+        if ((isAttacker && attacker.IsAttacking) || (isCaster && caster.IsSpellCast))
+            return;
+        
+        if (isAttacker && attacker.LockAttackCounter > 0)
             attacker.LockAttackCounter -= Time.deltaTime;
+        if (isCaster && caster.LockSpellCounter > 0)
+            caster.LockSpellCounter -= Time.deltaTime;
+        
+        if ((isAttacker && attacker.LockAttackCounter > 0) || (isCaster && caster.LockSpellCounter > 0))
             return;
-        }
         
         foreach (var player in  players)
         {
             if (player.IsDead)
                 continue;
-            
-            if (_attackController.CanAttack(attacker, player))
+
+            SpellData spell = null;
+            if (isAttacker && _attackController.CanAttack(attacker, player) && TryToAttack(attacker))
             {
-                if (TryToAttack(attacker))
-                {
-                    attacker.LockAttackCounter = PauseBetweenAttacks;
-                    if (attacker is IMovable movable)
-                    {
-                        RotateTowards(movable, player.Position);
-                    }
-                    break;
-                }
+                attacker.LockAttackCounter = PauseBetweenAttacks;
+                if (attacker is IMovable movable)
+                    RotateTowards(movable, player.Position);
+                break;
+            }
+            else if (isCaster && _spellController.CanUseSpell(caster, player, out spell) && TryUseSpell(caster, spell))
+            {
+                caster.LockSpellCounter = PauseBetweenAttacks;
+                if (attacker is IMovable movable)
+                    RotateTowards(movable, player.Position);
+                break;
             }
         }
     }
@@ -61,6 +77,18 @@ public class BehaviourAttackPlayer : AttackerBehaviourBase
         if (Random.value <= (currentChance / 100f))
         {
             attacker.IsAttacking = true;
+            return  true;
+        }
+
+        return  false;
+    }
+    
+    private bool TryUseSpell(ISpellCaster caster, SpellData spell)
+    {
+        if (Random.value <= 1)
+        {
+            caster.IsSpellCast = true;
+            caster.SelectedSpell = spell;
             return  true;
         }
 

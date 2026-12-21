@@ -7,6 +7,7 @@ public class SpellData : ScriptableObject
     public string spellName;
     public float spellCost;
     public float spellDamage;
-    public float castRange;
+    public float castMinDistance;
+    public float castMaxDistance;
     public SpellLogic spellLogicPrefab;
 }

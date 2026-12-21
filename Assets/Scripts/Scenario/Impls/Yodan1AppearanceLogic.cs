@@ -7,7 +7,6 @@ namespace Scenario
     public class Yodan1AppearanceLogic : ScenarioStageLogic
     {
         public GameObject prefab;
-        public WeaponData defaultWeapon;
         public Transform spawnPoint;
         public SpecifiedPath path;
         public Dialogue dialogue = null;
@@ -55,10 +54,6 @@ namespace Scenario
             
             // СОЗДАЕМ ВРАГА
             ICharacter character = _gameManager.CreateCharacter("Yodan1", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-
-            // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ. У ВРАГОВ ОНО НЕ СОХРАНЯЕТСЯ
-            if (character is IAttacker attacker)
-                _attackController.SelectWeapon(attacker, defaultWeapon);
             
             IMovable movable = character as IMovable;
             

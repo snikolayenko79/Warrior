@@ -129,6 +129,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &564432107641006309
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 608857148979440286}
+  m_Layer: 7
+  m_Name: SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &608857148979440286
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 564432107641006309}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: -0.443, z: 0.54}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8089261430675930762}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &1328658844272822294
 GameObject:
   m_ObjectHideFlags: 0
@@ -479,19 +510,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.3874955
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.3874955
+      value: -0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.5914789
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.5914789
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -499,7 +530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 113.54
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -1054,12 +1085,15 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: 0
-      addedObject: {fileID: 6116680105238703201}
+      addedObject: {fileID: 608857148979440286}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: 1
-      addedObject: {fileID: 3160797591578658407}
+      addedObject: {fileID: 6116680105238703201}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: 2
+      addedObject: {fileID: 3160797591578658407}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
+      insertIndex: 3
       addedObject: {fileID: 4107232108608783127}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: -1
@@ -1123,6 +1157,7 @@ MonoBehaviour:
   deadSound: {fileID: 4442691715829549602}
   weaponPoint: {fileID: 8800609292088735882}
   side: 1
+  spellSpawnPoint: {fileID: 608857148979440286}
   enemyData: {fileID: 5813277739454198239}
   lootTable: {fileID: 11400000, guid: 25f2806e0972c87499ba5338af4bc1c3, type: 2}
 --- !u!135 &449054906607413096
@@ -1187,3 +1222,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   maxHealthInit: 100
   experienceInit: 10
+  manaInit: 100000
+  selectedWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
+  knownSpells:
+  - {fileID: 11400000, guid: f106d02ef4b0dbd4297acfa41668aaef, type: 2}

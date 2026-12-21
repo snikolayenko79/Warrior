@@ -62,4 +62,12 @@ public class SpellCharacter : AttackCharacter, ISpellCaster
         get => _isSpellCastStarted;
         set => _isSpellCastStarted = value;
     }
+    
+    private float _lockSpellCounter = 0;
+    
+    public float LockSpellCounter
+    {
+        get => _lockSpellCounter;
+        set  => _lockSpellCounter = value;
+    }
 }

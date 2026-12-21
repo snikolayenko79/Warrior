@@ -19,7 +19,7 @@ MonoBehaviour:
     width: 1920
     height: 997
   m_ShowMode: 4
-  m_Title: Project
+  m_Title: Console
   m_RootView: {fileID: 2}
   m_MinSize: {x: 875, y: 300}
   m_MaxSize: {x: 10000, y: 10000}
@@ -238,7 +238,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 1
   m_Script: {fileID: 12006, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: ProjectBrowser
+  m_Name: ConsoleWindow
   m_EditorClassIdentifier: 
   m_Children: []
   m_Position:
@@ -247,14 +247,14 @@ MonoBehaviour:
     y: 647
     width: 1568
     height: 294
-  m_MinSize: {x: 231, y: 276}
-  m_MaxSize: {x: 10001, y: 10026}
-  m_ActualView: {fileID: 18}
+  m_MinSize: {x: 101, y: 126}
+  m_MaxSize: {x: 4001, y: 4026}
+  m_ActualView: {fileID: 19}
   m_Panes:
   - {fileID: 18}
   - {fileID: 19}
-  m_Selected: 0
-  m_LastSelected: 1
+  m_Selected: 1
+  m_LastSelected: 0
 --- !u!114 &11
 MonoBehaviour:
   m_ObjectHideFlags: 52
@@ -692,16 +692,18 @@ MonoBehaviour:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
       m_SelectedIDs:
-      - m_Data: 55234
+      - m_Data: 49898
       m_LastClickedID:
         m_Data: 0
       m_ExpandedIDs:
-      - m_Data: -7722
-      - m_Data: -1340
+      - m_Data: -32980
+      - m_Data: -32310
+      - m_Data: -31650
+      - m_Data: -1432
       m_RenameOverlay:
         m_UserAcceptedRename: 0
-        m_Name: 
-        m_OriginalName: 
+        m_Name: SpawnPoint
+        m_OriginalName: SpawnPoint
         m_EditFieldRect:
           serializedVersion: 2
           x: 0
@@ -709,10 +711,10 @@ MonoBehaviour:
           width: 0
           height: 0
         m_UserData:
-          m_Data: 0
+          m_Data: -50748
         m_IsWaitingForDelay: 0
         m_IsRenaming: 0
-        m_OriginalEventType: 11
+        m_OriginalEventType: 0
         m_IsRenamingFilename: 0
         m_TrimLeadingAndTrailingWhitespace: 0
         m_ClientGUIView: {fileID: 8}
@@ -1222,7 +1224,7 @@ MonoBehaviour:
     m_FarClip: 10000
     m_DynamicClip: 1
     m_OcclusionCulling: 0
-  m_LastSceneViewRotation: {x: -0.5142735, y: 0.06342661, z: -0.038175404, w: -0.8544267}
+  m_LastSceneViewRotation: {x: -0.06250266, y: 0.681754, z: -0.058640264, w: -0.72655296}
   m_LastSceneViewOrtho: 0
   m_Viewpoint:
     m_SceneView: {fileID: 15}
@@ -2119,7 +2121,7 @@ MonoBehaviour:
     m_SkipHidden: 0
     m_SearchArea: 1
     m_Folders:
-    - Assets/Scenario/World4
+    - Assets/Spells/Fireball
     m_Globs: []
     m_ProductIds: 
     m_AnyWithAssetOrigin: 0
@@ -2129,30 +2131,35 @@ MonoBehaviour:
   m_ViewMode: 1
   m_StartGridSize: 64
   m_LastFolders:
-  - Assets/Scenario/World4
+  - Assets/Spells/Fireball
   m_LastFoldersGridSize: -1
   m_LastProjectPath: D:\Work\GitHub\Warrior
   m_LockTracker:
     m_IsLocked: 0
   m_LastLocalAssetsSearchArea: 1
   m_FolderTreeState:
-    scrollPos: {x: 0, y: 248}
+    scrollPos: {x: 0, y: 952}
     m_SelectedIDs:
-    - m_Data: 54840
+    - m_Data: 56402
     m_LastClickedID:
-      m_Data: 54840
+      m_Data: 56402
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 54372
-    - m_Data: 54374
-    - m_Data: 54376
-    - m_Data: 54378
-    - m_Data: 54380
-    - m_Data: 54382
-    - m_Data: 54384
-    - m_Data: 54866
-    - m_Data: 54882
-    - m_Data: 54942
+    - m_Data: 54038
+    - m_Data: 54040
+    - m_Data: 54042
+    - m_Data: 54044
+    - m_Data: 54046
+    - m_Data: 54048
+    - m_Data: 54050
+    - m_Data: 54520
+    - m_Data: 54550
+    - m_Data: 54566
+    - m_Data: 55226
+    - m_Data: 55230
+    - m_Data: 55232
+    - m_Data: 55240
+    - m_Data: 55242
     - m_Data: 1000000000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
@@ -2186,13 +2193,13 @@ MonoBehaviour:
       m_Data: 0
     m_ExpandedIDs:
     - m_Data: 0
-    - m_Data: 54372
-    - m_Data: 54374
-    - m_Data: 54376
-    - m_Data: 54378
-    - m_Data: 54380
-    - m_Data: 54382
-    - m_Data: 54384
+    - m_Data: 54038
+    - m_Data: 54040
+    - m_Data: 54042
+    - m_Data: 54044
+    - m_Data: 54046
+    - m_Data: 54048
+    - m_Data: 54050
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -2220,8 +2227,8 @@ MonoBehaviour:
       m_ResourceFile: 
   m_ListAreaState:
     m_SelectedInstanceIDs:
-    - m_Data: 55234
-    m_LastClickedInstanceID: 55234
+    - m_Data: 49898
+    m_LastClickedInstanceID: 49898
     m_HadKeyboardFocusLastEvent: 1
     m_ExpandedInstanceIDs:
     - m_Data: 0

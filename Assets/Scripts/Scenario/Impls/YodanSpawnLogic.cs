@@ -8,7 +8,6 @@ namespace Scenario
     public class YodanSpawnLogic : ScenarioStageLogic
     {
         public List<GameObject> prefabs;
-        public WeaponData defaultWeapon;
         public List<Transform> spawnPoints;
         public int startNameIndex;
         
@@ -53,17 +52,14 @@ namespace Scenario
                 GameObject prefab = prefabs[i];
                 Transform spawnPoint = spawnPoints[i];
                 ICharacter character = _gameManager.CreateCharacter(yodanName, prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-
-                if (character is IAttacker attacker)
-                    _attackController.SelectWeapon(attacker, defaultWeapon);
                 
-                // if (character is IMovable movable)
-                // {
-                //     movable.CurrentPath = new RandomPath(movable);
-                //     _gameCharacterController.StateStart(character, _behaviourFollowPath);
-                //     _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
-                //     _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
-                // }
+                if (character is IMovable movable)
+                {
+                    movable.CurrentPath = new RandomPath(movable);
+                    _gameCharacterController.StateStart(character, _behaviourFollowPath);
+                    _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
+                    _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
+                }
             }
             
             yield break;

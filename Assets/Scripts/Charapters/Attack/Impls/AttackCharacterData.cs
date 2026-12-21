@@ -54,6 +54,8 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
 
     public override void OnInitialize()
     {
+        base.OnInitialize();
+        
         _currentMaxHealth = maxHealthInit;
         _currentHealth = _currentMaxHealth;
         _currentExperience = experienceInit;

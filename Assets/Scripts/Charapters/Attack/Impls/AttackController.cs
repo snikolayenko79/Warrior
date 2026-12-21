@@ -73,6 +73,7 @@ public class AttackController : MonoBehaviour, IAttackController
         if (attacker.Side == SideType.Enemy && attackable.Side != SideType.Player)
             return false;
         
+        // TODO sqrMagnitude
         return Vector3.Distance(attacker.Position, attackable.Position) <= attackDistance;
     }
 
@@ -112,8 +113,6 @@ public class AttackController : MonoBehaviour, IAttackController
                     if (!damageable.IsDead)
                     {
                         damageable.TakeDamage(selectedWeapon.weaponDamage);
-                        if (damageable.Health <= 0)
-                            damageable.Dead();
                     }
                 }
             }

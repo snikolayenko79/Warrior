@@ -29,4 +29,11 @@ public class SpellCharacterData : AttackCharacterData, ISpellCharacterData
             RaiseDataChanged();
         }
     }
+    
+    public override void OnInitialize()
+    {
+        base.OnInitialize();
+        
+        _currentMana = manaInit;
+    }
 }

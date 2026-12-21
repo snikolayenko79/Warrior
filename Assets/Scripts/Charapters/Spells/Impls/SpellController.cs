@@ -30,10 +30,10 @@ public class SpellController : MonoBehaviour, ISpellController
     {
         if (caster is { IsSpellCastStarted: true})
             return;
-        
+        Debug.Log("1");
         if (caster.Mana < spell.spellCost)
             return;
-        
+        Debug.Log("2");
         caster.Mana -= spell.spellCost;
         caster.IsSpellCastStarted = true;
         caster.Spell();
@@ -103,5 +103,31 @@ public class SpellController : MonoBehaviour, ISpellController
     public void KnowSpell(ISpellCaster caster, SpellData spell)
     {
         caster.KnowSpell(spell);
+    }
+    
+    public bool CanUseSpell(ISpellCaster caster, IAttackable attackable, out SpellData spell)
+    {
+        spell = null;
+        
+        if (attackable.IsDead)
+            return false;
+        
+        if (caster.Side == SideType.Player && attackable.Side != SideType.Enemy)
+            return false;
+        
+        if (caster.Side == SideType.Enemy && attackable.Side != SideType.Player)
+            return false;
+        
+        // TODO sqrMagnitude и for
+        foreach (SpellData currSpell in caster.KnownSpells)
+        {
+            float dist = Vector3.Distance(caster.Position, attackable.Position);
+            if (dist > currSpell.castMinDistance && dist < currSpell.castMaxDistance)
+            {
+                spell = currSpell;
+                return true;
+            }
+        }
+        return false;
     }
 }
