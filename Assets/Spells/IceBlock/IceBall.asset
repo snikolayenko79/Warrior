@@ -15,6 +15,7 @@ MonoBehaviour:
   spellName: IceBlock
   spellCost: 10
   spellDamage: 50
-  castMinDistance: 0.8
+  castMinDistance: 0
   castMaxDistance: 1
+  spellChance: 5
   spellLogicPrefab: {fileID: 1326902553296528691, guid: aaa2e28a88af1d94983370f0df7cfffe, type: 3}

@@ -6,8 +6,6 @@ public class BehaviourAttackPlayer : BehaviourBase
 {
     public List<Player> players = new List<Player>();
     
-    const float BaseAttackChance = 1f;
-    const float MaxAttackChance = 50f;
     const float PauseBetweenAttacks = 2f;
 
     private IAttackController _attackController;
@@ -53,18 +51,24 @@ public class BehaviourAttackPlayer : BehaviourBase
                 continue;
 
             SpellData spell = null;
+            if (isCaster && _spellController.CanUseSpell(caster, player, out spell) && TryUseSpell(caster, spell))
+            {
+                caster.LockSpellCounter = PauseBetweenAttacks;
+                if (attacker is IMovable movable)
+                {
+                    RotateTowards(movable, player.Position);
+                    movable.MovingPauseForAWhile(1f);
+                }
+                break;
+            }
             if (isAttacker && _attackController.CanAttack(attacker, player) && TryToAttack(attacker))
             {
                 attacker.LockAttackCounter = PauseBetweenAttacks;
                 if (attacker is IMovable movable)
+                {
                     RotateTowards(movable, player.Position);
-                break;
-            }
-            else if (isCaster && _spellController.CanUseSpell(caster, player, out spell) && TryUseSpell(caster, spell))
-            {
-                caster.LockSpellCounter = PauseBetweenAttacks;
-                if (attacker is IMovable movable)
-                    RotateTowards(movable, player.Position);
+                    movable.MovingPauseForAWhile(1f);
+                }
                 break;
             }
         }
@@ -73,7 +77,7 @@ public class BehaviourAttackPlayer : BehaviourBase
     private bool TryToAttack(IAttacker attacker)
     {
         float t = attacker.Experience / 100f;
-        float currentChance = Mathf.Lerp(BaseAttackChance, MaxAttackChance, t);
+        float currentChance = Mathf.Lerp(1f, attacker.SelectedWeapon.damageChance, t);
         if (Random.value <= (currentChance / 100f))
         {
             attacker.IsAttacking = true;
@@ -85,7 +89,7 @@ public class BehaviourAttackPlayer : BehaviourBase
     
     private bool TryUseSpell(ISpellCaster caster, SpellData spell)
     {
-        if (Random.value <= 1)
+        if (Random.value < (spell.spellChance / 100f))
         {
             caster.IsSpellCast = true;
             caster.SelectedSpell = spell;

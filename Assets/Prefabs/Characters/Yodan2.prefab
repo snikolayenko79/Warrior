@@ -154,7 +154,7 @@ Transform:
   m_GameObject: {fileID: 564432107641006309}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0.443, z: 0.54}
+  m_LocalPosition: {x: 0, y: -0.681, z: 0.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1149,7 +1149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   MyAnimator: {fileID: 2784061010632844528}
   MyRigidbody: {fileID: 3255919575287677413}
-  MyMoveSpeed: 0.018
+  MyMoveSpeed: 0.012
   MyRotateSpeed: 225
   speechBubbleAnchor: {fileID: 3671525903324294428}
   attackSound: {fileID: 7188852805751229752}

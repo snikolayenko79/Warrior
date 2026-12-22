@@ -5,8 +5,8 @@ using UnityEngine.Serialization;
 public class WeaponData : ScriptableObject
 {
     public string weaponName;
-    public float weaponCost;
     public float weaponDamage;
+    public float damageChance;
     public GameObject weaponPrefab;
     public WeaponBehaviour weaponBehaviourPrefab;
 }

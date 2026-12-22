@@ -71,7 +71,7 @@ public class FireBallLogic : SpellLogic
           while (elapsedTime < 0.2f)
           {
               elapsedTime += Time.deltaTime;
-              scaleFactor = Mathf.Lerp(1, 3, elapsedTime / 0.2f);
+              scaleFactor = Mathf.Lerp(1, 4, elapsedTime / 0.2f);
               explosion.transform.localScale = scale * scaleFactor;
          
               if (meshRenderer)

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 public class AttackController : MonoBehaviour, IAttackController
 {
-    [Tooltip("Леер врагов (противоположной стороны).")]
     public LayerMask playerLayer;
     public LayerMask enemyLayer;
     public List<WeaponData> allWeapons = new List<WeaponData>();

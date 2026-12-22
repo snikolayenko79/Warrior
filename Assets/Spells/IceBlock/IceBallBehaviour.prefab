@@ -49,4 +49,4 @@ MonoBehaviour:
   speed: 2
   startY: -1.67
   endY: -0.5
-  radius: 0.45
+  radius: 0.55

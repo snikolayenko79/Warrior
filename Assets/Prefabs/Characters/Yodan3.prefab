@@ -160,6 +160,37 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &3883323420821598363
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7460503350978645730}
+  m_Layer: 7
+  m_Name: SpawnPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7460503350978645730
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3883323420821598363}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: -0.681, z: 0.54}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8089261430675930762}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &4577416583340818742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1054,12 +1085,15 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: 0
-      addedObject: {fileID: 3400013469795988880}
+      addedObject: {fileID: 7460503350978645730}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: 1
-      addedObject: {fileID: 3844211629218789096}
+      addedObject: {fileID: 3400013469795988880}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: 2
+      addedObject: {fileID: 3844211629218789096}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
+      insertIndex: 3
       addedObject: {fileID: 9010307387226088072}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 01989ca0c0069024ba27d4044c24da98, type: 3}
       insertIndex: -1
@@ -1115,7 +1149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   MyAnimator: {fileID: 2784061010632844528}
   MyRigidbody: {fileID: 3255919575287677413}
-  MyMoveSpeed: 0.018
+  MyMoveSpeed: 0.012
   MyRotateSpeed: 225
   speechBubbleAnchor: {fileID: 3671525903324294428}
   attackSound: {fileID: 7424310423181721037}
@@ -1123,7 +1157,7 @@ MonoBehaviour:
   deadSound: {fileID: 4350234266400387452}
   weaponPoint: {fileID: 8800609292088735882}
   side: 1
-  spellSpawnPoint: {fileID: 0}
+  spellSpawnPoint: {fileID: 7460503350978645730}
   enemyData: {fileID: 6568774240622800902}
   lootTable: {fileID: 11400000, guid: 25f2806e0972c87499ba5338af4bc1c3, type: 2}
 --- !u!135 &449054906607413096

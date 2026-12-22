@@ -65,16 +65,30 @@ public class Character : MonoBehaviour, ICharacter, IDataContainer, IMovable, II
         set
         {
             isMoving = value;
-            OnMoveChange();
+            
+            if (MyAnimator)
+                MyAnimator.SetBool("IsMoving", IsMoving);
         }
     }
     
-    private bool isMovingLock = false;
+    private bool _isMovingPause = false;
+    private float _movingPauseCounter = 0;
 
-    public bool IsMovingLock
+    public bool IsMovingPause => _isMovingPause;
+
+    public void MovingPauseForAWhile(float pauseTime)
     {
-        get => isMovingLock;
-        set => isMovingLock = value;
+        if (_isMovingPause)
+        {
+            _movingPauseCounter = Mathf.Max(_movingPauseCounter, pauseTime);
+            return;
+        }
+        
+        _isMovingPause = true;
+        _movingPauseCounter = pauseTime;
+
+        if (MyAnimator)
+            MyAnimator.SetBool("IsMoving", _isMovingPause ? false : IsMoving);
     }
 
     public Vector3 Position
@@ -140,10 +154,20 @@ public class Character : MonoBehaviour, ICharacter, IDataContainer, IMovable, II
     
     protected void OnDisable() { }
 
-    void OnMoveChange()
+    protected void Update()
     {
-        if (MyAnimator)
-            MyAnimator.SetBool("IsMoving", IsMoving);
+        if (_isMovingPause)
+        {
+            if (_movingPauseCounter > 0)
+                _movingPauseCounter -= Time.deltaTime;
+            else
+            {
+                _isMovingPause = false;
+                
+                if (MyAnimator)
+                    MyAnimator.SetBool("IsMoving", IsMoving);
+            }
+        }
     }
     
     public virtual bool IsDead => false;

@@ -17,6 +17,8 @@ public class MoveController : MonoBehaviour, IMoveController
 
     public void Move(IMovable movable)
     {
+        if (movable.IsMovingPause)
+            return;
         movable.MoveSpeed = Mathf.Lerp(movable.MoveSpeed, movable.MaxMoveSpeed, 20 * Time.deltaTime);
         movable.Position += movable.Orientation.normalized * (movable.MoveSpeed * 50 * Time.deltaTime);
     }
@@ -35,6 +37,8 @@ public class MoveController : MonoBehaviour, IMoveController
     
     public void Rotate(IMovable movable)
     {
+        if (movable.IsMovingPause)
+            return;
         Vector3 r = movable.Rotation;
         movable.RotationSpeed = Mathf.Lerp(movable.RotationSpeed, movable.MaxRotationSpeed, 1 * Time.deltaTime);
         r.z += movable.RotationSpeed * movable.RotationDirection * Time.deltaTime;

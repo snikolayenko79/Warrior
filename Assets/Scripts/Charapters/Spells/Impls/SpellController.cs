@@ -4,8 +4,8 @@ using Zenject;
 
 public class SpellController : MonoBehaviour, ISpellController
 {   
-    [Tooltip("Леер врагов (противоположной стороны).")]
-    public LayerMask enemyLayer;
+    //public LayerMask playerLayer;
+    //public LayerMask enemyLayer;
     public List<SpellData> allSpells = new List<SpellData>();
 
     private IGameManager _gameManager;
@@ -30,10 +30,10 @@ public class SpellController : MonoBehaviour, ISpellController
     {
         if (caster is { IsSpellCastStarted: true})
             return;
-        Debug.Log("1");
+        
         if (caster.Mana < spell.spellCost)
             return;
-        Debug.Log("2");
+        
         caster.Mana -= spell.spellCost;
         caster.IsSpellCastStarted = true;
         caster.Spell();
@@ -63,7 +63,7 @@ public class SpellController : MonoBehaviour, ISpellController
         //             damageable.TakeDamage(spell.spellDamage);
         //     }
         // }
-        IReadOnlyList<ICharacter> enemies = _gameManager.GetCharactersBySide(SideType.Enemy);
+        IReadOnlyList<ICharacter> enemies = _gameManager.GetCharactersBySide(caster.Side == SideType.Player ? SideType.Enemy : SideType.Player);
         for (int i = enemies.Count - 1; i >= 0; i--)
         {
             ICharacter enemie = enemies[i];
@@ -80,7 +80,9 @@ public class SpellController : MonoBehaviour, ISpellController
     private void OnSpellEnd(ISpellEntity spellEntity, ISpellCaster caster, SpellData spell, SpellLogic spellLogic)
     {
         if (caster != null)
+        {
             caster.IsSpellCastStarted = false;
+        }
 
         if (!spellLogic.IsUnityNull())
         {

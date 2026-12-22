@@ -7,6 +7,8 @@ public interface IMovable
     Vector3 Orientation { get; }
     Vector3 Right { get; }
     bool IsMoving { get; set; }
+    bool IsMovingPause{ get; }
+    void MovingPauseForAWhile(float pauseTime);
     Vector3 Position { get; set; }
     INavigationPath CurrentPath { get; set; }
     Vector3 Rotation { get; set; }
