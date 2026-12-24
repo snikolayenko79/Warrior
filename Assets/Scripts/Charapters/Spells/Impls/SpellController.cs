@@ -63,17 +63,17 @@ public class SpellController : MonoBehaviour, ISpellController
         //             damageable.TakeDamage(spell.spellDamage);
         //     }
         // }
-        IReadOnlyList<ICharacter> enemies = _gameManager.GetCharactersBySide(caster.Side == SideType.Player ? SideType.Enemy : SideType.Player);
-        for (int i = enemies.Count - 1; i >= 0; i--)
+        IReadOnlyList<ICharacter> chatacters = _gameManager.GetCharactersBySide(caster.Side == SideType.Player ? SideType.Enemy : SideType.Player);
+        for (int i = chatacters.Count - 1; i >= 0; i--)
         {
-            ICharacter enemie = enemies[i];
-            if (enemie is IMovable movable)
+            ICharacter character = chatacters[i];
+            if (character is IMovable movable)
             {
                 if ((movable.Position - spellEntity.Position).sqrMagnitude > spellEntity.SqrRadius)
                     continue;
             }
-            if (enemie is IDamageable damageable && !damageable.IsDead)
-                damageable.TakeDamage(spell.spellDamage);
+            if (!character.IsDead && character is ISpellTarget spellTarget)
+                spellTarget.ApplySpellEffect(spell);
         }
     }
     

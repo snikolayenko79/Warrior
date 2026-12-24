@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellDtata
   spellName: Fireball
   spellCost: 10
-  spellDamage: 50
+  spellDamage: 30
   castMinDistance: 2
   castMaxDistance: 2.9
   spellChance: 1

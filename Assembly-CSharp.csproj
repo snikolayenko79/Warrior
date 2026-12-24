@@ -80,6 +80,7 @@
     <Compile Include="Assets\Scripts\SceneManagament\Impls\SceneLoader.cs" />
     <Compile Include="Assets\Scripts\UI\IUImanager.cs" />
     <Compile Include="Assets\Scripts\CameraMover\CameraMoverFollowByPlayer.cs" />
+    <Compile Include="Assets\Scripts\Charapters\Spells\ISpellTarget.cs" />
     <Compile Include="Assets\Scripts\Inventory\View\InventorySlotUI.cs" />
     <Compile Include="Assets\Scripts\Charapters\Spells\Impls\SpellCharacterData.cs" />
     <Compile Include="Assets\Scripts\Charapters\SideType.cs" />

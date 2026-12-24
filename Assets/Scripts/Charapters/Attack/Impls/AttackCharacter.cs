@@ -1,7 +1,8 @@
 using UnityEngine;
+using System.Collections.Generic;
 using Zenject;
 
-public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, IDamageable
+public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTarget, IDamageable
 {
     public AudioSource attackSound;
     public AudioSource damageSound;
@@ -116,6 +117,52 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, IDamageab
         set => CurrentAttackCharacterData.MaxHealth = value;
     }
 
+    [System.Serializable]
+    public struct SpellResistance
+    {
+        public SpellData spell;
+        [Range(-100f, 200f)]
+        public float resistancePercent; // 100 = иммунитет, 50 = резист 50%, -50 = уязвимость
+    }
+    
+    [SerializeField] private List<SpellResistance> baseSpellResistances = new List<SpellResistance>();
+
+    private float GetSpellResistance(SpellData spell)
+    {
+        float total = 0f;
+
+        // 1. Суммируем базовые резисты существа
+        foreach (var res in baseSpellResistances)
+        {
+            if (res.spell == spell)
+                total += res.resistancePercent;
+        }
+
+        // // 2. TODO. Прибавляем резисты от экипировки
+        // foreach (var eqRes in _equipmentResistances)
+        // {
+        //     if (eqRes.element == element) total += eqRes.resistancePercent;
+        // }
+
+        return total;
+    }
+    
+    public void ApplySpellEffect(SpellData spellData)
+    {
+        float resistance = GetSpellResistance(spellData);
+
+        // 100% сопротивления = полный иммунитет
+        if (Mathf.Approximately(resistance, 100f))
+        {
+            Debug.Log($"{gameObject.name}: Иммунитет к {spellData}!");
+            return;
+        }
+
+        // Переводим проценты в множитель: 0% -> 1.0, 50% -> 0.5, 120% -> -0.2
+        float damageMultiplier = 1f - (resistance / 100f);
+        TakeDamage(spellData.spellDamage * damageMultiplier);
+    }
+    
     public void TakeDamage(float damageAmount)
     {
         Debug.Log(this.name + ": -" + damageAmount + " health points");

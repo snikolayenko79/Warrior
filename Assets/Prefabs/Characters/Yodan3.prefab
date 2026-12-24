@@ -1157,6 +1157,11 @@ MonoBehaviour:
   deadSound: {fileID: 4350234266400387452}
   weaponPoint: {fileID: 8800609292088735882}
   side: 1
+  baseSpellResistances:
+  - spell: {fileID: 11400000, guid: f106d02ef4b0dbd4297acfa41668aaef, type: 2}
+    resistancePercent: -100
+  - spell: {fileID: 11400000, guid: 63247dfc37f1bca4a98bb230d783ba72, type: 2}
+    resistancePercent: 100
   spellSpawnPoint: {fileID: 7460503350978645730}
   enemyData: {fileID: 6568774240622800902}
   lootTable: {fileID: 11400000, guid: 25f2806e0972c87499ba5338af4bc1c3, type: 2}

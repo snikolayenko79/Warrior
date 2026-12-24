@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpellData
   spellName: IceBlock
   spellCost: 10
-  spellDamage: 50
+  spellDamage: 40
   castMinDistance: 0
   castMaxDistance: 1
   spellChance: 5
