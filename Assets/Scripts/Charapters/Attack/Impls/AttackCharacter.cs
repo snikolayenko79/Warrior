@@ -117,6 +117,20 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTar
         set => CurrentAttackCharacterData.MaxHealth = value;
     }
 
+    [Range(0, 50f)]
+    [SerializeField] private float baseDefense = 0;
+
+    public float EquipmentDefense { get; set; }
+    
+    public void ApplyAttackEffect(WeaponData weapon)
+    {
+        // Максимум меньше 100%, чтобы в любом случае хоть какой-то урон наносился
+        float defense = Mathf.Min(baseDefense + EquipmentDefense, 90);
+
+        float damageMultiplier = 1f - (defense / 100f);
+        TakeDamage(weapon.weaponDamage * damageMultiplier);
+    }
+    
     [System.Serializable]
     public struct SpellResistance
     {

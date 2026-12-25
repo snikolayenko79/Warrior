@@ -8,4 +8,8 @@ public interface IAttackable
     Vector3 Position { get; }
     bool IsDead { get; }
     SideType Side { get; }
+    
+    float EquipmentDefense { get; set; }
+    
+    void ApplyAttackEffect(WeaponData weapon);
 }

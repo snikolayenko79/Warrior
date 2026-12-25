@@ -72,6 +72,7 @@ public class SpellController : MonoBehaviour, ISpellController
                 if ((movable.Position - spellEntity.Position).sqrMagnitude > spellEntity.SqrRadius)
                     continue;
             }
+            
             if (!character.IsDead && character is ISpellTarget spellTarget)
                 spellTarget.ApplySpellEffect(spell);
         }

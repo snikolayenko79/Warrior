@@ -107,12 +107,10 @@ public class AttackController : MonoBehaviour, IAttackController
             {
                 //Debug.Log(enemyCollider.gameObject.name, enemyCollider.gameObject);
                 // TryGetComponent ищет интерфейс IDamageable на объекте без лишних аллокаций
-                if (enemyCollider.TryGetComponent<IDamageable>(out var damageable))
+                if (enemyCollider.TryGetComponent<IAttackable>(out var attackable))
                 {
-                    if (!damageable.IsDead)
-                    {
-                        damageable.TakeDamage(selectedWeapon.weaponDamage);
-                    }
+                    if (!attackable.IsDead)
+                        attackable.ApplyAttackEffect(selectedWeapon);
                 }
             }
             
