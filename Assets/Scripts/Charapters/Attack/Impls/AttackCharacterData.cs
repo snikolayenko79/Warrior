@@ -10,7 +10,8 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
     protected float _currentHealth;
     protected float _currentMaxHealth;
     protected int _currentExperience;
-    protected WeaponData _selectedWeapon;
+    protected IWeapon _selectedWeapon;
+    protected IArmor _selectedArmor;
     
     public float Health
     {
@@ -42,12 +43,22 @@ public abstract class AttackCharacterData : CharacterData, IAttackCharacterData
         }
     }
     
-    public WeaponData SelectedWeapon
+    public IWeapon SelectedWeapon
     {
         get => _selectedWeapon;
         set
         {
             _selectedWeapon = value;
+            RaiseDataChanged();
+        }
+    }
+    
+    public IArmor SelectedArmor
+    {
+        get => _selectedArmor;
+        set
+        {
+            _selectedArmor = value;
             RaiseDataChanged();
         }
     }

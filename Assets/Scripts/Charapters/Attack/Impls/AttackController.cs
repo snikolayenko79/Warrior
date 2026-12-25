@@ -5,7 +5,8 @@ public class AttackController : MonoBehaviour, IAttackController
 {
     public LayerMask playerLayer;
     public LayerMask enemyLayer;
-    public List<WeaponData> allWeapons = new List<WeaponData>();
+    public List<Weapon> allWeapons = new List<Weapon>();
+    public List<Armor> allArmors = new List<Armor>();
     public float attackDistance = 0.3f;
     
     private List<IAttacker> _attackers = new List<IAttacker>();
@@ -89,8 +90,8 @@ public class AttackController : MonoBehaviour, IAttackController
         attacker.IsAttackStarted = true;
         attacker.Attack();
 
-        WeaponData selectedWeapon = attacker.SelectedWeapon;
-        WeaponBehaviour instantiatedWeaponBehaviour = Instantiate(selectedWeapon.weaponBehaviourPrefab, attacker.WeaponPoint.position, selectedWeapon.weaponBehaviourPrefab.transform.rotation);
+        IWeapon selectedWeapon = attacker.SelectedWeapon;
+        WeaponBehaviour instantiatedWeaponBehaviour = Instantiate(selectedWeapon.BehaviourPrefab, attacker.WeaponPoint.position, selectedWeapon.BehaviourPrefab.transform.rotation);
         instantiatedWeaponBehaviour.transform.SetParent(attacker.WeaponPoint, true);
         instantiatedWeaponBehaviour.Execute(attacker, (Collider damageZone) =>
         {
@@ -122,20 +123,20 @@ public class AttackController : MonoBehaviour, IAttackController
         });
     }
     
-    public WeaponData GetWeapon(string weaponName)
+    public IWeapon GetWeapon(string weaponName)
     {
         foreach (var weapon in allWeapons)
         {
-            if (weapon.weaponName == weaponName)
+            if (weapon.Name == weaponName)
                 return weapon;
         }
 
         return null;
     }
     
-    public void SelectWeapon(IAttacker attacker, WeaponData weapon)
+    public void SelectWeapon(IAttacker attacker, IWeapon weapon)
     {
-        if (attacker.IsUnityNull() || !weapon)
+        if (attacker.IsUnityNull() || weapon.IsUnityNull())
             return;
         
         attacker.SelectedWeapon = weapon;
@@ -143,6 +144,30 @@ public class AttackController : MonoBehaviour, IAttackController
         if (attacker.CurrentWeaponObject)
             Destroy(attacker.CurrentWeaponObject);
         
-        attacker.CurrentWeaponObject = Instantiate(attacker.SelectedWeapon.weaponPrefab, attacker.WeaponPoint);
+        attacker.CurrentWeaponObject = Instantiate(attacker.SelectedWeapon.Prefab, attacker.WeaponPoint);
+    }
+
+    public IArmor GetArmor(string armorName)
+    {
+        foreach (var armor in allArmors)
+        {
+            if (armor.Name == armorName)
+                return armor;
+        }
+
+        return null;
+    }
+    
+    public void SelectArmor(IAttackable attackable, IArmor armor)
+    {
+        if (attackable.IsUnityNull() || armor.IsUnityNull())
+            return;
+        
+         attackable.SelectedArmor = armor;
+         
+        // if (attacker.CurrentWeaponObject)
+        //     Destroy(attacker.CurrentWeaponObject);
+        
+        // attacker.CurrentWeaponObject = Instantiate(attacker.SelectedWeapon.Prefab, attacker.WeaponPoint);
     }
 }

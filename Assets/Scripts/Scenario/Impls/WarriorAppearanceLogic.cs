@@ -17,7 +17,7 @@ namespace Scenario
         
         public GameObject prefab;
         public InventoryItem defaultInventoryItem;
-        public WeaponData defaultWeapon;
+        public Weapon defaultWeapon;
         public List<Entrance> entrances;
         public Dialogue dialogue = null;
 

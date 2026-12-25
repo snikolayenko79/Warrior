@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 public class EnemyData : SpellCharacterData, IEnemyData
 {
-    public WeaponData selectedWeapon;
+    public Weapon selectedWeapon;
     public List<SpellData> knownSpells = new List<SpellData>();
     
     public override void OnInitialize()

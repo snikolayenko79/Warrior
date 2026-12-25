@@ -774,6 +774,8 @@ MonoBehaviour:
   deadSound: {fileID: 8056837023363855108}
   weaponPoint: {fileID: 3444118038263464537}
   side: 0
+  baseDefense: 0
+  baseSpellResistances: []
   spellSpawnPoint: {fileID: 8447368732712295509}
   playerData: {fileID: 6231084729903241704}
 --- !u!54 &7442628728495409567
@@ -819,6 +821,7 @@ MonoBehaviour:
   experienceInit: 30
   manaInit: 100
   coinsInit: 100
+  weaponInit: {fileID: 11400000, guid: 250f012339a8fb44cb658667f58ca90e, type: 2}
 --- !u!135 &7923384073877144462
 SphereCollider:
   m_ObjectHideFlags: 0

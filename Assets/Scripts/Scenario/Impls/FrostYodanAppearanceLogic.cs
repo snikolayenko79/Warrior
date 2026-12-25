@@ -7,7 +7,6 @@ namespace Scenario
     public class FrostYodanAppearanceLogic : ScenarioStageLogic
     {
         public GameObject prefab;
-        public WeaponData defaultWeapon;
         public Transform spawnPoint;
         public SpecifiedPath path;
         public AudioSource roarSound;
@@ -44,10 +43,6 @@ namespace Scenario
 
             // СОЗДАЕМ ВРАГА
             ICharacter character = _gameManager.CreateCharacter("FrostYodan", prefab, spawnPoint.position, spawnPoint.rotation * prefab.transform.rotation, SideType.Enemy);
-            
-            // ДАЕМ ДЕФОЛТНОЕ ОРУЖИЕ. У ВРАГОВ ОНО НЕ СОХРАНЯЕТСЯ
-            if (character is IAttacker attacker)
-                _attackController.SelectWeapon(attacker, defaultWeapon);
             
             // ЗВУК ПРИ ВЫХОДЕ
             if (roarSound)

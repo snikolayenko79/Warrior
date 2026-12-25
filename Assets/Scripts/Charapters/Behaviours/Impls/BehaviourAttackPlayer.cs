@@ -76,8 +76,11 @@ public class BehaviourAttackPlayer : BehaviourBase
     
     private bool TryToAttack(IAttacker attacker)
     {
+        if (attacker.SelectedWeapon.IsUnityNull())
+            return false;
+        
         float t = attacker.Experience / 100f;
-        float currentChance = Mathf.Lerp(1f, attacker.SelectedWeapon.damageChance, t);
+        float currentChance = Mathf.Lerp(1f, attacker.SelectedWeapon.Chance, t);
         if (Random.value <= (currentChance / 100f))
         {
             attacker.IsAttacking = true;

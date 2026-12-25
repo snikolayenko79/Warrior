@@ -9,7 +9,7 @@ public interface IAttackable
     bool IsDead { get; }
     SideType Side { get; }
     
-    float EquipmentDefense { get; set; }
+    IArmor SelectedArmor { get; set; }
     
-    void ApplyAttackEffect(WeaponData weapon);
+    void ApplyAttackEffect(IWeapon weapon);
 }

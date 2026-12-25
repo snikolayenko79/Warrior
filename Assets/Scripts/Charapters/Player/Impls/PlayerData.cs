@@ -43,7 +43,8 @@ public class PlayerData : SpellCharacterData, ICustomerData, ISavable
         Profile.SetVar<float>(Container.Name  + "_health", _currentHealth);
         Profile.SetVar<int>(Container.Name  + "_coins", _currentCoins);
         Profile.SetVar<int>(Container.Name  + "_experience", _currentExperience);
-        Profile.SetVar<string>(Container.Name  + "_selWeapon", SelectedWeapon.weaponName);
+        Profile.SetVar<string>(Container.Name  + "_selWeapon", SelectedWeapon.IsUnityNull() ? "" : SelectedWeapon.Name);
+        Profile.SetVar<string>(Container.Name  + "_selArmor_0", SelectedArmor.IsUnityNull() ? "" : SelectedArmor.Name);
         Profile.SetVar<int>(Container.Name  + "_knownSpellCount", _knownSpells.Count);
         Profile.SetVar<float>(Container.Name  + "_mana", _currentMana);
         for (int i = 0; i < _knownSpells.Count; i++)
@@ -60,9 +61,14 @@ public class PlayerData : SpellCharacterData, ICustomerData, ISavable
         _currentHealth = Profile.GetVar<float>(Container.Name  + "_health", _currentMaxHealth);
         _currentCoins = Profile.GetVar<int>(Container.Name  + "_coins", coinsInit);
         _currentExperience = Profile.GetVar<int>(Container.Name  + "_experience", experienceInit);
+        
         string selWeapon = Profile.GetVar<string>(Container.Name  + "_selWeapon");
         if (!string.IsNullOrEmpty(selWeapon))
             _selectedWeapon = _attackController.GetWeapon(selWeapon);
+        
+        string selArmor = Profile.GetVar<string>(Container.Name  + "_selArmor_0");
+        if (!string.IsNullOrEmpty(selArmor))
+            _selectedArmor = _attackController.GetArmor(selArmor);
         
         _currentMana = Profile.GetVar<float>(Container.Name  + "_mana", manaInit);
         int spellsCount = Profile.GetVar<int>(Container.Name  + "_knownSpellCount", 0);

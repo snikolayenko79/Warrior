@@ -45,11 +45,11 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTar
         _attackController.UnregisterAttackable(this);
     }
     
-    private WeaponData _selectedWeapon;
+    private IWeapon _selectedWeapon;
     [SerializeField] Transform weaponPoint;
     private GameObject _currentWeaponObject;
     
-    public WeaponData SelectedWeapon
+    public IWeapon SelectedWeapon
     {
         get => CurrentAttackCharacterData.SelectedWeapon;
         set  => CurrentAttackCharacterData.SelectedWeapon = value;
@@ -120,15 +120,23 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTar
     [Range(0, 50f)]
     [SerializeField] private float baseDefense = 0;
 
-    public float EquipmentDefense { get; set; }
-    
-    public void ApplyAttackEffect(WeaponData weapon)
+    public IArmor SelectedArmor
     {
-        // Максимум меньше 100%, чтобы в любом случае хоть какой-то урон наносился
-        float defense = Mathf.Min(baseDefense + EquipmentDefense, 90);
+        get => CurrentAttackCharacterData.SelectedArmor;
+        set  => CurrentAttackCharacterData.SelectedArmor = value;
+    }
+    
+    public void ApplyAttackEffect(IWeapon weapon)
+    {
+        float defense = baseDefense;
+        if (!SelectedArmor.IsUnityNull())
+            defense += SelectedArmor.Defense;
+        
+        // Меньше 100%, чтобы в любом случае хоть какой-то урон наносился
+        defense = Mathf.Min(defense, 90);
 
         float damageMultiplier = 1f - (defense / 100f);
-        TakeDamage(weapon.weaponDamage * damageMultiplier);
+        TakeDamage(weapon.Damage * damageMultiplier);
     }
     
     [System.Serializable]

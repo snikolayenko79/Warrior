@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BladedWeapon : WeaponBehaviour
+public class SimpleWeaponBehaviour : WeaponBehaviour
 {
     [Tooltip("Задержка перед применением. Чтобы синхронизировать с анимацией удара.")]
     public float delay = 0;

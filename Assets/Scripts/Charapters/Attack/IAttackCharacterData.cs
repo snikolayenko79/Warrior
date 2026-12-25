@@ -7,5 +7,6 @@ public interface IAttackCharacterData
     float MaxHealth { get; set; }
     int Experience { get; set; }
     
-    WeaponData SelectedWeapon { get; set; }
+    IWeapon SelectedWeapon { get; set; }
+    IArmor SelectedArmor { get; set; }
 }

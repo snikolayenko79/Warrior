@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d9720b74ca933e4da48927938fdb464, type: 3}
   m_Name: Hands
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Sword
+  weaponName: Hands
   weaponDamage: 10
   damageChance: 50
   weaponPrefab: {fileID: 6652270961022038391, guid: 4decb9c5aaea0e442a1cf941f1e5a0e8, type: 3}
