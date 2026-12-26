@@ -571,6 +571,7 @@ MonoBehaviour:
   allArmors:
   - {fileID: 11400000, guid: f8834d1b97150d2439098c73f1b3f14f, type: 2}
   attackDistance: 0.6
+  hitEffectPrefab: {fileID: 1552814515488872185, guid: 7d761492ebb2f8546ba84a610eecdc43, type: 3}
 --- !u!114 &7436570659726886314
 MonoBehaviour:
   m_ObjectHideFlags: 0

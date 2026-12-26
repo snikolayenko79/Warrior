@@ -126,7 +126,7 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTar
         set  => CurrentAttackCharacterData.SelectedArmor = value;
     }
     
-    public void ApplyAttackEffect(IWeapon weapon)
+    public void ApplyAttack(IWeapon weapon)
     {
         float defense = baseDefense;
         if (!SelectedArmor.IsUnityNull())
@@ -169,7 +169,7 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTar
         return total;
     }
     
-    public void ApplySpellEffect(SpellData spellData)
+    public void ApplySpell(SpellData spellData)
     {
         float resistance = GetSpellResistance(spellData);
 

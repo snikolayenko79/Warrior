@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StoreItem
   itemName: Armor
   itemViewPrefab: {fileID: 5789207723041492182, guid: 1eece4b830676c94dbdcb3cc204eac8f, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: -2757887451555568444, guid: acc80fe6049396841a28491897bba410, type: 3}
   price: 10

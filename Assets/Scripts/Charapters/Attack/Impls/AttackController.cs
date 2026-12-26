@@ -8,6 +8,7 @@ public class AttackController : MonoBehaviour, IAttackController
     public List<Weapon> allWeapons = new List<Weapon>();
     public List<Armor> allArmors = new List<Armor>();
     public float attackDistance = 0.3f;
+    [SerializeField] private GameObject hitEffectPrefab;
     
     private List<IAttacker> _attackers = new List<IAttacker>();
     private List<IAttackable> _attackables = new List<IAttackable>();
@@ -111,7 +112,9 @@ public class AttackController : MonoBehaviour, IAttackController
                 if (enemyCollider.TryGetComponent<IAttackable>(out var attackable))
                 {
                     if (!attackable.IsDead)
-                        attackable.ApplyAttackEffect(selectedWeapon);
+                        attackable.ApplyAttack(selectedWeapon);
+                    
+                    Instantiate(hitEffectPrefab, center, Quaternion.identity);
                 }
             }
             

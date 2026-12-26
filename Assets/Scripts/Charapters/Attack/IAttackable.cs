@@ -11,5 +11,5 @@ public interface IAttackable
     
     IArmor SelectedArmor { get; set; }
     
-    void ApplyAttackEffect(IWeapon weapon);
+    void ApplyAttack(IWeapon weapon);
 }

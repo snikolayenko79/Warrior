@@ -1727,6 +1727,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Main Camera
       objectReference: {fileID: 0}
+    - target: {fileID: 4490819758001534653, guid: ff9de6ab940e0584e95e360c7919de40, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5165573202989625866, guid: ff9de6ab940e0584e95e360c7919de40, type: 3}
       propertyPath: m_Antialiasing
       value: 0

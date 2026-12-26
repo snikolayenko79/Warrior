@@ -19,6 +19,7 @@ public class InventoryUseLogic_SelectArmor : InventoryUseLogic
     
     public override bool Execute(IInventory inventoryData, IInventoryItem itemData)
     {
+        
         _attackController.SelectArmor(inventoryData.Owner as IAttackable, armor);
         
         if (inventoryData.Owner is IMovable movable)

@@ -74,7 +74,7 @@ public class SpellController : MonoBehaviour, ISpellController
             }
             
             if (!character.IsDead && character is ISpellTarget spellTarget)
-                spellTarget.ApplySpellEffect(spell);
+                spellTarget.ApplySpell(spell);
         }
     }
     

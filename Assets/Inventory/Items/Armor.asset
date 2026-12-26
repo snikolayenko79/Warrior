@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventoryItem
   itemName: Armor
   itemViewPrefab: {fileID: 5476061879990390236, guid: dcffeb930438c364baf51b441729c16f, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: -2757887451555568444, guid: acc80fe6049396841a28491897bba410, type: 3}
   isStackable: 0
