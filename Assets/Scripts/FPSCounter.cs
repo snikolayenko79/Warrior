@@ -13,7 +13,7 @@ public class FPSCounter : MonoBehaviour
 
         _style = new GUIStyle
         {
-            fontSize = 32,
+            fontSize = 16,
             fontStyle = FontStyle.Bold
         };
         _style.normal.textColor = Color.green;
@@ -29,6 +29,6 @@ public class FPSCounter : MonoBehaviour
     {
         float msec = _deltaTime * 1000.0f;
         float fps = 1.0f / _deltaTime;
-        GUI.Label(new Rect(20, 20, 400, 50), $"{fps:F0} FPS ({msec:F1} ms)", _style);
+        GUI.Label(new Rect(1000, 20, 400, 50), $"{fps:F0} FPS ({msec:F1} ms)", _style);
     }
 }

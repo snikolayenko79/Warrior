@@ -163,6 +163,7 @@ GameObject:
   - component: {fileID: 1840595009816377618}
   - component: {fileID: 3947988834681026719}
   - component: {fileID: 5030489066028137509}
+  - component: {fileID: 7339256179595501837}
   m_Layer: 0
   m_Name: CommonContext
   m_TagString: Untagged
@@ -246,6 +247,18 @@ MonoBehaviour:
   inventoryConfig: {fileID: 11400000, guid: a38aa93083d55814f99507d00e96538f, type: 2}
   storeConfig: {fileID: 11400000, guid: 654092977134f3544885ee4a152d40c8, type: 2}
   scenarioData: {fileID: 11400000, guid: fb3dc9597834e5e48abb4ccaa68ce528, type: 2}
+--- !u!114 &7339256179595501837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3601196339866751729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7155e3185ae00ff43aefc14592024bb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FPSCounter
 --- !u!1 &4826693837095940640
 GameObject:
   m_ObjectHideFlags: 0

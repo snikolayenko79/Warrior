@@ -170,6 +170,7 @@
     <Compile Include="Assets\Scripts\Container\View\Impls\ContainerWindowUI.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\Yodan1AppearanceLogic.cs" />
     <Compile Include="Assets\Scripts\Spells\SpellData.cs" />
+    <Compile Include="Assets\Scripts\SmokeTextureGenerator.cs" />
     <Compile Include="Assets\Scripts\Store\Data\IStore.cs" />
     <Compile Include="Assets\Scripts\Scenario\Impls\InteractLogicWorld1.cs" />
     <Compile Include="Assets\Scripts\SaveLoad\Impls\SaveLoadService.cs" />
