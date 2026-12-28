@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Magic sword
   itemViewPrefab: {fileID: -7144150621671843395, guid: 5e19144cf0e93b043b6b0e590b2a1b98, type: 3}
   icon: {fileID: 580304011752998546, guid: 1bd4e723112ab5846ad3c9060381210b, type: 3}
-  price: 30
+  price: 150

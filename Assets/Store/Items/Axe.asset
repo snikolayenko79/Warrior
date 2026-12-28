@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Axe
   itemViewPrefab: {fileID: 5789207723041492182, guid: 0468fb4a111a1dc4cb5edf229bc7b2c9, type: 3}
   icon: {fileID: -5825250732961213246, guid: d3ddd634b7e2d234bbcd12c96fec6bcb, type: 3}
-  price: 20
+  price: 40

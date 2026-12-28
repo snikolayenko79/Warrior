@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Sword
   itemViewPrefab: {fileID: -8849984161139010963, guid: b9bb795b40a5aa246960775e6245ac61, type: 3}
   icon: {fileID: 712035800519618848, guid: 2922c46ada4fe6b468b8d495879ad58d, type: 3}
-  price: 20
+  price: 100
