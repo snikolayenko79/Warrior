@@ -117,26 +117,15 @@ public class AttackCharacter : ActorCharacter, IAttacker, IAttackable, ISpellTar
         set => CurrentAttackCharacterData.MaxHealth = value;
     }
 
-    [Range(0, 50f)]
-    [SerializeField] private float baseDefense = 0;
-
     public IArmor SelectedArmor
     {
         get => CurrentAttackCharacterData.SelectedArmor;
         set  => CurrentAttackCharacterData.SelectedArmor = value;
     }
     
-    public void ApplyAttack(IWeapon weapon)
+    public void ApplyAttack(float damageAmount)
     {
-        float defense = baseDefense;
-        if (!SelectedArmor.IsUnityNull())
-            defense += SelectedArmor.Defense;
-        
-        // Меньше 100%, чтобы в любом случае хоть какой-то урон наносился
-        defense = Mathf.Min(defense, 90);
-
-        float damageMultiplier = 1f - (defense / 100f);
-        TakeDamage(weapon.Damage * damageMultiplier);
+        TakeDamage(damageAmount);
     }
     
     [System.Serializable]

@@ -11,5 +11,5 @@ public interface IAttackable
     
     IArmor SelectedArmor { get; set; }
     
-    void ApplyAttack(IWeapon weapon);
+    void ApplyAttack(float damageAmount);
 }

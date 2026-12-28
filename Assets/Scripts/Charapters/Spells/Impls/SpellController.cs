@@ -44,25 +44,6 @@ public class SpellController : MonoBehaviour, ISpellController
     
     private void OnSpellReady(ISpellEntity spellEntity, ISpellCaster caster, SpellData spell, SpellLogic spellLogic)
     {
-        // // 1. Получаем размеры и координаты зоны
-        // Vector3 center = damageZone.bounds.center;
-        // Vector3 halfExtents = damageZone.bounds.extents;
-        // Quaternion orientation = damageZone.transform.rotation;
-        //
-        // // 2. Находим все коллайдеры врагов в зоне
-        // Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, orientation, enemyLayer);
-        //
-        // // 3. Перебираем им и наносим урон через интерфейс
-        // foreach (Collider enemyCollider in hitColliders)
-        // {
-        //     //Debug.Log(enemyCollider.gameObject.name, enemyCollider.gameObject);
-        //     // TryGetComponent ищет интерфейс IDamageable на объекте без лишних аллокаций
-        //     if (enemyCollider.TryGetComponent<IDamageable>(out var damageable))
-        //     {
-        //         if (!damageable.IsDead)
-        //             damageable.TakeDamage(spell.spellDamage);
-        //     }
-        // }
         IReadOnlyList<ICharacter> chatacters = _gameManager.GetCharactersBySide(caster.Side == SideType.Player ? SideType.Enemy : SideType.Player);
         for (int i = chatacters.Count - 1; i >= 0; i--)
         {

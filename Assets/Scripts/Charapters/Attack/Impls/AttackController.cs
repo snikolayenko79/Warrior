@@ -107,14 +107,22 @@ public class AttackController : MonoBehaviour, IAttackController
             // 3. Перебираем им и наносим урон через интерфейс
             foreach (Collider enemyCollider in hitColliders)
             {
-                //Debug.Log(enemyCollider.gameObject.name, enemyCollider.gameObject);
-                // TryGetComponent ищет интерфейс IDamageable на объекте без лишних аллокаций
+                // TODO. Здесь можно развивать логику поражения. Например, проверять попадание в защиту - щит.
+                // Пока здесь простая логика. Любая защита просто уменьшает урон.
                 if (enemyCollider.TryGetComponent<IAttackable>(out var attackable))
                 {
                     if (!attackable.IsDead)
-                        attackable.ApplyAttack(selectedWeapon);
-                    
-                    Instantiate(hitEffectPrefab, center, Quaternion.identity);
+                    {
+                        float defense = 0;
+                        if (!attackable.SelectedArmor.IsUnityNull())
+                            defense += attackable.SelectedArmor.Defense;
+                        defense = Mathf.Min(defense, 90); // меньше 100%, чтобы в любом случае хоть какой-то урон наносился
+
+                        float damageMultiplier = 1f - (defense / 100f);
+                        attackable.ApplyAttack(selectedWeapon.Damage * damageMultiplier);
+
+                        Instantiate(hitEffectPrefab, center, Quaternion.identity);
+                    }
                 }
             }
             

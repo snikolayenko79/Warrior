@@ -745,7 +745,7 @@ PrefabInstance:
       addedObject: {fileID: 6231084729903241704}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ee86e52a0f0d9b347adfd44f8bacad7f, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7923384073877144462}
+      addedObject: {fileID: 2391172629079253815}
   m_SourcePrefab: {fileID: 100100000, guid: ee86e52a0f0d9b347adfd44f8bacad7f, type: 3}
 --- !u!1 &198864776837070588 stripped
 GameObject:
@@ -774,7 +774,6 @@ MonoBehaviour:
   deadSound: {fileID: 8056837023363855108}
   weaponPoint: {fileID: 3444118038263464537}
   side: 0
-  baseDefense: 0
   baseSpellResistances: []
   spellSpawnPoint: {fileID: 8447368732712295509}
   playerData: {fileID: 6231084729903241704}
@@ -821,9 +820,8 @@ MonoBehaviour:
   experienceInit: 30
   manaInit: 100
   coinsInit: 100
-  weaponInit: {fileID: 11400000, guid: 250f012339a8fb44cb658667f58ca90e, type: 2}
---- !u!135 &7923384073877144462
-SphereCollider:
+--- !u!136 &2391172629079253815
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -840,9 +838,11 @@ SphereCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Radius: 0.15
-  m_Center: {x: 0, y: 0, z: 0.53}
+  serializedVersion: 2
+  m_Radius: 0.13
+  m_Height: 0.75
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0.35}
 --- !u!4 &406045789174979550 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8385284853143594893, guid: ee86e52a0f0d9b347adfd44f8bacad7f, type: 3}
