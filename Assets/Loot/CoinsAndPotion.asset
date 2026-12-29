@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: CoinsAndPotion
   m_EditorClassIdentifier: Assembly-CSharp::LootTable
   lootPrefabs:
-  - {fileID: 8832844408976804955, guid: 5e0494b2a33eab94b98494f07e9b7ef3, type: 3}
+  - {fileID: 8832844408976804955, guid: 1a307a93b88aabe4e96401b585c219e0, type: 3}
   - {fileID: 2857216347377121650, guid: 408da210409d640439f78345e68e7d08, type: 3}

@@ -15,4 +15,4 @@ MonoBehaviour:
   itemName: Potion
   itemViewPrefab: {fileID: -1407223526737479768, guid: 8e22f7f9386b61641b0323b89b43cfe5, type: 3}
   icon: {fileID: -2880734798192188640, guid: e3c77816894432b4dbe5d906aeb112b3, type: 3}
-  price: 10
+  price: 5

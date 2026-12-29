@@ -819,7 +819,7 @@ MonoBehaviour:
   maxHealthInit: 100
   experienceInit: 30
   manaInit: 100
-  coinsInit: 105
+  coinsInit: 110
 --- !u!136 &2391172629079253815
 CapsuleCollider:
   m_ObjectHideFlags: 0

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 122340322860377315}
   - component: {fileID: 6847787490664856508}
   m_Layer: 0
-  m_Name: BladedWeaponBehaviour
+  m_Name: WeaponBehaviour
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44,4 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bdda020a3a7c3848b2aa68125f246d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BladedWeapon
-  delay: 0.3
+  delay: 0.4
