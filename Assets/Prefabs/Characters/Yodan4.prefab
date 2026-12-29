@@ -1164,7 +1164,7 @@ MonoBehaviour:
     resistancePercent: -100
   spellSpawnPoint: {fileID: 6864510396635555215}
   enemyData: {fileID: 6568774240622800902}
-  lootTable: {fileID: 0}
+  lootTable: {fileID: 11400000, guid: 25f2806e0972c87499ba5338af4bc1c3, type: 2}
 --- !u!54 &3255919575287677413
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1208,7 +1208,8 @@ MonoBehaviour:
   experienceInit: 10
   manaInit: 100000000
   selectedWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
-  knownSpells: []
+  knownSpells:
+  - {fileID: 11400000, guid: f106d02ef4b0dbd4297acfa41668aaef, type: 2}
 --- !u!136 &8345411626523599011
 CapsuleCollider:
   m_ObjectHideFlags: 0

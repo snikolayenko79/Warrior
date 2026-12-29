@@ -49,4 +49,6 @@ MonoBehaviour:
   speed: 5
   distance: 1.7
   delay: 0.5
-  radius: 1.05
+  explosionScaleFactor: 4
+  explosionEffectRadius: 1.2
+  fadeDuration: 0.2
