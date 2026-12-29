@@ -65,17 +65,17 @@ public class PlayerDataUI : MonoBehaviour
 
     private void UpdateUI(PlayerData playerData)
     {
-        if (playerData == null)
+        if (playerData.IsUnityNull())
             return;
         
         if (healthText)
-            healthText.text = playerData.Health.ToString() + "/" + playerData.MaxHealth.ToString();
+            healthText.text = Mathf.CeilToInt(playerData.Health).ToString("00") + "/" + playerData.MaxHealth.ToString("00");
         if (manaText)
-            manaText.text = playerData.Mana.ToString() + "/100";
+            manaText.text = playerData.Mana.ToString("00") + "/100";
         if (experienceText)
-            experienceText.text = playerData.Experience.ToString() + "/100";
+            experienceText.text = playerData.Experience.ToString("00") + "/100";
         if (healthText)
-            coinsText.text = playerData.Coins.ToString();
+            coinsText.text = playerData.Coins.ToString("00");
         
     }
 }
