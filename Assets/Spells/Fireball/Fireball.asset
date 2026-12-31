@@ -17,5 +17,5 @@ MonoBehaviour:
   spellDamage: 30
   castMinDistance: 2
   castMaxDistance: 2.9
-  spellChance: 1
+  spellChance: 0
   spellLogicPrefab: {fileID: -7973981225124884097, guid: a5f5c649a4658344e837bc55bed9727e, type: 3}

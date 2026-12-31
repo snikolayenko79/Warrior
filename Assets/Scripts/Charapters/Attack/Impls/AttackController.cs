@@ -116,10 +116,8 @@ public class AttackController : MonoBehaviour, IAttackController
                         float defense = 0;
                         if (!attackable.SelectedArmor.IsUnityNull())
                             defense += attackable.SelectedArmor.Defense;
-                        defense = Mathf.Min(defense, 90); // меньше 100%, чтобы в любом случае хоть какой-то урон наносился
-
-                        float damageMultiplier = 1f - (defense / 100f);
-                        attackable.ApplyAttack(selectedWeapon.Damage * damageMultiplier);
+                        
+                        attackable.ApplyAttack(selectedWeapon.Damage - defense);
 
                         Instantiate(hitEffectPrefab, center, Quaternion.identity);
                     }

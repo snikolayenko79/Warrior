@@ -92,7 +92,7 @@ public class BehaviourAttackPlayer : BehaviourBase
     
     private bool TryUseSpell(ISpellCaster caster, SpellData spell)
     {
-        if (Random.value < (spell.spellChance / 100f))
+        if (Random.Range(0f, 100f) < spell.spellChance)
         {
             caster.IsSpellCast = true;
             caster.SelectedSpell = spell;

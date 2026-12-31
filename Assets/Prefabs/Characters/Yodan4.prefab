@@ -1210,6 +1210,7 @@ MonoBehaviour:
   selectedWeapon: {fileID: 11400000, guid: cf21529a7b8334a48a60698c33aaaab6, type: 2}
   knownSpells:
   - {fileID: 11400000, guid: f106d02ef4b0dbd4297acfa41668aaef, type: 2}
+  - {fileID: 11400000, guid: c40b41db0f6d62c4b86483ca399bbd06, type: 2}
 --- !u!136 &8345411626523599011
 CapsuleCollider:
   m_ObjectHideFlags: 0

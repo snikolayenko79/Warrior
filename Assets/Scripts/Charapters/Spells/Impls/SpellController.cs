@@ -45,12 +45,15 @@ public class SpellController : MonoBehaviour, ISpellController
     private void OnSpellReady(ISpellEntity spellEntity, ISpellCaster caster, SpellData spell, SpellLogic spellLogic)
     {
         IReadOnlyList<ICharacter> chatacters = _gameManager.GetCharactersBySide(caster.Side == SideType.Player ? SideType.Enemy : SideType.Player);
+        Vector3 p;
         for (int i = chatacters.Count - 1; i >= 0; i--)
         {
             ICharacter character = chatacters[i];
             if (character is IMovable movable)
             {
-                if ((movable.Position - spellEntity.Position).sqrMagnitude > spellEntity.SqrRadius)
+                p = spellEntity.Position;
+                p.y = movable.Position.y;
+                if ((movable.Position - p).sqrMagnitude > spellEntity.SqrRadius)
                     continue;
             }
             

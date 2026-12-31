@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Armor
   m_EditorClassIdentifier: Assembly-CSharp::Armor
   armorName: Armor
-  armorDefense: 50
+  armorDefense: 2

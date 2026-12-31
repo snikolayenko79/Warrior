@@ -56,9 +56,9 @@ namespace Scenario
                 if (character is IMovable movable)
                 {
                     movable.CurrentPath = new RandomPath(movable);
-                    //_gameCharacterController.StateStart(character, _behaviourFollowPath);
-                    //_gameCharacterController.StateStart(character, _behaviourAttackPlayer);
-                    //_gameCharacterController.StateStart(character, _behaviourFollowPlayer);
+                    _gameCharacterController.StateStart(character, _behaviourFollowPath);
+                    _gameCharacterController.StateStart(character, _behaviourAttackPlayer);
+                    _gameCharacterController.StateStart(character, _behaviourFollowPlayer);
                 }
             }
             

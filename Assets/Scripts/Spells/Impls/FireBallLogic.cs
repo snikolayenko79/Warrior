@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class FireBallLogic : SpellLogic
@@ -52,7 +51,9 @@ public class FireBallLogic : SpellLogic
                 yield return null;
             }
              clr.a = 0.5f;
-             meshRenderer.material.color = clr;
+             meshRenderer.GetPropertyBlock(_propBlock);
+             _propBlock.SetColor(BaseColorID, clr);
+             meshRenderer.SetPropertyBlock(_propBlock);
         }
         
         yield return null;
