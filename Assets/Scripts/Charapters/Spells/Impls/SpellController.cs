@@ -65,15 +65,10 @@ public class SpellController : MonoBehaviour, ISpellController
     private void OnSpellEnd(ISpellEntity spellEntity, ISpellCaster caster, SpellData spell, SpellLogic spellLogic)
     {
         if (caster != null)
-        {
             caster.IsSpellCastStarted = false;
-        }
 
         if (!spellLogic.IsUnityNull())
-        {
             Destroy(spellLogic.gameObject);
-            spellLogic = null;
-        }
     }
 
     public SpellData GetSpell(string spellName)

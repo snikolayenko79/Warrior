@@ -91,45 +91,58 @@ public class AttackController : MonoBehaviour, IAttackController
         attacker.IsAttackStarted = true;
         attacker.Attack();
 
-        IWeapon selectedWeapon = attacker.SelectedWeapon;
-        WeaponBehaviour instantiatedWeaponBehaviour = Instantiate(selectedWeapon.BehaviourPrefab, attacker.WeaponPoint.position, selectedWeapon.BehaviourPrefab.transform.rotation);
+        WeaponBehaviour instantiatedWeaponBehaviour = Instantiate(attacker.SelectedWeapon.BehaviourPrefab, attacker.WeaponPoint.position, attacker.SelectedWeapon.BehaviourPrefab.transform.rotation);
         instantiatedWeaponBehaviour.transform.SetParent(attacker.WeaponPoint, true);
-        instantiatedWeaponBehaviour.Execute(attacker, (Collider damageZone) =>
+        instantiatedWeaponBehaviour.Execute(attacker, attacker.SelectedWeapon, OnAttack, OnAttackEnd);
+        // {
+        //     
+        //     
+        //     Destroy(instantiatedWeaponBehaviour.gameObject);
+        //     instantiatedWeaponBehaviour = null;
+        //     
+        //     if (attacker != null)
+        //         attacker.IsAttackStarted = false;
+        // });
+    }
+
+    private void OnAttack(IAttacker attacker, IWeapon weapon, Collider attackZone)
+    {
+        // 1. Получаем размеры и координаты зоны
+        Vector3 center = attackZone.bounds.center;
+        Vector3 halfExtents = attackZone.bounds.extents;
+        Quaternion orientation = attackZone.transform.rotation;
+
+        // 2. Находим все коллайдеры врагов в зоне
+        Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, orientation, attacker is Enemy ? playerLayer : enemyLayer);
+
+        // 3. Перебираем им и наносим урон через интерфейс
+        foreach (Collider enemyCollider in hitColliders)
         {
-            // 1. Получаем размеры и координаты зоны
-            Vector3 center = damageZone.bounds.center;
-            Vector3 halfExtents = damageZone.bounds.extents;
-            Quaternion orientation = damageZone.transform.rotation;
-
-            // 2. Находим все коллайдеры врагов в зоне
-            Collider[] hitColliders = Physics.OverlapBox(center, halfExtents, orientation, attacker is Enemy ? playerLayer : enemyLayer);
-
-            // 3. Перебираем им и наносим урон через интерфейс
-            foreach (Collider enemyCollider in hitColliders)
+            // TODO. Здесь можно развивать логику поражения. Например, проверять попадание в защиту - щит.
+            // Пока здесь простая логика. Любая защита просто уменьшает урон.
+            if (enemyCollider.TryGetComponent<IAttackable>(out var attackable))
             {
-                // TODO. Здесь можно развивать логику поражения. Например, проверять попадание в защиту - щит.
-                // Пока здесь простая логика. Любая защита просто уменьшает урон.
-                if (enemyCollider.TryGetComponent<IAttackable>(out var attackable))
+                if (!attackable.IsDead)
                 {
-                    if (!attackable.IsDead)
-                    {
-                        float defense = 0;
-                        if (!attackable.SelectedArmor.IsUnityNull())
-                            defense += attackable.SelectedArmor.Defense;
+                    float defense = 0;
+                    if (!attackable.SelectedArmor.IsUnityNull())
+                        defense += attackable.SelectedArmor.Defense;
                         
-                        attackable.ApplyAttack(selectedWeapon.Damage - defense);
+                    attackable.ApplyAttack(weapon.Damage - defense);
 
-                        Instantiate(hitEffectPrefab, center, Quaternion.identity);
-                    }
+                    Instantiate(hitEffectPrefab, center, Quaternion.identity);
                 }
             }
-            
-            Destroy(instantiatedWeaponBehaviour.gameObject);
-            instantiatedWeaponBehaviour = null;
-            
-            if (attacker != null)
-                attacker.IsAttackStarted = false;
-        });
+        }
+    }
+    
+    private void OnAttackEnd(IAttacker attacker, WeaponBehaviour weaponBehaviour)
+    {
+        if (!attacker.IsUnityNull())
+            attacker.IsAttackStarted = false;
+        
+        if (!weaponBehaviour.IsUnityNull())
+            Destroy(weaponBehaviour.gameObject);
     }
     
     public IWeapon GetWeapon(string weaponName)

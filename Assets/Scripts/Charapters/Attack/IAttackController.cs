@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+public delegate void OnAttack(IAttacker attacker, IWeapon selectedWeapon, Collider attackZone);
+public delegate void OnAttackEnd(IAttacker attacker, WeaponBehaviour weaponBehaviour);
+
 public interface IAttackController
 {
     void RegisterAttacker(IAttacker attacker);
